@@ -144,30 +144,21 @@
   margin-inline:auto;
 }
 .founder-heading {grid-area:heading}
-.founder-origin,.founder-portrait figcaption span {color:var(--muted);font-size:.875rem}
-.founder-origin {margin-bottom:clamp(12px,1.5vw,24px)}
+.founder-origin {margin-bottom:clamp(12px,1.5vw,24px);color:var(--muted);font-size:.875rem}
 .founder-heading h2 {
   color:var(--ink);
   font:400 clamp(3rem,5.4vw,6.1rem)/1.01 var(--serif);
   letter-spacing:-.045em;
 }
-.founder-portrait {
+.founder-portrait-slot {
   grid-area:portrait;
   align-self:center;
   justify-self:center;
-  margin:0;
+  width:min(100%,15rem);
+  aspect-ratio:3/4;
+  background:var(--milk);
+  background:color-mix(in srgb,var(--paper) 78%,var(--line));
 }
-.founder-portrait img {
-  display:block;
-  width:240px;
-  max-width:100%;
-  height:auto;
-}
-.founder-portrait figcaption {
-  margin-top:.8rem;
-  font:400 1.15rem/1.35 var(--serif);
-}
-.founder-portrait figcaption span {display:block;margin-top:.17rem;font-family:var(--sans)}
 .founder-story {grid-area:story;max-width:48ch;line-height:1.55}
 .founder-story p + p {margin-top:.8em}
 .founder-story a {
@@ -183,10 +174,9 @@
   .founder-profile {
     max-width:31rem;
     grid-template-columns:1fr;
-    grid-template-areas:"heading" "portrait" "story";
+    grid-template-areas:"heading" "story" "portrait";
     gap:25px;
   }
   .founder-heading h2 {font-size:clamp(2.85rem,10vw,4rem)}
-  .founder-portrait {justify-self:center}
-  .founder-portrait img {width:clamp(184px,58vw,240px)}
+  .founder-portrait-slot {width:clamp(10rem,50vw,14rem)}
 }
