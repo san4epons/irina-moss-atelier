@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="328" viewBox="0 0 270 328">
+  <title>Схема кадрирования портрета, три к четырём</title>
+  <g id="drawing" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The inner frame is the future photo, 216 by 288 units. -->
+    <path d="M24 24H240V312H24Z" opacity=".54"/>
+    <g opacity=".36" stroke-width=".8">
+      <path d="M24 5V17 M240 5V17 M24 11H121 M143 11H240 M247 24H259 M247 312H259 M253 24V156 M253 179V312"/>
+      <path d="M21 14L27 8 M237 14L243 8 M250 27L256 21 M250 315L256 309"/>
+      <path stroke-dasharray="6 4 1 4" d="M132 28V308 M28 135H236"/>
+    </g>
+    <g fill="currentColor" stroke="none" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">
+      <text x="132" y="15">3</text>
+      <text x="253" y="172">4</text>
+    </g>
+    <path stroke-width="1.25" d="M18 37V18H37 M227 18H246V37 M18 299V318H37 M227 318H246V299"/>
+    <!-- A schematic three-quarter profile and shoulders define the crop. -->
+    <g stroke-width="1.65">
+      <path d="M119 188C108 194 98 187 95 179Q93 174 93 164L85 161Q81 160 84 156L91 144C94 138 92 129 94 120C97 98 114 81 137 80C159 78 177 94 181 116C184 135 175 151 178 164C180 176 187 183 182 194C179 201 172 206 165 210"/>
+      <path d="M119 188C121 202 117 213 104 219L72 232C56 239 48 251 44 266L33 311 M161 191C158 204 166 214 179 220L201 233C215 242 220 257 224 275L232 311"/>
+      <path d="M104 219C106 233 115 244 131 250C147 241 157 226 161 211" opacity=".76"/>
+      <path d="M101 116C115 113 134 106 147 91 M157 107C165 123 158 140 151 152C145 164 148 181 155 189" opacity=".62"/>
+    </g>
+  </g>
+</svg>

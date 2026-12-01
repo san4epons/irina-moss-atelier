@@ -154,11 +154,16 @@
   grid-area:portrait;
   align-self:center;
   justify-self:center;
-  width:min(100%,15rem);
-  aspect-ratio:3/4;
-  background:var(--milk);
-  background:color-mix(in srgb,var(--paper) 78%,var(--line));
+  width:min(100%,17rem);
+  color:var(--muted);
 }
+.founder-portrait-slot svg {display:block;width:100%;height:auto}
+.founder-portrait-slot figcaption {
+  margin:.6rem 0 0 8.9%;
+  font:400 1rem/1.35 var(--serif);
+  color:var(--ink);
+}
+.founder-portrait-slot figcaption span {display:block;margin-top:.25rem;font:400 .8rem/1.4 var(--sans);color:var(--muted)}
 .founder-story {grid-area:story;max-width:48ch;line-height:1.55}
 .founder-story p + p {margin-top:.8em}
 .founder-story a {
@@ -178,5 +183,5 @@
     gap:25px;
   }
   .founder-heading h2 {font-size:clamp(2.85rem,10vw,4rem)}
-  .founder-portrait-slot {width:clamp(10rem,50vw,14rem)}
+  .founder-portrait-slot {width:clamp(12rem,61vw,15rem)}
 }
