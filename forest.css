@@ -115,11 +115,48 @@
 .survey-intro h2 {max-width:9em;color:var(--title);font:400 clamp(2.6rem,5vw,5.25rem)/1.04 var(--serif);letter-spacing:-.04em}
 .survey-intro p {margin-top:1.15rem;line-height:1.6}
 .survey-direct {display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;font-size:.94rem}
-.survey-frame {display:block;width:100%;height:2250px;border:0;scroll-margin-top:12px}
+.survey-embed {container-type:inline-size}
+.survey-frame {display:block;width:100%;height:1550px;border:0;scroll-margin-top:12px}
+/* Google Forms wraps long question labels differently at each embed width. */
+@supports (width:1cqw) {
+  .survey-frame {height:max(1460px,2480px - 150cqw,3545px - 400cqw,4445px - 670cqw)}
+}
 @media (max-width:760px) {
   .atelier-survey {grid-template-columns:minmax(0,1fr);gap:22px;padding-block:42px}
-  .survey-frame {height:2550px}
   .survey-intro h2 {max-width:none}
   .survey-intro p {margin-top:.75rem}
   .survey-direct {margin-top:0}
 }
+
+.brand-story {
+  display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+  background:var(--paper);color:var(--ink);
+}
+.brand-image {position:relative;min-width:0;margin:0;isolation:isolate;overflow:hidden;background:#e6d8cb}
+.brand-image-crop {position:absolute;inset:0;overflow:hidden}
+.brand-image img {display:block;width:100%;height:100%;object-fit:cover;object-position:37% 56%;transform-origin:37% 56%;transition:transform .65s ease}
+.brand-image.is-close img {transform:scale(1.7)}
+.brand-image figcaption {
+  position:absolute;bottom:22px;left:var(--space);max-width:calc(100% - var(--space) - 78px);
+  padding:6px 10px;background:#faf5ebeb;color:#322b25;font-size:.81rem;line-height:1.35;
+}
+.brand-image figcaption span {color:#62554b}
+.stitch-zoom {display:grid;place-items:center;position:absolute;right:22px;bottom:18px;width:46px;height:46px;
+  padding:0;border:1px solid #62574a;border-radius:50%;background:#faf5ebed;color:#322b25;cursor:pointer}
+.stitch-zoom span {font:400 1.65rem/1 var(--sans)}
+.stitch-zoom:focus-visible {outline:3px solid #201912;outline-offset:3px}
+.brand-copy {align-self:center;max-width:41rem;padding:clamp(60px,8.5vw,150px) clamp(28px,5.1vw,90px)}
+.brand-copy .brand-origin {margin:0 0 1.65rem;font-size:.85rem;color:var(--muted)}
+.brand-copy h2 {margin:0 0 1.2rem;font:400 clamp(2.85rem,5.15vw,6.1rem)/1.01 var(--serif);letter-spacing:-.043em;color:var(--title)}
+.brand-copy p {margin:.85rem 0 0;line-height:1.58}
+.brand-story-link {display:inline-flex;align-items:center;min-height:44px;margin:1.05rem 0 0;font-size:.97rem;text-decoration:underline;text-underline-offset:.35em}
+@media (max-width:760px) {
+  .brand-story {grid-template-columns:1fr}
+  .brand-image {aspect-ratio:3/2}
+  .brand-image img {object-position:40% 56%}
+  .brand-copy {max-width:37rem;padding:34px var(--space) 38px}
+  .brand-copy .brand-origin {margin-bottom:1.1rem}
+  .brand-image figcaption {left:16px;bottom:14px}
+  .stitch-zoom {right:14px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce) {.brand-image img {transition:none}}
