@@ -23,7 +23,33 @@
 .catalog {padding-top:clamp(36px,4.7vw,72px)}
 .grid {column-gap:clamp(12px,1.35vw,22px);row-gap:clamp(24px,2.2vw,36px)}
 .card .label {margin-top:9px}
-.card:hover h3 {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+/* Matching feedback on the homepage edit and the full collection. */
+:is(.catalog .card, .collection-preview-list a):focus-visible {
+  outline:2px solid currentColor;outline-offset:5px;
+}
+:is(.catalog .card, .collection-preview-list a):is(:active,:focus-visible) {
+  --card-lift:-3px;--card-nudge:3px;--card-underline:underline;
+}
+@media (hover:hover) and (pointer:fine) {
+  :is(.catalog .card, .collection-preview-list a):hover {
+    --card-lift:-3px;--card-nudge:3px;--card-underline:underline;
+  }
+}
+:is(.catalog .card, .collection-preview-list a) h3 {
+  text-decoration:var(--card-underline, none);
+  text-decoration-thickness:1px;text-underline-offset:.18em;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .catalog .card .photo-window, .collection-preview-list img {
+    transform:translateY(var(--card-lift, 0px));
+    transition:transform 320ms cubic-bezier(.2,.65,.25,1);
+  }
+  .collection-preview-caption i {
+    transform:translateX(var(--card-nudge, 0px));
+    transition:transform 320ms cubic-bezier(.2,.65,.25,1);
+  }
+}
+
 
 .workshop-spread {grid-template-columns:minmax(0,min(46%,29rem)) minmax(0,1fr)}
 .about {margin-top:clamp(36px,4.7vw,72px)}

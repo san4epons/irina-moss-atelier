@@ -6,6 +6,12 @@
   const picker = find('colors');
   const thumbs = find('thumbs');
   const query = new URLSearchParams(location.search);
+  const kitPicker = find('p-kit');
+  const orderLabel = find('p-order-label');
+  const defaultOrderLabel = orderLabel?.textContent;
+  if (kitPicker && Array.from(kitPicker.options).some(option => option.value === query.get('kit'))) {
+    kitPicker.value = query.get('kit');
+  }
   function bounded(input, maximum, fallback) {
     if (input === null || !/^\d+$/.test(input)) return fallback;
     return Math.min(Number(input), maximum);
@@ -17,6 +23,10 @@
     const url = new URL(location.href);
     url.searchParams.set('color', color);
     url.searchParams.set('shot', shot);
+    if (kitPicker) {
+      if (kitPicker.selectedIndex === 0) url.searchParams.delete('kit');
+      else url.searchParams.set('kit', kitPicker.value);
+    }
     history.replaceState(history.state, '', url);
   }
 
@@ -30,13 +40,19 @@
     for (const btn of thumbs.children) btn.setAttribute('aria-pressed', Number(btn.dataset.shot) === shot);
   }
 
+  function showOffer(variant) {
+    const offer = (kitPicker && variant.offers?.[kitPicker.value]) || variant;
+    find('p-price').textContent = offer.price;
+    const mobilePrice = document.querySelector('.model-mobile-price');
+    if (mobilePrice) mobilePrice.textContent = offer.price;
+    find('p-order').href = offer.order;
+    if (orderLabel) orderLabel.textContent = offer.orderLabel || defaultOrderLabel;
+  }
+
   function chooseColor() {
     const variant = model.variants[color];
     for (const btn of picker.children) btn.setAttribute('aria-pressed', Number(btn.dataset.color) === color);
-    find('p-price').textContent = variant.price;
-    const mobilePrice = document.querySelector('.model-mobile-price');
-    if (mobilePrice) mobilePrice.textContent = variant.price;
-    find('p-order').href = variant.order;
+    showOffer(variant);
     find('p-more').href = variant.more;
     find('spec-color').textContent = variant.color;
     find('specs').replaceChildren(...variant.specs.map(([name, value]) => {
@@ -78,6 +94,10 @@
     color = Number(btn.dataset.color);
     shot = 0;
     chooseColor();
+    save();
+  });
+  kitPicker?.addEventListener('change', () => {
+    showOffer(model.variants[color]);
     save();
   });
   thumbs.addEventListener('click', event => {

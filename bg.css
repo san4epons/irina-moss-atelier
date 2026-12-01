@@ -1,0 +1,137 @@
+.bg-opening, .bg-material, .bg-fit, .bg-order {
+  padding: clamp(40px, 5.2vw, 90px) var(--model-space);
+}
+.bg-opening, .bg-material, .bg-fit, .bg-order-grid {
+  display: grid;
+  align-items: center;
+  gap: var(--model-gap);
+}
+.bg-opening {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  padding-block: clamp(20px, 3vw, 48px);
+  background: var(--about);
+}
+.bg-opening-copy {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+}
+.bg-opening h1 {
+  margin: .035em 0 .11em -.035em;
+  font: 400 clamp(6.6rem, 11vw, 12rem)/.95 var(--serif);
+  letter-spacing: -.065em;
+}
+.bg-kind, .bg-opening figcaption, .bg-wear-photos figcaption {
+  font-size: .86rem;
+  color: var(--muted);
+}
+.bg-lede, .bg-material-copy p, .bg-fit-copy p {
+  max-width: 35ch;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  line-height: 1.53;
+  text-wrap: pretty;
+}
+.bg-chapter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  min-height: 44px;
+  margin-top: 16px;
+  font-size: .9rem;
+  text-underline-offset: .3em;
+}
+.bg-opening-figure {width: min(100%, 69svh, 660px); justify-self: center;}
+.bg-opening-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  object-position: center 27%;
+}
+.bg-opening figcaption, .bg-wear-photos figcaption {margin-top: 7px;}
+.bg-material {grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);}
+.bg-material img {width: 100%; height: auto;}
+.bg-material-copy h2, .bg-fit h2, .bg-order h2 {
+  font: 400 clamp(2.6rem, 5.25vw, 6rem)/1.04 var(--serif);
+  letter-spacing: -.045em;
+}
+.bg-material-copy p, .bg-fit-copy h2 + p {margin-top: clamp(15px, 2vw, 28px);}
+.bg-fit {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.bg-measure {margin: clamp(18px, 2.4vw, 36px) 0 12px; padding-top: 16px; border-top: 1px solid var(--line);}
+.bg-measure dt {font-size: .86rem; color: var(--muted);}
+.bg-measure dd {
+  margin-top: 4px;
+  font: 400 clamp(1.9rem, 3.25vw, 3.9rem)/1.22 var(--serif);
+  letter-spacing: -.032em;
+}
+.bg-measure dd span {font: 400 .42em var(--sans); letter-spacing: 0;}
+.bg-wear-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 24px);
+}
+.bg-wear-photos img {width: 100%; height: auto; aspect-ratio: 2 / 3;}
+.bg-order {border-top: 1px solid var(--line);}
+.bg-order-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  margin-top: clamp(22px, 3vw, 46px);
+}
+.bg-order .model-image-surface {
+  height: clamp(330px, 51svh, 590px);
+  background: var(--about);
+}
+.bg-order .model-choice {max-width: none;}
+.bg-order .model-color-line, .bg-kit-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+.bg-kit-line label {font-size: .88rem; color: var(--muted);}
+.bg-kit-line select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: .95rem;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+.bg-order details {border-block: 1px solid var(--line);}
+.bg-order details summary {cursor: pointer; width: fit-content; padding-block: 13px; font-size: .91rem;}
+.bg-order #specs > div:last-child {border-bottom: 0;}
+.bg-order .model-purchase {margin-block: 0; border-top: 0;}
+.bg-order .model-price {display: block;}
+.bg-order .model-service {gap: 0 20px;}
+@media (max-width: 750px) {
+  .bg-opening, .bg-material, .bg-fit, .bg-order-grid {grid-template-columns: 1fr; gap: 22px;}
+  .bg-opening {padding-block: 4px 24px;}
+  .bg-opening-copy {display: block;}
+  .bg-opening-copy > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 16px;
+  }
+  .bg-opening h1 {grid-area: 1 / 1; font-size: clamp(4.9rem, 16vw, 7.5rem);}
+  .bg-opening .bg-kind {grid-area: 1 / 2;}
+  .bg-lede, .bg-chapter-link {grid-column: 1 / -1;}
+  .bg-opening-figure {width: 100%; max-width: 34rem;}
+  .bg-lede, .bg-material-copy p, .bg-fit-copy p {max-width: 44ch;}
+  .bg-chapter-link {margin-top: 6px;}
+  .bg-material-copy {grid-row: 1;}
+  .bg-order .model-choice {margin: 0;}
+  .bg-order .model-image-surface {height: clamp(275px, 43svh, 385px);}
+  .bg-order .model-purchase {row-gap: 13px;}
+}
+@media (max-width: 380px) {
+  .bg-opening {gap: 12px;}
+  .bg-kit-line select {width: 100%;}
+}
