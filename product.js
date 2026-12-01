@@ -34,7 +34,8 @@
     const variant = model.variants[color];
     for (const btn of picker.children) btn.setAttribute('aria-pressed', Number(btn.dataset.color) === color);
     find('p-price').textContent = variant.price;
-    document.querySelector('.model-mobile-price').textContent = variant.price;
+    const mobilePrice = document.querySelector('.model-mobile-price');
+    if (mobilePrice) mobilePrice.textContent = variant.price;
     find('p-order').href = variant.order;
     find('p-more').href = variant.more;
     find('spec-color').textContent = variant.color;

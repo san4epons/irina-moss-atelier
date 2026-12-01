@@ -168,6 +168,11 @@
   background:var(--milk);
   border-block:1px solid var(--line);
 }
+.collection-preview-header,
+.collection-preview-list {
+  max-width:84rem;
+  margin-inline:auto;
+}
 .collection-preview-header {
   display:flex;
   justify-content:space-between;
@@ -180,9 +185,11 @@
 .collection-preview-all {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;font-size:.94rem;text-underline-offset:.3em}
 .collection-preview-list {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(12px,1.8vw,28px);
-  margin:0;padding:0;
+  grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));
+  align-items:center;
+  gap:clamp(16px,2.4vw,36px);
+  margin-block:0;
+  padding:0;
   list-style:none;
 }
 .collection-preview-list a {display:block;text-decoration:none}
@@ -192,26 +199,23 @@
   object-fit:contain;
 }
 .collection-preview-caption {
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:.25rem .75rem;flex-wrap:wrap;
+  display:grid;
+  gap:.15rem;
   padding-top:.7rem;
 }
+.collection-preview-lead .collection-preview-caption {
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:.25rem .75rem;flex-wrap:wrap;
+}
 .collection-preview-caption h3 {font:400 clamp(1.55rem,2.2vw,2.3rem)/1.15 var(--serif);letter-spacing:-.025em}
+.collection-preview-lead h3 {font-size:clamp(2rem,3.8vw,3.6rem)}
 .collection-preview-caption span {font-size:.875rem;color:var(--muted)}
 .collection-preview-list a:is(:hover,:focus-visible) h3 {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 @media (max-width:680px) {
   .collection-preview-list {
-    grid-template-columns:none;
-    grid-auto-flow:column;
-    grid-auto-columns:min(81%,22rem);
-    gap:12px;
-    margin-inline:calc(0px - var(--space));
-    padding:6px var(--space) .75rem;
-    overflow-x:auto;
-    scroll-snap-type:x proximity;
-    scroll-padding-inline:var(--space);
-    scrollbar-width:thin;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:clamp(22px,6vw,34px) 12px;
   }
-  .collection-preview-list li {scroll-snap-align:start}
-  .collection-preview-caption {display:grid;gap:.2rem}
+  .collection-preview-lead {grid-column:1 / -1}
 }
