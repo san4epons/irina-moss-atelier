@@ -44,5 +44,7 @@ function followLegacyLink() {
   if (routes[hash]) location.replace(routes[hash] + location.search + (hash === '#service' ? '' : hash));
 }
 window.addEventListener('hashchange', followLegacyLink);
-window.addEventListener('pageshow', () => menu(false));
+window.addEventListener('pageshow', event => {
+  if (event.persisted) menu(false);
+});
 followLegacyLink();

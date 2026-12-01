@@ -7,7 +7,7 @@
 .mast .mast-actions {justify-self:end}
 .mast .menu-button {
   display:inline-flex;align-items:center;justify-self:start;gap:10px;
-  min-height:44px;padding:0 3px 0 0;font-size:.875rem;
+  min-height:44px;padding:0 3px 0 0;font-size:.875rem;color:inherit;
 }
 .menu-lines {display:block;width:18px;height:7px;position:relative}
 .menu-lines::before,.menu-lines::after {
@@ -17,16 +17,28 @@
 [aria-expanded=true] .menu-lines::before {top:3px;transform:rotate(45deg)}
 [aria-expanded=true] .menu-lines::after {bottom:3px;transform:rotate(-45deg)}
 .mobile-menu {
-  display:grid;position:fixed;left:var(--space);top:var(--mast-height);bottom:auto;
-  width:min(340px,100%);padding:16px 27px;background:var(--paper);
-  border:1px solid var(--line);border-top:0;box-shadow:0 16px 32px rgb(16 15 13 / 10%);
+  display:grid;
+  position:fixed;top:var(--mast-height);left:max(0px,calc(var(--space) - 1rem));
+  width:min(15.5rem,calc(100% - 1rem));
+  max-height:calc(100vh - var(--mast-height));
+  max-height:calc(100dvh - var(--mast-height));
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:.375rem 1rem;
+  color:var(--ink);background:var(--milk);
+  border:1px solid var(--line);border-top:0;
+  box-shadow:0 5px 14px rgb(16 15 13 / 6%);
 }
 .mobile-menu a {
-  display:flex;align-items:center;min-height:54px;font:400 1.4rem/1.26 var(--serif);
-  text-decoration:none;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;min-height:44px;padding-block:.5rem;
+  font:400 .875rem/1.45 var(--sans);
+  text-decoration:none;
 }
-.mobile-menu a:last-child {border-bottom:0}
-.mobile-menu a:hover,.mobile-menu a:focus-visible {text-decoration:underline;text-underline-offset:.2em}
+.mobile-menu a[href$="#anketa"] {
+  margin-top:.25rem;padding-top:.7rem;
+  border-top:1px solid var(--line);color:var(--muted);
+}
+.mobile-menu a:hover,.mobile-menu a:focus-visible {text-decoration:underline;text-underline-offset:.28em}
+.mobile-menu a:focus-visible {outline-offset:-2px}
 .studio-story {
   display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
   grid-template-areas:"heading plate" "text plate";align-content:center;
@@ -58,10 +70,10 @@
 @media (max-width:700px) {
   .mast {padding-inline:clamp(12px,4vw,22px);gap:5px}
   .mast .brand {width:clamp(102px,32vw,185px)}
-  .mast .menu-button {gap:6px}
+  .mast .menu-button {gap:6px;font-size:.8125rem}
   .mast .palette-picker>summary {font-size:.8rem;gap:4px}
   .mast summary .palette-chips {width:17px}
-  .mobile-menu {left:0;width:100%;padding:8px var(--space) 16px;border-inline:0}
+  .mobile-menu {left:0;padding-inline:clamp(12px,4vw,22px);border-left:0}
   .studio-story {
     grid-template-columns:1fr;grid-template-areas:"heading" "plate" "text";
     padding:38px var(--space) 36px;row-gap:20px;
