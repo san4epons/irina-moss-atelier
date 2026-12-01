@@ -14,7 +14,7 @@
 <meta property="og:image:alt" content="MARÙ в зимнем еловом лесу · визуализация ИИ">
 <script src="palettes.js"></script>
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="workshop.css">
-<link rel="stylesheet" href="forest.css">
+<link rel="stylesheet" href="forest.css?v=kalka">
 </head><body data-page="home"><a class="skip" href="#main">К содержанию</a>
 <header class="mast" id="top">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -54,17 +54,26 @@
   </div>
 </section>
 <section class="brand-story" id="masterskaya" aria-labelledby="brand-story-title">
-  <figure class="brand-image">
-    <div class="brand-image-crop"><img src="assets/atelier-hand-stitch.webp" srcset="assets/atelier-hand-stitch-small.webp 820w, assets/atelier-hand-stitch.webp 1536w" sizes="(max-width:760px) 100vw, 65vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Руки мастера протягивают светлую нить вдоль края кожаной детали"></div>
-    <figcaption>Ручной шов <span>· визуализация ИИ</span></figcaption>
-    <button class="stitch-zoom" type="button" aria-label="Увеличить фотографию ручного шва" hidden><span aria-hidden="true">+</span></button>
-  </figure>
+  <div class="brand-opening">
+    <header class="brand-heading">
+      <p class="brand-origin">Санкт-Петербург · с 2013 года</p>
+      <h2 id="brand-story-title">Мастерская <span>Ирины Мосс</span></h2>
+    </header>
+    <figure class="brand-image">
+      <picture id="pattern-photo">
+        <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/maru-pattern-phone.webp">
+        <img src="assets/maru-pattern-wide.webp" srcset="assets/maru-pattern-medium.webp 1000w, assets/maru-pattern-wide.webp 1680w" sizes="100vw" width="1680" height="946" loading="lazy" decoding="async" alt="Карандашный контур сумки MARÙ на светлой кальке. Рука приподнимает лист над деталью из чёрной зернистой кожи.">
+      </picture>
+      <figcaption>Выкройка MARÙ · визуализация ИИ</figcaption>
+      <button class="pattern-zoom" type="button" aria-label="Увеличить выкройку MARÙ" aria-controls="pattern-photo" hidden><span aria-hidden="true">+</span></button>
+    </figure>
+  </div>
   <div class="brand-copy">
-    <p class="brand-origin">Санкт-Петербург · с 2013 года</p>
-    <h2 id="brand-story-title">Мастерская<br>Ирины Мосс</h2>
-    <p>Ирина Мосс, модельер-дизайнер изделий из кожи, основала в Петербурге собственную марку. В её мастерской сумки и аксессуары шьют малыми сериями.</p>
-    <p>Работая над новой моделью, Ирина проверяет, как ручка ложится в ладонь и держит ли пустая сумка форму. Готовое изделие она осматривает лично.</p>
-    <a class="brand-story-link" href="atelier.html#about">Подробнее о мастерской</a>
+    <p class="brand-lead">Ирина Мосс, модельер-дизайнер изделий из кожи, основала в Петербурге собственную марку. В её мастерской сумки и аксессуары шьют малыми сериями.</p>
+    <div class="brand-method">
+      <p>Работая над новой моделью, Ирина проверяет, как ручка ложится в ладонь и держит ли пустая сумка форму. Готовое изделие она осматривает лично.</p>
+      <a class="brand-story-link" href="atelier.html#about">Подробнее о мастерской</a>
+    </div>
   </div>
 </section>
 <section class="atelier-survey" id="anketa" aria-labelledby="survey-title">
@@ -89,5 +98,5 @@
   </details>
 </template>
 <script src="navigation.js"></script>
-<script src="products.js"></script><script src="shop.js"></script><script src="forest-depth.js"></script><script src="forest-tilt.js"></script><script src="forest-scene.js"></script><script src="brand-story.js"></script>
+<script src="products.js"></script><script src="shop.js"></script><script src="forest-depth.js"></script><script src="forest-tilt.js"></script><script src="forest-scene.js"></script><script src="brand-story.js?v=kalka"></script>
 </body></html>
