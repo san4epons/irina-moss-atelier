@@ -1,0 +1,125 @@
+/* The plate and the relief renderer share exactly the same framing at every size. */
+.forest-campaign {
+  --forest-x:0px;--forest-y:0px;--forest-roll:0deg;
+  position:relative;isolation:isolate;overflow:hidden;display:block;
+  height:calc(100vh - var(--mast-height));height:calc(100dvh - var(--mast-height));min-height:260px;
+  margin:0;padding:0;background:#14221b;color:#fffdf6;
+}
+.forest-stage {
+  --forest-photo-x:.5;--forest-photo-y:.52;
+  position:absolute;inset:0;margin:0;overflow:hidden;
+}
+.forest-stage:focus-visible {outline:2px solid #fffdf6;outline-offset:-6px}
+.forest-plate {
+  position:absolute;inset:-1px;pointer-events:none;
+  transform:translate3d(var(--forest-x),var(--forest-y),0) rotate(var(--forest-roll)) scale(1.055);
+}
+.forest-plate picture,.forest-image,.forest-relief,.forest-snow {
+  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+}
+.forest-stage .forest-image {
+  object-fit:cover;object-position:calc(var(--forest-photo-x) * 100%) calc(var(--forest-photo-y) * 100%);
+}
+.forest-relief[hidden],.forest-toggle[hidden] {display:none}
+.forest-stage::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,19,15,.55),rgba(8,19,15,.12) 36%,transparent 57%),
+    linear-gradient(0deg,rgba(5,15,12,.48),transparent 25%);
+}
+.forest-snow {z-index:1}
+.forest-credit {
+  position:absolute;right:var(--space);bottom:18px;z-index:2;
+  margin:0;color:#fffcf3;font-size:.73rem;line-height:1.35;
+  text-shadow:0 1px 5px #07110a;
+}
+.forest-copy {
+  position:absolute;z-index:2;bottom:clamp(40px,6vw,104px);left:var(--space);
+  max-width:min(40%,510px);pointer-events:none;color:#fffdf6;
+}
+.forest-copy .provenance {font-size:clamp(.8rem,1vw,.96rem)}
+.forest-campaign .forest-copy h1 {
+  margin:10px 0 14px;font:400 clamp(4.5rem,8vw,7.6rem)/.97 var(--serif);
+  letter-spacing:-.043em;
+}
+.forest-copy .model-description {max-width:31ch;font-size:clamp(.96rem,1.22vw,1.2rem)}
+.forest-copy .model-link {
+  display:inline-flex;align-items:center;gap:22px;min-height:46px;margin:23px 0 0;
+  padding:10px 18px;font-size:.93rem;text-decoration:none;
+  background:#f6f4eb;color:#17221a;pointer-events:auto;
+}
+.forest-copy .model-link:hover {background:#fff}
+.forest-copy .model-link:focus-visible,.forest-toggle:focus-visible {outline:2px solid #fffdf6;outline-offset:3px}
+.forest-controls {
+  position:absolute;z-index:3;top:clamp(14px,2.4vw,36px);right:var(--space);
+  display:flex;align-items:center;gap:10px;pointer-events:none;color:#fffdf6;
+}
+.forest-guide {
+  margin:0;font-size:.78rem;line-height:1.25;color:#fffdf6;text-shadow:0 1px 5px #030c07;
+}
+@media (hover:none) {
+  .forest-guide {display:none}
+}
+.forest-controls:has(.forest-tilt:not([hidden])) .forest-guide {display:none}
+.forest-tilt {
+  min-height:44px;padding:0 13px;border:1px solid #f6f4ed80;border-radius:22px;
+  color:#fffdf6;background:rgb(8 20 15 / 68%);font-size:.875rem;pointer-events:auto;
+}
+.forest-tilt:focus-visible {outline:2px solid #fffdf6;outline-offset:3px}
+.forest-tilt:disabled {cursor:default}
+.forest-controls:has(.forest-toggle[hidden]) .forest-guide,
+.forest-controls:has(.forest-toggle[aria-pressed=true]) .forest-guide {visibility:hidden}
+.forest-toggle {
+  display:inline-grid;place-items:center;position:relative;width:44px;height:44px;
+  padding:0;border:1px solid #f6f4edb0;border-radius:50%;
+  color:#fffdf6;background:rgb(8 20 15 / 68%);pointer-events:auto;cursor:pointer;
+}
+.forest-toggle::before {
+  content:"";width:8px;height:12px;border-left:2px solid currentColor;border-right:2px solid currentColor;
+}
+.forest-toggle[aria-pressed=true]::before {
+  width:0;height:0;margin-left:3px;border:0;border-block:6px solid transparent;border-left:9px solid currentColor;
+}
+.forest-toggle-label,.forest-sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (orientation:portrait) {
+  .forest-stage {--forest-photo-x:.55;--forest-photo-y:.55}
+  .forest-stage::after {background:linear-gradient(0deg,#06110ce6 0%,rgba(5,16,12,.59) 23%,transparent 52%)}
+  .forest-copy {left:var(--space);bottom:31px;max-width:calc(100% - 2 * var(--space))}
+  .forest-copy .provenance {font-size:.77rem}
+  .forest-campaign .forest-copy h1 {font-size:clamp(3.55rem,14vw,5.25rem);margin:7px 0 7px}
+  .forest-copy .model-description {max-width:32ch;font-size:.92rem;line-height:1.37}
+  .forest-copy .model-link {min-height:44px;margin-top:12px;padding:8px 14px;gap:17px;font-size:.85rem}
+  .forest-credit {bottom:9px;right:var(--space);font-size:.65rem}
+  .forest-controls {top:11px;right:14px;gap:6px}
+  .forest-guide {font-size:.73rem}
+}
+@media (orientation:landscape) and (max-width:700px), (orientation:landscape) and (max-height:520px) {
+  .forest-copy {left:20px;bottom:18px;max-width:40%}
+  .forest-campaign .forest-copy h1 {font-size:3.4rem;margin:5px 0}
+  .forest-copy .provenance,.forest-copy .model-description {font-size:.77rem}
+  .forest-copy .model-link {margin-top:9px;min-height:42px;padding:7px 12px}
+  .forest-controls {top:8px;right:13px}
+  .forest-credit {bottom:9px;right:14px}
+}
+@media (min-width:1200px) and (min-aspect-ratio:23/10) {
+  .forest-plate {transform:translate3d(var(--forest-x),var(--forest-y),0) rotate(var(--forest-roll)) scale(1.035)}
+}
+
+.atelier-survey {
+  display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+  align-items:start;gap:clamp(32px,6vw,104px);
+  padding:clamp(48px,7vw,112px) var(--space);
+  color:var(--ink);background:var(--milk);
+}
+.survey-intro {max-width:31rem}
+.survey-intro .survey-addressee {margin:0 0 1rem;color:var(--muted);font-size:.875rem}
+.survey-intro h2 {max-width:9em;color:var(--title);font:400 clamp(2.6rem,5vw,5.25rem)/1.04 var(--serif);letter-spacing:-.04em}
+.survey-intro p {margin-top:1.15rem;line-height:1.6}
+.survey-direct {display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;font-size:.94rem}
+.survey-frame {display:block;width:100%;height:2250px;border:0;scroll-margin-top:12px}
+@media (max-width:760px) {
+  .atelier-survey {grid-template-columns:minmax(0,1fr);gap:22px;padding-block:42px}
+  .survey-frame {height:2550px}
+  .survey-intro h2 {max-width:none}
+  .survey-intro p {margin-top:.75rem}
+  .survey-direct {margin-top:0}
+}

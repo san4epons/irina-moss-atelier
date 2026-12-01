@@ -1,0 +1,88 @@
+.mobile-collection {display:none}
+.mast nav a {white-space:nowrap}
+[data-page=collection] .mast a[href^="collection.html"],
+[data-page=buyers] .mast a[href^="buyers.html"] {text-decoration:underline;text-underline-offset:.4em}
+
+.introduction,.collection-invite,.buyers-intro {padding:clamp(36px,6vw,92px) var(--space)}
+.introduction {
+  display:grid;grid-template-columns:1fr 1fr;align-items:baseline;
+  gap:clamp(32px,8vw,130px);background:var(--milk);
+}
+.introduction h2,.collection-invite h2 {max-width:16ch}
+.introduction p {max-width:47ch;font-size:clamp(1rem,1.3vw,1.24rem);line-height:1.55}
+.text-link {
+  display:inline-flex;align-items:baseline;gap:.55em;width:fit-content;
+  min-height:44px;padding-block:10px;font-size:.92rem;text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:.32em;
+}
+.text-link span,.journey-button span {text-decoration:none}
+.introduction .text-link {margin-top:12px}
+.about {margin:0}
+.collection-invite {display:flex;align-items:center;justify-content:space-between;gap:26px}
+.collection-invite h2 {max-width:none}
+.journey-button {
+  display:inline-flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,54px);
+  flex:none;min-height:48px;padding:12px 21px;background:var(--ink);color:var(--milk);
+  font-size:.95rem;text-decoration:none;
+}
+.journey-button:hover {background:var(--accent);color:var(--on-accent)}
+.foot-nav {display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:30px}
+.foot-nav a {display:inline-flex;min-height:44px;align-items:center;font-size:.9rem}
+.foot-line {margin-top:18px}
+.product-copy .service-info {display:block;width:fit-content;margin:6px 0}
+.catalog-head h1,.buyers-intro h1 {
+  font:400 clamp(3rem,6.6vw,6.4rem)/1.07 var(--serif);letter-spacing:-.048em;
+}
+.buyers-intro {background:var(--about)}
+.buyers-intro p {font-size:clamp(1.02rem,1.35vw,1.25rem);max-width:45ch;margin-top:18px}
+.buyers-layout {
+  display:grid;grid-template-columns:minmax(160px,.65fr) minmax(0,1.4fr);gap:clamp(30px,8vw,140px);
+  padding:clamp(32px,5vw,80px) var(--space);max-width:1420px;margin:auto;
+}
+.buyers-index {align-self:start;position:sticky;top:calc(var(--mast-height) + 24px);display:grid;justify-items:start}
+.buyers-index a {display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.3em}
+.buyers-articles {max-width:74ch}
+.buyers-articles section {border-top:1px solid var(--line);padding:24px 0 34px;scroll-margin-top:16px}
+.buyers-articles h2 {font-size:clamp(1.9rem,3vw,3rem);margin-bottom:16px}
+.buyers-articles p {max-width:60ch;margin-bottom:10px}
+.buyer-links {display:flex;flex-wrap:wrap;gap:0 24px}
+
+@media (min-width:701px) {
+  .study-frame {
+    --offset:22%;--image:url("assets/xcgcqdu-0.webp");
+    overflow:hidden;background:#272321;
+  }
+  .study-frame[data-detail=leather] {--offset:32%;--crop-y:49%}
+  .study-frame[data-detail=strap] {--offset:27%;--crop-y:53%}
+  .study-frame::before {
+    content:"";position:absolute;inset:-30px;
+    background:var(--image) left var(--crop-y,50%) / cover no-repeat;
+    filter:blur(24px) brightness(.65);
+  }
+  .study-frame img {
+    width:calc(100% - var(--offset));left:var(--offset);right:auto;
+    mask-image:linear-gradient(to right,transparent,black 16%);
+  }
+  .design-study .banner-figure::after {
+    background:linear-gradient(90deg,rgba(18,16,16,.91),rgba(22,20,20,.84) 22%,rgba(22,20,20,.52) 35%,transparent 54%);
+  }
+  .design-study .study-copy {max-width:40%;padding-right:10px}
+  .study-copy p {max-width:29ch}
+}
+@media (max-width:700px) {
+  .mast .brand {width:clamp(89px,28vw,152px)}
+  .mast,.mast-actions {gap:clamp(7px,2.4vw,16px)}
+  .mobile-collection {display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.84rem}
+  .mast .palette-picker>summary {font-size:0;gap:3px;min-width:32px}
+  .introduction {grid-template-columns:1fr;gap:16px}
+  .introduction h2,.collection-invite h2 {font-size:clamp(2.2rem,8vw,3.3rem)}
+  .introduction .text-link {margin-top:4px}
+  .collection-invite {align-items:start;flex-direction:column;gap:18px}
+  .buyers-layout {grid-template-columns:1fr;gap:20px}
+  .buyers-index {position:static;display:flex;gap:0 20px;flex-wrap:wrap}
+}
+@media (max-width:400px) {
+  .catalog-head {gap:8px;flex-wrap:wrap}
+  .catalog-head h1 {font-size:clamp(2.4rem,11vw,3rem)}
+  .catalog-head #count {white-space:nowrap}
+}

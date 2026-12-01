@@ -1,0 +1,79 @@
+.mast {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:12px;padding-inline:var(--space);
+}
+.mast .wordmark {justify-self:center}
+.mast .brand {width:clamp(128px,18vw,265px)}
+.mast .mast-actions {justify-self:end}
+.mast .menu-button {
+  display:inline-flex;align-items:center;justify-self:start;gap:10px;
+  min-height:44px;padding:0 3px 0 0;font-size:.875rem;
+}
+.menu-lines {display:block;width:18px;height:7px;position:relative}
+.menu-lines::before,.menu-lines::after {
+  content:"";height:1px;background:currentColor;position:absolute;inset:0 0 auto;
+}
+.menu-lines::after {top:auto;bottom:0}
+[aria-expanded=true] .menu-lines::before {top:3px;transform:rotate(45deg)}
+[aria-expanded=true] .menu-lines::after {bottom:3px;transform:rotate(-45deg)}
+.mobile-menu {
+  display:grid;position:fixed;left:var(--space);top:var(--mast-height);bottom:auto;
+  width:min(340px,100%);padding:16px 27px;background:var(--paper);
+  border:1px solid var(--line);border-top:0;box-shadow:0 16px 32px rgb(16 15 13 / 10%);
+}
+.mobile-menu a {
+  display:flex;align-items:center;min-height:54px;font:400 1.4rem/1.26 var(--serif);
+  text-decoration:none;border-bottom:1px solid var(--line);
+}
+.mobile-menu a:last-child {border-bottom:0}
+.mobile-menu a:hover,.mobile-menu a:focus-visible {text-decoration:underline;text-underline-offset:.2em}
+.studio-story {
+  display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
+  grid-template-areas:"heading plate" "text plate";align-content:center;
+  column-gap:clamp(28px,6.8vw,130px);row-gap:clamp(16px,2.4vw,36px);
+  padding:clamp(52px,7vw,118px) var(--space);background:var(--milk);
+}
+.studio-title {grid-area:heading;align-self:end}
+.studio-story h1 {font:400 clamp(2.5rem,5.4vw,6rem)/1.04 var(--serif);text-wrap:balance;letter-spacing:-.04em}
+.studio-plate {position:relative;grid-area:plate;align-self:center;isolation:isolate}
+.studio-plate img {width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:55% 52%}
+.studio-plate figcaption {
+  position:absolute;bottom:11px;right:13px;font-size:.73rem;line-height:1.4;
+  padding:3px 7px;background:#1f1b1ad9;color:#fff;
+}
+.studio-prose {grid-area:text;align-self:start;max-width:43ch;font-size:clamp(.97rem,1.1vw,1.12rem)}
+.studio-prose p+p {margin-top:12px}
+.atelier-link {
+  display:inline-flex;align-items:center;gap:.65em;min-height:44px;margin-top:12px;
+  text-underline-offset:.3em;text-decoration-thickness:1px;font-size:.91rem;
+}
+.edition-invite {gap:30px;background:var(--about)}
+.edition-invite h2 {font:400 clamp(3rem,6.6vw,6rem)/1.07 var(--serif);letter-spacing:-.038em}
+.edition-invite h2 a {display:inline-flex;gap:clamp(15px,2vw,40px);align-items:baseline;text-decoration:none}
+.collection-arrow {font-family:var(--sans);font-size:.55em;align-self:center}
+.edition-categories {display:flex;flex-wrap:wrap;gap:12px 30px}
+.edition-categories a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.3em}
+[data-page=collection] .catalog-head {padding-bottom:clamp(18px,2.5vw,36px);border-bottom:1px solid var(--line)}
+[data-page=collection] .controls {margin:14px 0 clamp(20px,2.4vw,34px)}
+@media (max-width:700px) {
+  .mast {padding-inline:clamp(12px,4vw,22px);gap:5px}
+  .mast .brand {width:clamp(102px,32vw,185px)}
+  .mast .menu-button {gap:6px}
+  .mast .palette-picker>summary {font-size:.8rem;gap:4px}
+  .mast summary .palette-chips {width:17px}
+  .mobile-menu {left:0;width:100%;padding:8px var(--space) 16px;border-inline:0}
+  .studio-story {
+    grid-template-columns:1fr;grid-template-areas:"heading" "plate" "text";
+    padding:38px var(--space) 36px;row-gap:20px;
+  }
+  .studio-story h1 {font-size:clamp(2.6rem,9vw,4rem)}
+  .studio-story h1 br {display:none}
+  .studio-plate img {aspect-ratio:1.4}
+  .studio-plate figcaption {bottom:8px;right:8px;font-size:.69rem}
+  .studio-prose {max-width:54ch}
+  .edition-invite {gap:6px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .collection-arrow {transition:transform .23s ease-out}
+  .edition-invite h2 a:hover .collection-arrow {transform:translateX(6px)}
+}

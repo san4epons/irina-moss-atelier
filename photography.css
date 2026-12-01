@@ -1,0 +1,112 @@
+:root {
+  --photo-ratio: 7 / 8;
+}
+
+.photo-window {
+  display:block;
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:var(--photo-ratio);
+  min-width:0;
+  background:var(--canvas);
+}
+.photo-window > img {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:var(--photo-x,50%) var(--photo-y,50%);
+}
+
+.catalog {padding-top:clamp(36px,4.7vw,72px)}
+.grid {column-gap:clamp(12px,1.35vw,22px);row-gap:clamp(24px,2.2vw,36px)}
+.card .label {margin-top:9px}
+.card:hover h3 {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+
+.workshop-spread {grid-template-columns:minmax(0,min(46%,29rem)) minmax(0,1fr)}
+.about {margin-top:clamp(36px,4.7vw,72px)}
+.about-founder .photo-window {width:46px;flex:none}
+.archive-photo {
+  background:var(--canvas) url('assets/tina-archive.webp') center / 100% 100% no-repeat;
+}
+.archive-photo > img {object-fit:contain}
+
+.product-photo {width:min(100%,60dvh);margin-inline:auto}
+.thumbs {justify-content:center}
+.thumbs button {display:block}
+.thumbs .photo-window {width:43px}
+
+
+/* Catalogue tiles, the primary photo and thumbnails display every edge of the source. */
+.card .photo-window > img, .thumbs .photo-window > img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.card .photo-window, .thumbs .photo-window {background:var(--paper)}
+.product-view img {
+  display:block;width:100%;height:auto;max-height:min(65dvh,660px);
+  object-fit:contain;object-position:center;
+}
+.workbench img {--photo-x:33%}
+.photo-tools {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;color:var(--muted);font-size:.78rem}
+.photo-tools .loupe-trigger {position:static;flex:none;min-height:40px;padding:4px 0 4px 8px;border:0;border-radius:0;color:var(--ink);background:none}
+
+.editorial-banner {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;
+  align-items:end;min-height:450px;height:clamp(450px,44vw,730px);
+  margin:0;padding:0;background:#292423;color:#fffaf0;
+}
+.banner-figure,.banner-figure img,.study-frame,.banner-figure::after {position:absolute;inset:0;width:100%;height:100%}
+.banner-figure img {object-fit:cover}
+.banner-figure::after {content:"";pointer-events:none;background:linear-gradient(90deg,rgba(25,18,19,.57),transparent 65%)}
+.campaign .banner-figure img {object-position:68% 50%}
+.campaign .banner-figure::after {background:linear-gradient(90deg,var(--wash),transparent 65%)}
+.design-study .banner-figure::after {background:linear-gradient(90deg,rgba(19,16,16,.88),rgba(19,16,16,.69) 32%,rgba(19,16,16,.12) 63%,transparent 80%)}
+.study-frame[data-detail="form"] img {object-position:56% 55%}
+.study-frame[data-detail="leather"] img {object-position:50% 49%}
+.study-frame[data-detail="strap"] img {object-position:50% 53%}
+.editorial-banner .banner-figure figcaption {
+  position:absolute;z-index:1;right:var(--space);bottom:18px;margin:0;
+  padding:2px 6px;background:#27231ed9;color:#fff;font-size:.75rem;line-height:1.4;
+}
+.banner-copy {
+  position:relative;z-index:1;align-self:end;width:fit-content;max-width:52%;
+  padding:40px var(--space) clamp(35px,5vw,80px);text-shadow:0 1px 5px #18161342;
+}
+.campaign h1 {font:400 clamp(4.5rem,7.5vw,6rem)/1.05 var(--serif);letter-spacing:-.04em;margin:8px 0 12px}
+.study-copy h2 {max-width:12ch}
+.study-copy p {max-width:33ch;margin:12px 0;color:inherit}
+.study-copy .detail-choices {margin:14px 0 0}
+.detail-choices button {color:inherit;border-color:currentColor}
+.detail-choices button[aria-pressed=true] {color:inherit;border-color:currentColor}
+.banner-link {
+  display:inline-flex;align-items:center;min-height:44px;margin-top:24px;
+  padding:10px 20px;background:var(--milk);color:var(--ink);
+  text-shadow:none;text-decoration:none;font-size:.94rem;
+}
+.banner-link:hover {background:var(--canvas)}
+.editorial-banner :focus-visible {outline-color:#fffaf0}
+@media(max-width:700px) {
+  .editorial-banner {display:block;min-height:0;height:auto;color:var(--on-feature);background:var(--feature)}
+  .banner-figure {display:block;position:relative;inset:auto;aspect-ratio:1.12;height:auto}
+  .banner-figure::after {display:none}
+  .campaign .banner-figure img {object-position:69% 52%}
+  .editorial-banner .banner-figure figcaption {right:10px;bottom:9px}
+  .banner-copy {width:100%;max-width:none;padding:22px var(--space) 27px;text-shadow:none}
+  .campaign-copy {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px 10px}
+  .campaign-copy h1 {grid-row:2;font-size:clamp(3.9rem,14vw,5.4rem);margin:0}
+  .campaign-copy .provenance,.campaign-copy .model-description {grid-column:1 / -1}
+  .banner-link,.banner-link:hover {margin:0;padding:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:.32em;font-size:.875rem}
+  .campaign .model-link {grid-column:2;grid-row:2}
+  .study-copy h2 {max-width:none}
+  .study-copy p {max-width:46ch}
+  .study-copy .detail-choices {margin:8px 0 4px}
+  .editorial-banner :focus-visible {outline-color:var(--on-feature)}
+  .workshop-spread {grid-template-columns:1fr}
+  .product-photo {width:100%}
+  .thumbs .photo-window {width:38px}
+}

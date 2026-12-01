@@ -1,0 +1,48 @@
+'use strict';
+
+const mobileMenu = document.querySelector('#mobile-menu');
+const menuButton = document.querySelector('.menu-button');
+function menu(open) {
+  mobileMenu.hidden = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.querySelector('.menu-label').textContent = open ? 'Закрыть' : 'Меню';
+  if (open) {
+    const picker = document.querySelector('.mast .palette-picker[open]');
+    if (picker) picker.open = false;
+  }
+}
+menuButton.addEventListener('click', event => {
+  menu(mobileMenu.hidden);
+  if (!mobileMenu.hidden && !event.detail) mobileMenu.querySelector('a').focus();
+});
+mobileMenu.addEventListener('click', event => {
+  if (event.target.closest('a')) menu(false);
+});
+function outsideMenu(target) {
+  return !mobileMenu.contains(target) && !menuButton.contains(target);
+}
+document.addEventListener('pointerdown', event => {
+  if (!mobileMenu.hidden && outsideMenu(event.target)) menu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!mobileMenu.hidden && outsideMenu(event.target)) menu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !mobileMenu.hidden) {
+    menu(false);
+    menuButton.focus();
+  }
+});
+function followLegacyLink() {
+  if (document.body.dataset.page !== 'home') return;
+  const hash = location.hash;
+  const routes = {
+    '#about': 'atelier.html', '#studio': 'atelier.html', '#berta-details': 'atelier.html',
+    '#contacts': 'buyers.html', '#service': 'buyers.html',
+    '#catalog': 'collection.html', '#accessories': 'collection.html'
+  };
+  if (routes[hash]) location.replace(routes[hash] + location.search + (hash === '#service' ? '' : hash));
+}
+window.addEventListener('hashchange', followLegacyLink);
+window.addEventListener('pageshow', () => menu(false));
+followLegacyLink();
