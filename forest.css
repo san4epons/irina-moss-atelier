@@ -104,30 +104,6 @@
   .forest-plate {transform:translate3d(var(--forest-x),var(--forest-y),0) rotate(var(--forest-roll)) scale(1.035)}
 }
 
-.atelier-survey {
-  display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
-  align-items:start;gap:clamp(32px,6vw,104px);
-  padding:clamp(48px,7vw,112px) var(--space);
-  color:var(--ink);background:var(--milk);
-}
-.survey-intro {max-width:31rem}
-.survey-intro .survey-addressee {margin:0 0 1rem;color:var(--muted);font-size:.875rem}
-.survey-intro h2 {max-width:9em;color:var(--title);font:400 clamp(2.6rem,5vw,5.25rem)/1.04 var(--serif);letter-spacing:-.04em}
-.survey-intro p {margin-top:1.15rem;line-height:1.6}
-.survey-direct {display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;font-size:.94rem}
-.survey-embed {container-type:inline-size}
-.survey-frame {display:block;width:100%;height:1550px;border:0;scroll-margin-top:12px}
-/* Google Forms wraps long question labels differently at each embed width. */
-@supports (width:1cqw) {
-  .survey-frame {height:max(1460px,2480px - 150cqw,3545px - 400cqw,4445px - 670cqw)}
-}
-@media (max-width:760px) {
-  .atelier-survey {grid-template-columns:minmax(0,1fr);gap:22px;padding-block:42px}
-  .survey-intro h2 {max-width:none}
-  .survey-intro p {margin-top:.75rem}
-  .survey-direct {margin-top:0}
-}
-
 .brand-story {
   padding:clamp(54px,8vw,130px) var(--space);
   background:var(--paper);
