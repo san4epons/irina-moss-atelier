@@ -38,7 +38,7 @@ function followLegacyLink() {
   const hash = location.hash;
   const routes = {
     '#about': 'atelier.html', '#studio': 'atelier.html', '#berta-details': 'atelier.html',
-    '#contacts': 'buyers.html', '#service': 'buyers.html',
+    '#service': 'buyers.html',
     '#catalog': 'collection.html', '#accessories': 'collection.html'
   };
   if (routes[hash]) location.replace(routes[hash] + location.search + (hash === '#service' ? '' : hash));
