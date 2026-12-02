@@ -21,14 +21,6 @@ function el(tag, className, value) {
   return node;
 }
 
-function photo(file, label, lazy = true) {
-  const img = el('img');
-  img.src = 'assets/' + file;
-  img.alt = label;
-  if (lazy) img.loading = 'lazy';
-  return img;
-}
-
 function swatch(hue) {
   const node = el('i', 'dot');
   node.style.setProperty('--hue', hue);
@@ -37,12 +29,11 @@ function swatch(hue) {
 }
 
 function itemCard(item) {
-  const {color = 0, shot = 0} = item.cover || {};
+  const {color = 0} = item.cover || {};
   const v = item.variants[color];
   const a = el('a', 'card');
   a.href = modelDestination(item.id);
-  const fig = el('figure', 'photo-window');
-  fig.append(photo(v.images[shot], item.name + ', ' + v.color.toLocaleLowerCase('ru')));
+  const fig = window.makeFramePlan(item.name + ' · общий план', 1050, 1200, 'catalog-plan');
   const label = el('div', 'label');
   label.append(el('h3', '', item.name), el('small', '', v.price));
   const colors = el('div', 'shade');

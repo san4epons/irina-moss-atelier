@@ -47,27 +47,17 @@
 .buyers-articles p {max-width:60ch;margin-bottom:10px}
 .buyer-links {display:flex;flex-wrap:wrap;gap:0 24px}
 
-@media (min-width:701px) {
-  .study-frame {
-    --offset:22%;--image:url("assets/xcgcqdu-0.webp");
-    overflow:hidden;background:#272321;
-  }
-  .study-frame[data-detail=leather] {--offset:32%;--crop-y:49%}
-  .study-frame[data-detail=strap] {--offset:27%;--crop-y:53%}
-  .study-frame::before {
-    content:"";position:absolute;inset:-30px;
-    background:var(--image) left var(--crop-y,50%) / cover no-repeat;
-    filter:blur(24px) brightness(.65);
-  }
-  .study-frame img {
-    width:calc(100% - var(--offset));left:var(--offset);right:auto;
-    mask-image:linear-gradient(to right,transparent,black 16%);
-  }
-  .design-study .banner-figure::after {
-    background:linear-gradient(90deg,rgba(18,16,16,.91),rgba(22,20,20,.84) 22%,rgba(22,20,20,.52) 35%,transparent 54%);
-  }
-  .design-study .study-copy {max-width:40%;padding-right:10px}
-  .study-copy p {max-width:29ch}
+.atelier-plan-study {
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;
+  gap:clamp(30px,8vw,115px);padding:clamp(42px,6.6vw,104px) var(--space);
+  background:var(--paper);border-block:1px solid var(--line);
+}
+.atelier-plan-copy p {max-width:32ch;margin-top:14px}
+.atelier-plan-copy .detail-choices {margin:15px 0 8px}
+.atelier-plan-copy .detail-choices button {color:var(--muted);border-color:var(--line)}
+.atelier-plan-copy .detail-choices button[aria-pressed=true] {color:var(--ink);border-color:currentColor}
+@media (max-width:700px) {
+  .atelier-plan-study {grid-template-columns:1fr;gap:20px}
 }
 @media (max-width:700px) {
   .mast .brand {width:clamp(89px,28vw,152px)}

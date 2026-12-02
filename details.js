@@ -76,94 +76,17 @@ document.addEventListener('keydown', event => {
 }, true);
 
 const studyViews = {
-  form: {file:'xcgcqdu-0.webp', alt:'Чёрная Berta с клапаном и широким ремнём на деревянной скамье', caption:'Силуэт · Berta в чёрной коже', variant:0},
-  leather: {file:'berta-verypery-detail.webp', alt:'Фиолетовая Berta крупно. Видны фактура клапана и нашивка.', caption:'Кожа · зернистая поверхность Berta VeryPery', variant:2},
-  strap: {file:'berta-white-1.webp', alt:'Белая Berta на поясе у модели', caption:'Ремень · посадка белой Berta на поясе', variant:1}
+  form: {label:'Berta · общий план', variant:0},
+  leather: {label:'Berta · зерно кожи и клапан', variant:2},
+  strap: {label:'Berta · ремень на поясе', variant:1}
 };
-const studyFrame = document.querySelector('.study-frame');
+const studyFrame = document.querySelector('.atelier-plan-frame');
 const studyButtons = document.querySelectorAll('button[data-detail]');
 for (const button of studyButtons) {
   button.onclick = () => {
-    const key = button.dataset.detail;
-    studyFrame.dataset.detail = key;
-    const view = studyViews[key];
-    const picture = studyFrame.querySelector('img');
-    picture.src = 'assets/' + view.file;
-    studyFrame.style.setProperty('--image', 'url("assets/' + view.file + '")');
-    picture.alt = view.alt;
-    document.querySelector('#study-caption').textContent = view.caption;
+    const view = studyViews[button.dataset.detail];
+    studyFrame.replaceChildren(window.makeFramePlan(view.label, 1500, 1000));
     document.querySelector('.study-link').href = modelDestination('berta', view.variant, 0);
     for (const other of studyButtons) other.setAttribute('aria-pressed', String(other === button));
   };
-}
-
-const loupe = document.querySelector('#loupe');
-if (loupe) setupLoupe();
-
-function setupLoupe() {
-  const viewport = document.querySelector('#loupe-viewport');
-  const stage = document.querySelector('#loupe-stage');
-  const enlarged = document.querySelector('#loupe-img');
-  const scales = loupe.querySelectorAll('[data-scale]');
-  let magnification = 1;
-  function fitLoupe(focusX = .5, focusY = .5) {
-    if (!loupe.open || !enlarged.naturalWidth || !viewport.clientWidth) return;
-    const scale = Math.min(viewport.clientWidth / enlarged.naturalWidth, viewport.clientHeight / enlarged.naturalHeight) * magnification;
-    enlarged.style.width = Math.round(enlarged.naturalWidth * scale) + 'px';
-    enlarged.style.height = Math.round(enlarged.naturalHeight * scale) + 'px';
-    const width = Math.max(viewport.clientWidth, enlarged.offsetWidth);
-    const height = Math.max(viewport.clientHeight, enlarged.offsetHeight);
-    stage.style.width = width + 'px';
-    stage.style.height = height + 'px';
-    viewport.scrollLeft = width * focusX - viewport.clientWidth / 2;
-    viewport.scrollTop = height * focusY - viewport.clientHeight / 2;
-    for (const btn of scales) btn.setAttribute('aria-pressed', String(Number(btn.dataset.scale) === magnification));
-  }
-
-  function openLoupe() {
-    const photo = document.querySelector('#p-photo');
-    const title = document.querySelector('#p-name').textContent;
-    const colour = document.querySelector('#spec-color').textContent;
-    document.querySelector('#loupe-title').textContent = title + ' · ' + colour;
-    enlarged.alt = photo.alt;
-    magnification = 1;
-    loupe.showModal();
-    enlarged.src = photo.currentSrc || photo.src;
-    if (enlarged.complete) fitLoupe();
-    viewport.focus({preventScroll:true});
-  }
-
-  document.querySelector('#open-loupe').onclick = openLoupe;
-  document.querySelector('#close-loupe').onclick = () => loupe.close();
-  loupe.addEventListener('close', () => {
-    document.querySelector('#open-loupe').focus({preventScroll:true});
-  });
-  enlarged.onload = () => fitLoupe();
-  new ResizeObserver(() => fitLoupe()).observe(viewport);
-  for (const btn of scales) {
-    btn.onclick = () => {
-      const x = (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(1, stage.offsetWidth);
-      const y = (viewport.scrollTop + viewport.clientHeight / 2) / Math.max(1, stage.offsetHeight);
-      magnification = Number(btn.dataset.scale);
-      fitLoupe(x, y);
-    };
-  }
-  let drag = null;
-  viewport.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || magnification === 1) return;
-    drag = {x:event.clientX, y:event.clientY, left:viewport.scrollLeft, top:viewport.scrollTop};
-    viewport.setPointerCapture(event.pointerId);
-    viewport.classList.add('dragging');
-  });
-  viewport.addEventListener('pointermove', event => {
-    if (!drag) return;
-    viewport.scrollLeft = drag.left - (event.clientX - drag.x);
-    viewport.scrollTop = drag.top - (event.clientY - drag.y);
-  });
-  viewport.addEventListener('lostpointercapture', () => { drag = null; viewport.classList.remove('dragging'); });
-  function closeLoupeOnNavigation() {
-    if (loupe.open) loupe.close();
-  }
-  window.addEventListener('popstate', closeLoupeOnNavigation);
-  window.addEventListener('hashchange', closeLoupeOnNavigation);
 }

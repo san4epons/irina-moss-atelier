@@ -1,0 +1,82 @@
+/* Each aperture represents the full future crop. Marks stay inside its measured area. */
+.frame-plan {
+  --frame-ink: var(--ink);
+  --frame-ground: var(--paper);
+  --frame-rule: color-mix(in srgb, var(--frame-ink) 24%, transparent);
+  --frame-corner: color-mix(in srgb, var(--frame-ink) 61%, transparent);
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  container-type: inline-size;
+  aspect-ratio: var(--frame-ratio, 4 / 3);
+  align-content: center;
+  justify-items: center;
+  row-gap: .35rem;
+  padding: 14px 12px;
+  color: var(--frame-ink);
+  background-color: var(--frame-ground);
+  text-align: center;
+}
+.frame-plan::before, .frame-plan::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.frame-plan::before {
+  --stroke: linear-gradient(var(--frame-corner), var(--frame-corner));
+  inset: clamp(5px, 2cqi, 12px);
+  background:
+    var(--stroke) left top, var(--stroke) right top,
+    var(--stroke) left bottom, var(--stroke) right bottom,
+    var(--stroke) left top, var(--stroke) right top,
+    var(--stroke) left bottom, var(--stroke) right bottom;
+  background-size: 15px 1px, 15px 1px, 15px 1px, 15px 1px, 1px 15px, 1px 15px, 1px 15px, 1px 15px;
+  background-repeat: no-repeat;
+  outline: 1px solid var(--frame-rule);
+  outline-offset: -1px;
+}
+.frame-plan::after {
+  --tick: linear-gradient(var(--frame-rule), var(--frame-rule));
+  inset: clamp(6px, 2cqi, 12px);
+  background: var(--tick) center top, var(--tick) center bottom, var(--tick) left center, var(--tick) right center;
+  background-size: 1px 7px, 1px 7px, 7px 1px, 7px 1px;
+  background-repeat: no-repeat;
+}
+.frame-plan .frame-plan-label {
+  display: block;
+  max-width: min(28ch, 94%);
+  color: inherit;
+  font: 400 clamp(.84rem, 4.2cqi, 1.48rem)/1.22 var(--serif);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.frame-plan > small {
+  display: block;
+  max-width: 100%;
+  color: var(--muted);
+  font: 400 clamp(.66rem, 2.5cqi, .79rem)/1.4 var(--sans);
+  letter-spacing: .014em;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+@media (forced-colors: active) {
+  .frame-plan {outline: 1px solid CanvasText;}
+}
+
+/* Set the name in live type so even the navigation can be reviewed without image assets. */
+.wordmark:has(.brand-type) {text-decoration: none;}
+.mast .wordmark .brand-type, .foot-line .brand-type {
+  display: inline-block;
+  width: auto;
+  color: inherit;
+  font: 600 clamp(.85rem, 1.32vw, 1.22rem)/1.2 var(--sans);
+  letter-spacing: .24em;
+  white-space: nowrap;
+  filter: none;
+}
+html[data-palette] .wordmark .brand-type {filter: none;}

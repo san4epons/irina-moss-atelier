@@ -40,7 +40,7 @@
   text-decoration-thickness:1px;text-underline-offset:.18em;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .catalog .card .photo-window, .collection-preview-list img {
+  .catalog .card .catalog-plan, .collection-preview-list .frame-plan {
     transform:translateY(var(--card-lift, 0px));
     transition:transform 320ms cubic-bezier(.2,.65,.25,1);
   }
@@ -55,7 +55,7 @@
 .about {margin-top:clamp(36px,4.7vw,72px)}
 .about-founder .photo-window {width:46px;flex:none}
 .archive-photo {
-  background:var(--canvas) url('assets/tina-archive.webp') center / 100% 100% no-repeat;
+  background:var(--canvas);
 }
 .archive-photo > img {object-fit:contain}
 
