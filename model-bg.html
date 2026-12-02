@@ -14,7 +14,7 @@
 <script src="frame-plan.js"></script>
 <link rel="stylesheet" href="frame-plan.css">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=wire-layout"><link rel="stylesheet" href="workshop.css?v=menu-lines">
-<link rel="stylesheet" href="product.css?v=bg-material-2">
+<link rel="stylesheet" href="product.css?v=visible-specs">
 </head><body data-page="model"><a class="skip" href="#main">К содержанию</a>
 <header class="mast" id="top">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -67,7 +67,10 @@
   <section class="layout-purchase" id="order" aria-labelledby="order-title">
     <div class="purchase-title">
       <h2 id="order-title">Выбрать BG</h2>
-      <details class="purchase-details" id="specifications"><summary>Характеристики</summary><dl id="specs"><div><dt>Размер</dt><dd>17 × 5 × 29 см</dd></div><div><dt>Внутри</dt><dd>Одно отделение и карман</dd></div><div><dt>Ручка</dt><dd>Широкая, для ношения на плече</dd></div></dl></details>
+      <section class="purchase-details" id="specifications" aria-labelledby="specifications-title">
+        <h3 id="specifications-title">Характеристики</h3>
+        <dl id="specs"><div><dt>Размер</dt><dd>17 × 5 × 29 см</dd></div><div><dt>Внутри</dt><dd>Одно отделение и карман</dd></div><div><dt>Ручка</dt><dd>Широкая, для ношения на плече</dd></div></dl>
+      </section>
     </div>
     <div class="purchase-options">
       <div class="purchase-color"><p>Цвет</p><span id="spec-color" hidden>Белый</span><div aria-label="Цвет изделия" class="model-colors" id="colors" role="group"><button aria-pressed="true" data-color="1" type="button"><i aria-hidden="true" class="dot" style="--hue:#EFEDE5"></i>Белый</button><button aria-pressed="false" data-color="0" type="button"><i aria-hidden="true" class="dot" style="--hue:#B59C83"></i>Бежевый</button></div></div>

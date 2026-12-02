@@ -122,8 +122,8 @@
   padding-block: clamp(28px, 4.2vw, 72px);
   border-top: 1px solid var(--line);
 }
-.purchase-details {margin-top: 15px; max-width: 35rem; border: 0;}
-.purchase-details summary {cursor: pointer; min-height: 44px; padding-block: 10px; font-size: .9rem;}
+.purchase-details {margin-top: 15px; max-width: 35rem;}
+.purchase-details h3 {padding-block: 10px; font: 500 .95rem/1.35 var(--sans);}
 .purchase-details dl {margin: 0;}
 .purchase-details dl > div {
   display: grid; grid-template-columns: minmax(7rem, .8fr) 1.2fr;
