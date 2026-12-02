@@ -1,0 +1,48 @@
+.model-page[data-model="bg"] {
+  --bag-light: #fbf8ee;
+  --bag-leather: #e8e2d5;
+  --bag-edge: #d3cbba;
+}
+.model-page[data-model="bg"]:has(#colors [data-color="0"][aria-pressed="true"]) {
+  --bag-light: #ddcbb5;
+  --bag-leather: #bfaa91;
+  --bag-edge: #a8947e;
+}
+.model-page[data-model="bg"] :is(.bg-cover, .bg-handle-frame, .bg-wear) {
+  --frame-ink: #383933;
+  --frame-ground: #e8e6e0;
+  --muted: #555950;
+  align-content: end;
+  padding: clamp(16px, 2.3vw, 32px);
+}
+.bg-cover-drawing, .bg-wear > svg {
+  position: absolute;
+  inset: 5% 7% auto;
+  width: 86%;
+  height: 72%;
+}
+.model-page[data-model="bg"] .bg-handle-frame {
+  --frame-ground: #e0ddd4;
+  justify-items: start;
+  text-align: left;
+  padding: clamp(16px, 3vw, 43px);
+}
+.bg-handle-frame .frame-plan-label {max-width: 29%;}
+.bg-handle-drawing {
+  position: absolute;
+  width: 69%;
+  height: 89%;
+  right: 3%;
+  top: 5.5%;
+}
+.bg-trace {
+  fill: none;
+  stroke: #735a42;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--contour-progress, 1));
+}
+.model-page[data-model="bg"] .bg-wear {--frame-ground: #ebe8e2;}
+.bg-wear > svg {inset-block-start: 4%; height: 71%;}

@@ -1,0 +1,99 @@
+.shoot-guide {
+  max-width: 77rem;
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 88px) var(--space) clamp(56px, 7vw, 106px);
+}
+.shoot-intro, .shoot-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  gap: clamp(28px, 5vw, 80px);
+}
+.shoot-intro {
+  align-items: start;
+  padding-bottom: clamp(25px, 4vw, 57px);
+}
+.shoot-intro h1, .shoot-heading h2, .shoot-copy h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.shoot-intro h1 {font-size: clamp(3.9rem, 8.5vw, 8.3rem);}
+.shoot-intro p {
+  max-width: 37ch;
+  font: 400 clamp(1.35rem, 2.4vw, 2.15rem)/1.24 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.shoot-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.5vw, 32px);
+  margin-top: 12px;
+}
+.shoot-guide a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  font-size: .88rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
+.shoot-guide a:hover {color: var(--accent);}
+.shoot-chapter {
+  align-items: start;
+  padding-block: clamp(28px, 4.5vw, 65px);
+  border-top: 1px solid var(--line);
+  scroll-margin-block-start: 1rem;
+}
+.shoot-chapter:last-child {padding-bottom: 0;}
+.shoot-heading h2 {font-size: clamp(2.5rem, 5.3vw, 4.65rem);}
+.shoot-heading a {color: var(--muted);}
+.shoot-delivery h2 {font-size: clamp(2.1rem, 3.8vw, 3.55rem);}
+.shoot-copy {min-width: 0;}
+.shoot-copy h3 {font-size: clamp(1.55rem, 2.5vw, 2.35rem);}
+.shoot-copy p {
+  max-width: 62ch;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.shoot-copy h3 + p {margin-top: 11px;}
+.shoot-copy p + p {margin-top: .75em;}
+.shoot-copy p + h3 {margin-top: clamp(26px, 3.5vw, 47px);}
+.shoot-take {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.3fr;
+  gap: 1px;
+  margin: clamp(18px, 2.5vw, 32px) 0;
+  padding: 0;
+  list-style: none;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+.shoot-take li {
+  padding: clamp(12px, 1.6vw, 23px);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.shoot-take li span {
+  display: block;
+  margin-bottom: .35em;
+  color: var(--title);
+  font: 400 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--serif);
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .shoot-intro, .shoot-chapter {grid-template-columns: minmax(0, 1fr); gap: 18px;}
+  .shoot-heading {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px;}
+  .shoot-copy p {font-size: .97rem;}
+}
+@media (max-width: 460px) {
+  .shoot-take {grid-template-columns: minmax(0, 1fr);}
+  .shoot-take li {display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: baseline; gap: 8px; padding: 13px 15px;}
+  .shoot-take li span {margin: 0;}
+}

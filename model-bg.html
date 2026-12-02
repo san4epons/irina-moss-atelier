@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="frame-plan.css">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=atelier-signature"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=bg-pearl-frames">
+<link rel="stylesheet" href="bg-editorial.css">
+<link rel="stylesheet" href="bg-contour.css">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -24,6 +26,7 @@
   <a href="collection.html">Коллекция</a>
   <a href="atelier.html">Мастерская</a>
   <a href="buyers.html">Покупателям</a>
+  <a href="shooting.html">Съёмка</a>
   <a href="#contacts">Контакты</a>
 </nav>
 <main id="main"><article class="model-page" data-model="bg" data-layout="portrait">
@@ -35,7 +38,23 @@
     </div>
     <p class="opening-lede">С BG удобно гулять налегке. Вытянутый корпус плавно переходит в широкую ручку. Сумка ложится под локоть, и обе руки остаются свободными.</p>
     <div class="opening-art" id="hero-frame">
-      <span class="frame-plan" role="img" aria-label="BG целиком · вид спереди с широкой ручкой. 4:5, 1200 на 1500 пикселей" style="--frame-ratio: 1200 / 1500"><span class="frame-plan-label">BG целиком · вид спереди с широкой ручкой</span><small>4:5 · 1200 × 1500 px</small></span>
+      <span class="frame-plan bg-cover" role="img" aria-label="Силуэт BG с широкой ручкой. 4:5, 1200 на 1500 пикселей" style="--frame-ratio: 1200 / 1500">
+        <svg class="bg-cover-drawing" viewBox="0 0 320 250" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bg-face" x1="0" x2=".8" y1="0" y2="1">
+              <stop stop-color="var(--bag-light)"/><stop offset=".64" stop-color="var(--bag-leather)"/><stop offset="1" stop-color="var(--bag-edge)"/>
+            </linearGradient>
+            <g id="bg-bag" stroke="#847d71" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+              <path d="M47 140 C56 95 69 57 97 32 C131 1 173 1 202 20 C224 35 242 68 249 104 L241 116 C234 75 218 46 198 30 C173 10 137 11 107 36 C81 58 65 96 55 146Z" fill="var(--bag-edge)"/>
+              <path d="M241 105 Q249 101 253 113 L277 188 Q280 201 267 206 L250 210 241 188Z" fill="var(--bag-edge)"/>
+              <path d="M48 128 Q58 128 70 144 Q87 165 111 164 C162 160 204 128 236 99 Q242 94 245 105 C250 127 262 162 268 189 Q272 204 256 208 L61 230 Q41 231 40 212 Q40 178 48 128Z" fill="url(#bg-face)"/>
+              <path d="M246 109 Q257 152 269 183" fill="none" stroke="#a49b8d" stroke-width=".75"/>
+            </g>
+          </defs>
+          <use href="#bg-bag"/>
+        </svg>
+        <span class="frame-plan-label">Силуэт BG</span><small>4:5 · 1200 × 1500 px</small>
+      </span>
     </div>
   </section>
 
@@ -55,7 +74,13 @@
       <p>По бокам корпус поднимается к широкой ручке. Если смотреть в профиль, видно, как узкое основание багета сочетается с её высокой дугой.</p>
     </div>
     <div class="story-art">
-      <span class="frame-plan" role="img" aria-label="Корпус в три четверти · переход к широкой ручке. 3:2, 1200 на 800 пикселей" style="--frame-ratio: 1200 / 800"><span class="frame-plan-label">Корпус в три четверти · переход к широкой ручке</span><small>3:2 · 1200 × 800 px</small></span>
+      <span class="frame-plan bg-handle-frame" role="img" aria-label="BG в три четверти. Линия очерчивает изгиб от нижнего угла корпуса через широкую ручку. 16:9, 1600 на 900 пикселей" style="--frame-ratio: 16 / 9">
+        <svg class="bg-handle-drawing" viewBox="0 0 320 250" data-bg-contour aria-hidden="true" focusable="false">
+          <use href="#bg-bag"/>
+          <path class="bg-trace" pathLength="1" d="M60 230 Q42 231 40 212 Q40 178 48 128 C58 89 71 55 97 32 C131 1 173 1 202 20 C224 35 242 68 249 104"/>
+        </svg>
+        <span class="frame-plan-label">От корпуса к ручке</span><small>16:9 · 1600 × 900 px</small>
+      </span>
     </div>
   </section>
 
@@ -63,11 +88,32 @@
     <h2 id="study-title">Как носить BG</h2>
     <div class="story-fit-pair" id="study-frame">
       <figure>
-        <span class="frame-plan" role="img" aria-label="В профиль · BG на короткой ручке под локтем. 4:5, 1000 на 1250 пикселей" style="--frame-ratio: 1000 / 1250"><span class="frame-plan-label">В профиль · BG на короткой ручке под локтем</span><small>4:5 · 1000 × 1250 px</small></span>
+        <span class="frame-plan bg-wear" role="img" aria-label="BG в профиль на короткой ручке под локтем. 4:5, 1000 на 1250 пикселей" style="--frame-ratio: 1000 / 1250">
+          <svg viewBox="0 0 170 220" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="bg-wear-figure" fill="none" stroke="#938e83" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M83 11 81 25Q73 31 64 34 52 41 52 61l3 52-6 34q-3 15-1 35l1 31M96 10l-2 12 14 8q9 6 9 23l-2 23q-1 13 3 26l9 30q-1 12-10 18l-3 63M56 126q29 8 64 0m-33 20-9 67"/>
+                <path d="M80 27q6 10 18 2m-30 9q13 5 18 20" opacity=".65"/>
+              </g>
+            </defs>
+            <use href="#bg-wear-figure"/>
+            <use href="#bg-bag" transform="translate(40 27) scale(.31)"/>
+            <path d="M92 37q10 3 12 15l7 27 19-17m-35-14 3 35q2 11 11 9l26-25" fill="none" stroke="#827d73" stroke-width="1.2"/>
+          </svg>
+          <span class="frame-plan-label">В профиль, под локтем</span><small>4:5 · 1000 × 1250 px</small>
+        </span>
         <figcaption><h3>Под локтем</h3><p id="study-note-0">Короткая широкая ручка держит сумку высоко. Багет удобно прижать локтем к боку.</p></figcaption>
       </figure>
       <figure>
-        <span class="frame-plan" role="img" aria-label="В три четверти · BG у бедра на дополнительном ремне. 4:5, 1000 на 1250 пикселей" style="--frame-ratio: 1000 / 1250"><span class="frame-plan-label">В три четверти · BG у бедра на дополнительном ремне</span><small>4:5 · 1000 × 1250 px</small></span>
+        <span class="frame-plan bg-wear" role="img" aria-label="BG у бедра, на дополнительном ремне. 4:5, 1000 на 1250 пикселей" style="--frame-ratio: 1000 / 1250">
+          <svg viewBox="0 0 170 220" aria-hidden="true" focusable="false">
+            <use href="#bg-wear-figure"/>
+            <path d="M53 143 96 33q4-6 7-1l6 102m-54 9L98 34q2-4 3 0l6 101" fill="none" stroke="#807769" stroke-width="1.1"/>
+            <use href="#bg-bag" transform="translate(38 104) scale(.3)"/>
+            <path d="M95 38q9 2 11 13l7 47 3 35-4 6-4-1-2-39-11-46" fill="none" stroke="#827d73" stroke-width="1.2"/>
+          </svg>
+          <span class="frame-plan-label">В три четверти, у бедра</span><small>4:5 · 1000 × 1250 px</small>
+        </span>
         <figcaption><h3>На длинном ремне</h3><p id="study-note-1">Съёмный ремень крепится по бокам и позволяет опустить сумку к бедру. Эту комплектацию можно выбрать при заказе.</p></figcaption>
       </figure>
     </div>
@@ -142,4 +188,5 @@
 </template>
 <script src="navigation.js?v=menu-2"></script>
 <script src="details.js?v=wire-layout"></script><script src="product.js?v=collection-stories"></script>
+<script src="robbie-motion.js?v=bg-contour"></script>
 </body></html>

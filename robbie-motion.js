@@ -1,15 +1,17 @@
 'use strict';
 
 (() => {
-  const relief = document.querySelector('[data-relief-scene]');
-  const flap = document.querySelector('[data-flap-scene]');
-  if (!relief || !flap) return;
-
+  // Only drawings present in the current presentation follow its scroll position.
+  const studies = [];
+  function register(selector, property, start, end) {
+    const drawing = document.querySelector(selector);
+    if (drawing) studies.push({drawing, frame: drawing.closest('.frame-plan'), property, start, end});
+  }
+  register('[data-relief-scene]', '--light-pass', .87, .4);
+  register('[data-flap-scene]', '--flap-open', .87, .4);
+  register('[data-bg-contour]', '--contour-progress', .93, .31);
+  if (!studies.length) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const studies = [
-    {drawing: relief, frame: relief.closest('.frame-plan'), property: '--light-pass'},
-    {drawing: flap, frame: flap.closest('.frame-plan'), property: '--flap-open'},
-  ];
   let pending = 0;
 
   function draw() {
@@ -19,7 +21,7 @@
       const bounds = study.frame.getBoundingClientRect();
       const center = bounds.top + bounds.height / 2;
       // Start low in the viewport and finish before the reader passes the detail.
-      const t = Math.max(0, Math.min(1, (.87 * height - center) / (.47 * height)));
+      const t = Math.max(0, Math.min(1, (study.start - center / height) / (study.start - study.end)));
       const value = (t * t * (3 - 2 * t)).toFixed(4);
       if (study.drawing.style.getPropertyValue(study.property) !== value) {
         study.drawing.style.setProperty(study.property, value);
