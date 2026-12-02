@@ -222,7 +222,7 @@
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:641px),
        (prefers-reduced-motion:no-preference) and (orientation:landscape) {
-  .collection-preview-list {transition:grid-template-columns 620ms cubic-bezier(.36,0,.2,1)}
+  .collection-preview-list {transition:grid-template-columns 500ms cubic-bezier(.36,0,.2,1)}
 }
 @media (max-width:980px) {
   .collection-preview {display:grid;justify-content:normal;align-content:center;gap:0}
@@ -301,6 +301,6 @@
     width:auto;height:100%;flex:none;padding:8px;transform:none;transition:none;
   }
   @media (prefers-reduced-motion:no-preference) {
-    .collection-preview-list {transition:grid-template-rows 620ms cubic-bezier(.36,0,.2,1)}
+    .collection-preview-list {transition:grid-template-rows 500ms cubic-bezier(.36,0,.2,1)}
   }
 }
