@@ -205,7 +205,7 @@
 .collection-preview-caption {
   position:relative;
   display:grid;gap:.1rem;
-  padding:.55rem 1.4rem 0 0;
+  padding:.55rem 0 0;
 }
 .collection-preview-caption h3 {
   font:400 clamp(1.45rem,2.1vw,2.25rem)/1.1 var(--serif);
@@ -227,6 +227,7 @@
 .collection-preview-caption .collection-preview-story {font-size:.8rem;color:var(--ink)}
 .collection-preview-caption i {display:inline-block;font:inherit}
 .collection-preview-arrow {position:absolute;right:2px;top:.7rem}
+.collection-preview-arrow + h3 {padding-right:1.4rem}
 @media (max-width:980px) {
   .collection-preview {display:grid;justify-content:normal;align-content:center;gap:0}
   .collection-preview-header, .collection-preview-list {
@@ -261,7 +262,7 @@
     display:flex;flex-direction:column;align-items:start;
     padding:0;
   }
-  .collection-preview-story {margin-top:.7rem}
+  .collection-preview-lead .collection-preview-story {margin-top:.7rem}
   .collection-preview-caption > span {font-size:.82rem}
   .collection-preview-lead h3 {font-size:clamp(2.15rem,8vw,3.2rem)}
 }
