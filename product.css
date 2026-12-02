@@ -53,12 +53,13 @@
   border: 0; border-radius: 0; background-color: transparent; color: var(--ink);
   padding: 5px 0 5px .35em; font-size: .85rem;
 }
-.model-page[data-layout="portrait"] .layout-opening {
+.model-page[data-layout="portrait"] :is(.layout-opening, .bg-material) {
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
 }
-.model-page[data-layout="portrait"] .opening-art {
-  grid-column: 1; width: min(100%, 47svh, 31rem); justify-self: center;
+.model-page[data-layout="portrait"] :is(.opening-art, :where(.bg-material) .detail-copy) {
+  width: min(100%, 47svh, 31rem); justify-self: center;
 }
+.model-page[data-layout="portrait"] .opening-art {grid-column: 1;}
 .model-page[data-layout="portrait"] :is(.opening-title, .opening-lede) {grid-column: 2;}
 .model-page[data-layout="wide"] .layout-opening {
   grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
@@ -75,6 +76,8 @@
   padding: clamp(30px, 5vw, 84px) 0;
 }
 .detail-copy p {margin-top: 13px;}
+.bg-material {width: 100%;}
+.bg-material .material-crop {width: min(100%, 30rem);}
 .detail-figure {width: min(100%, 17.5rem); justify-self: end;}
 .detail-figure > .frame-plan {
   border-radius: 50%; overflow: hidden;
@@ -162,6 +165,12 @@
   .layout-detail {
     grid-template-columns: minmax(7rem, .57fr) minmax(0, 1fr);
     gap: clamp(15px, 4vw, 26px); padding: 28px 0;
+  }
+  .model-page[data-layout="portrait"] .bg-material {
+    grid-template-columns: 1fr; gap: 18px;
+  }
+  .model-page[data-layout="portrait"] .bg-material .detail-copy {
+    width: 100%; justify-self: start;
   }
   .detail-figure {align-self: start;}
   .detail-copy h2, .study-intro h2, .purchase-title h2 {font-size: clamp(1.95rem, 7.3vw, 3.2rem);}
