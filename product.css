@@ -1,5 +1,3 @@
-/* Each chapter has its own scale: an opening spread, a small detail and a
-   fitting with one shared frame. Product controls stay in the closing colophon. */
 .model-page {
   --layout-gap: clamp(18px, 3.4vw, 64px);
   width: min(100%, 1700px);
@@ -7,7 +5,7 @@
   padding-inline: var(--space);
 }
 .model-page :where(section, div, figure) {min-width: 0;}
-.model-page :where(h1, h2), .model-measurements dd {font-family: var(--serif);}
+.model-page :where(h1, h2) {font-family: var(--serif);}
 .model-page h2 {
   font-size: clamp(2.15rem, 3.6vw, 4.35rem);
   line-height: 1.04;
@@ -36,30 +34,20 @@
   line-height: .96; letter-spacing: -.06em; overflow-wrap: normal;
 }
 .model-page[data-model="case"] h1 {font-size: clamp(3rem, 5.3vw, 6.2rem);}
-.opening-lede, .detail-copy p, .study-notes p {
+.opening-lede, .detail-copy p {
   max-width: 36ch; font-size: clamp(1rem, 1.2vw, 1.2rem);
   line-height: 1.55; text-wrap: pretty;
 }
 .opening-lede {grid-column: 1; grid-row: 3;}
 .opening-art {grid-column: 2; grid-row: 1 / -1; align-self: center;}
 .model-page [hidden] {display: none !important;}
-.shot-select {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; min-height: 44px; margin-top: 5px;
-  font-size: .8rem; color: var(--muted);
-}
-.shot-select select {
-  max-width: 82%; min-width: 0; min-height: 44px;
-  border: 0; border-radius: 0; background-color: transparent; color: var(--ink);
-  padding: 5px 0 5px .35em; font-size: .85rem;
-}
-.model-page[data-layout="portrait"] :is(.layout-opening, .bg-material) {
+.model-page[data-layout="portrait"] .layout-opening,
+.model-page[data-model="bg"] .story-detail {
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
 }
-.model-page[data-layout="portrait"] :is(.opening-art, :where(.bg-material) .detail-copy) {
-  width: min(100%, 47svh, 31rem); justify-self: center;
+.model-page[data-layout="portrait"] .opening-art {
+  grid-column: 1; width: min(100%, 47svh, 31rem); justify-self: center;
 }
-.model-page[data-layout="portrait"] .opening-art {grid-column: 1;}
 .model-page[data-layout="portrait"] :is(.opening-title, .opening-lede) {grid-column: 2;}
 .model-page[data-layout="wide"] .layout-opening {
   grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
@@ -69,52 +57,64 @@
 .model-page[data-layout="wide"] .opening-lede {grid-column: 2; grid-row: 1; align-self: end; justify-self: end; padding-bottom: .6em;}
 .model-page[data-layout="wide"] .opening-art {grid-column: 1 / -1; grid-row: 2; width: min(100%, 112svh); justify-self: center;}
 
-.layout-detail {
-  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  align-items: center; gap: var(--layout-gap);
-  width: min(100%, 66rem); margin-inline: auto;
-  padding: clamp(30px, 5vw, 84px) 0;
-}
 .detail-copy p {margin-top: 13px;}
-.bg-material {width: 100%;}
-.bg-material .material-crop {width: min(100%, 30rem);}
-.detail-figure {width: min(100%, 17.5rem); justify-self: end;}
-.detail-figure > .frame-plan {
-  border-radius: 50%; overflow: hidden;
-}
-.detail-figure > .frame-plan::before, .detail-figure > .frame-plan::after {border-radius: inherit;}
-.detail-measured .detail-figure {width: 100%;}
-.model-measurements {
-  display: flex; align-items: start; gap: clamp(15px, 2vw, 32px); margin: 0;
-}
-.model-measurements > div {
-  display: flex; flex-direction: column-reverse; gap: 6px;
-  border-top: 1px solid var(--line); padding-top: 10px;
-}
-.model-measurements dt {font-size: .8rem; color: var(--muted);}
-.model-measurements dd {font-size: clamp(2.8rem, 5.6vw, 6rem); line-height: .98;}
-.model-measurements dd span {font: .85rem var(--sans); margin-left: .3em;}
-
-.layout-study {
+.story-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
-  align-items: center; gap: var(--layout-gap);
-  padding-block: clamp(25px, 4.5vw, 78px);
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
+  align-items: center;
+  column-gap: var(--layout-gap);
+  padding-block: clamp(24px, 4vw, 64px);
 }
-.study-intro {justify-self: end; width: min(100%, 33rem);}
-.study-figure {width: min(100%, 45svh, 25rem); justify-self: start;}
-.study-options, .model-colors {display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px;}
-.study-options {margin: clamp(16px, 2.2vw, 32px) 0 12px;}
-.study-options button, .model-colors button {
+.story-material .detail-copy {grid-column: 2; grid-row: 1;}
+.story-material .story-art {
+  grid-column: 1;
+  grid-row: 1;
+  width: min(100%, 22rem);
+  justify-self: center;
+}
+.story-construction .story-art {width: min(100%, 34rem);}
+.model-page[data-model="bg"] .story-material .detail-copy {
+  grid-column: 1;
+  width: min(100%, 47svh, 31rem);
+  justify-self: center;
+}
+.model-page[data-model="bg"] .story-material .story-art {
+  grid-column: 2;
+  width: min(100%, 30rem);
+  justify-self: start;
+}
+@media (min-width: 701px) {
+  .model-page[data-model="bg"] .story-construction .story-art {
+    grid-area: 1 / 1; width: min(100%, 47svh, 31rem); justify-self: center;
+  }
+  .model-page[data-model="bg"] .story-construction .detail-copy {grid-area: 1 / 2;}
+}
+.story-fit, .story-portrait {margin-top: clamp(40px, 5vw, 80px);}
+.story-fit {width: min(100%, 57rem); margin-inline: auto;}
+.story-fit h2, .story-portrait h2 {margin-bottom: clamp(18px, 2.4vw, 34px);}
+.story-fit-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+.story-fit-pair figcaption {margin-top: 12px;}
+.story-fit-pair h3 {
+  font: 400 clamp(1.45rem, 2.1vw, 2.15rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
+}
+.story-fit-pair p {margin-top: 6px; max-width: 40ch; line-height: 1.5;}
+.story-portrait {width: min(100%, 76rem); margin-inline: auto;}
+
+.model-colors {display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px;}
+.model-colors button {
   display: inline-flex; align-items: center; gap: .45em; min-height: 44px;
   padding: 5px 0; font-size: .9rem; color: var(--muted);
   border-bottom: 1px solid transparent;
 }
-.study-options button[aria-pressed=true], .model-colors button[aria-pressed=true] {
+.model-colors button[aria-pressed=true] {
   border-color: currentColor; color: var(--ink);
 }
 .model-colors button:only-child {border-color: transparent;}
-.study-notes {min-height: 4.6em;}
 .layout-purchase {
   display: grid; align-items: start;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -158,34 +158,27 @@
   }
   .opening-title h1 {font-size: clamp(3.75rem, 14vw, 6.4rem); margin-bottom: 0;}
   .model-page[data-model="case"] h1 {font-size: clamp(2.65rem, 10vw, 4.5rem);}
-  .opening-lede, .detail-copy p, .study-notes p {max-width: 44ch;}
+  .opening-lede, .detail-copy p {max-width: 44ch;}
   .model-page[data-layout="portrait"] .opening-art {
     width: min(100%, 43svh); justify-self: end;
   }
-  .layout-detail {
-    grid-template-columns: minmax(7rem, .57fr) minmax(0, 1fr);
-    gap: clamp(15px, 4vw, 26px); padding: 28px 0;
-  }
-  .model-page[data-layout="portrait"] .bg-material {
-    grid-template-columns: 1fr; gap: 18px;
-  }
-  .model-page[data-layout="portrait"] .bg-material .detail-copy {
-    width: 100%; justify-self: start;
-  }
-  .detail-figure {align-self: start;}
-  .detail-copy h2, .study-intro h2, .purchase-title h2 {font-size: clamp(1.95rem, 7.3vw, 3.2rem);}
+  .detail-copy h2, .purchase-title h2 {font-size: clamp(1.95rem, 7.3vw, 3.2rem);}
   .detail-copy p {font-size: .94rem;}
-  .detail-measured {grid-template-columns: 1fr; gap: 18px;}
-  .detail-measured .detail-figure {grid-row: 2;}
-  .layout-study {grid-template-columns: 1fr; gap: 12px; padding-block: 30px;}
-  .study-intro, .study-figure {justify-self: start;}
-  .study-options {margin-block: 6px;}
-  .study-notes {min-height: 0;}
-  .study-figure {width: min(76%, 19rem); justify-self: end;}
+  .story-detail {grid-template-columns: 1fr; gap: 16px; padding-block: 20px;}
+  .story-material .detail-copy, .story-material .story-art {grid-area: auto;}
+  .story-material .story-art {width: min(80%, 19rem); justify-self: start;}
+  .story-construction .story-art {justify-self: end; width: min(94%, 28rem);}
+  .model-page[data-model="bg"] .story-detail {grid-template-columns: 1fr;}
+  .model-page[data-model="bg"] .story-material :is(.detail-copy, .story-art) {
+    grid-area: auto; width: 100%; justify-self: start;
+  }
   .layout-purchase {grid-template-columns: 1fr; gap: 14px; padding-block: 24px;}
   .purchase-details {margin-top: 7px;}
 }
+@media (max-width: 560px) {
+  .story-fit-pair {grid-template-columns: 1fr; gap: 30px;}
+}
+
 @media (max-width: 400px) {
-  .detail-figure {min-width: 0;}
   .model-order {justify-content: center; width: 100%;}
 }

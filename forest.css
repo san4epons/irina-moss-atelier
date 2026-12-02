@@ -147,6 +147,7 @@
 
 /* Keep the entire bag and its caption in view, including on shallow laptop screens. */
 .collection-preview {
+  --collection-motion: 220ms cubic-bezier(.2,.7,.25,1);
   --card-gap:clamp(14px,1.8vw,32px);
   display:flex;
   align-items:center;
@@ -222,7 +223,7 @@
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:641px),
        (prefers-reduced-motion:no-preference) and (orientation:landscape) {
-  .collection-preview-list {transition:grid-template-columns 500ms cubic-bezier(.36,0,.2,1)}
+  .collection-preview-list {transition:grid-template-columns var(--collection-motion)}
 }
 @media (max-width:980px) {
   .collection-preview {display:grid;justify-content:normal;align-content:center;gap:0}
@@ -301,6 +302,6 @@
     width:auto;height:100%;flex:none;padding:8px;transform:none;transition:none;
   }
   @media (prefers-reduced-motion:no-preference) {
-    .collection-preview-list {transition:grid-template-rows 500ms cubic-bezier(.36,0,.2,1)}
+    .collection-preview-list {transition:grid-template-rows var(--collection-motion)}
   }
 }
