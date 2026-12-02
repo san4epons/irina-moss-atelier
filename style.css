@@ -145,21 +145,17 @@ dl {margin-top:10px}dt {color:var(--muted)}.product-copy details p {font-size:.9
 .material-help {position:relative;display:inline-flex;vertical-align:.06em}
 .material-trigger {-webkit-tap-highlight-color:transparent;position:relative;display:grid;place-items:center;width:14px;height:14px;padding:0;border:1px solid currentColor;border-radius:50%;color:var(--muted);font:500 10px/1 var(--sans)}
 .material-trigger::after {content:"";position:absolute;inset:-5px}
+@media(hover:hover) {.material-trigger[aria-expanded=true]::after {inset:-9px -5px}}
 .material-trigger:is(:hover,[aria-expanded=true]) {color:var(--accent)}
 .material-note {
   --note-paper:color-mix(in srgb,#f2f2f0 85%,var(--paper));
   --note-line:color-mix(in srgb,var(--ink) 13%,var(--note-paper));
-  position:absolute;z-index:1;bottom:calc(100% + 8px);
+  position:fixed;z-index:6;left:0;top:0;
   width:16.5rem;max-width:calc(100vw - 20px);padding:9px 12px;
   border:1px solid var(--note-line);border-radius:5px;background:var(--note-paper);color:var(--ink);
-  box-shadow:0 3px 12px #1c1c1c0c;font-size:.84375rem;line-height:1.45;text-align:left;
+  overflow-y:auto;overscroll-behavior:contain;box-shadow:0 3px 12px #1c1c1c0c;font-size:.84375rem;line-height:1.45;text-align:left;
 }
 html[data-palette="olive"] .material-note {--note-paper:color-mix(in srgb,#414341 75%,var(--paper))}
-.material-note::before {content:"";position:absolute;left:var(--tip-x);top:100%;width:7px;height:7px;box-sizing:border-box;background:var(--note-paper);border:solid var(--note-line);border-width:0 1px 1px 0;transform:translate(-50%,-50%) rotate(45deg)}
-.material-note::after {content:"";position:absolute;top:100%;inset-inline:0;height:9px}
-.material-note.below {top:calc(100% + 8px);bottom:auto}
-.material-note.below::before {top:0;transform:translate(-50%,-50%) rotate(225deg)}
-.material-note.below::after {top:auto;bottom:100%}
 @media(pointer:coarse){.material-trigger::after {inset:-11px -13px}}
 #loupe {width:min(1280px,96vw);max-width:100%;height:min(92dvh,1000px);max-height:100dvh;background:#221e20;color:#fffaf0;overflow:hidden;padding:0}
 #loupe[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}

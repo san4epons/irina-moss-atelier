@@ -4,6 +4,7 @@ function attachForestTilt(button, aim) {
   if (!window.isSecureContext || !sensor || !navigator.maxTouchPoints) return () => {};
 
   const needsPermission = typeof sensor.requestPermission === 'function';
+  const label = button.querySelector('.forest-tilt-label') || button;
   const preference = 'irina-moss:forest-tilt';
   let wanted = true;
   try { wanted = localStorage.getItem(preference) !== 'off'; } catch {}
@@ -25,7 +26,9 @@ function attachForestTilt(button, aim) {
     if (denied) text = 'Нет доступа к наклону';
     else if (noSignal) text = 'Датчик недоступен';
     else if (requesting || waiting) text = 'Подключение…';
-    button.textContent = text;
+    label.textContent = text;
+    button.title = text;
+    button.toggleAttribute('data-active', Boolean(neutral));
   }
 
   // Express gravity in screen coordinates. This works without compass access
