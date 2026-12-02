@@ -182,6 +182,15 @@
   text-decoration:none;
   -webkit-tap-highlight-color:transparent;
 }
+.collection-preview-list [data-model="bg"] {--preview-tint:#aba9a4}
+.collection-preview-list [data-model="berta"] {--preview-tint:#bd8d5a}
+.collection-preview-list [data-model="robbie"] {--preview-tint:#7895a6}
+.collection-preview-list .frame-plan {
+  --frame-ground:color-mix(in srgb, var(--paper) 72%, var(--preview-tint));
+}
+.collection-preview-list .frame-plan > small {
+  color:color-mix(in srgb, var(--muted) 65%, var(--ink));
+}
 
 .collection-preview-caption {
   position:relative;

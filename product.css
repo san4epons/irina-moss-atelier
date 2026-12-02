@@ -46,6 +46,9 @@
 .model-page[data-model="bg"] .story-fit {
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
 }
+.model-page[data-model="bg"] .frame-plan {
+  --frame-ground: color-mix(in srgb, var(--paper) 84%, #aba9a4);
+}
 .model-page[data-layout="portrait"] .opening-art {
   grid-column: 1; width: min(100%, 47svh, 31rem); justify-self: center;
 }
