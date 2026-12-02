@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="frame-plan.css">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=atelier-signature"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=collection-stories">
-<link rel="stylesheet" href="character-berta-robbie.css?v=robbie-order-grid">
+<link rel="stylesheet" href="character-berta-robbie.css?v=robbie-flap">
+<link rel="stylesheet" href="robbie-motion.css">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -61,12 +62,18 @@
     </div>
     <div class="story-art">
       <span class="frame-plan robbie-relief" role="img" aria-label="Рельеф клапана крупным планом при боковом свете. 1:1, 1200 на 1200 пикселей" style="--frame-ratio: 1 / 1">
-        <svg class="shot-drawing" viewBox="0 0 180 158" aria-hidden="true" focusable="false">
+        <svg class="shot-drawing" viewBox="0 0 180 158" aria-hidden="true" focusable="false" data-relief-scene>
           <defs>
             <clipPath id="relief-crop"><path d="m-4 47 164-37 17 67q3 13-9 19L29 132q-12 3-15-9z"/></clipPath>
+            <linearGradient id="relief-light">
+              <stop stop-color="#f8f6ee" stop-opacity="0"/>
+              <stop offset=".48" stop-color="#f8f6ee" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#f8f6ee" stop-opacity="0"/>
+            </linearGradient>
           </defs>
           <g clip-path="url(#relief-crop)">
-            <g class="garment-line" transform="rotate(-13 87 73)">
+            <rect class="relief-light" x="0" y="0" width="92" height="158" fill="url(#relief-light)"/>
+            <g id="robbie-grain" class="garment-line" transform="rotate(-13 87 73)">
               <path d="M-32 8.3Q-32 -9.8 -24.5 -9.8L-16.3 -9.8Q-9.9 -9.8 -1.9 3.8L6.8 18.6Q13.6 30.2 -0.3 37.9L-15.5 46.3Q-27.4 52.9 -29 52.8L-30.7 52.7Q-32 52.7 -32 31.4Z"/>
               <path d="M1.9 -0Q-4.9 -11.6 13.3 -11.6L33.1 -11.6Q48.6 -11.6 49.1 -0.3L49.6 12.1Q50 21.8 48.4 23.1L46.7 24.6Q45.3 25.7 38.3 27.3L30.6 29Q24.6 30.3 22.6 29.7L20.4 28.9Q18.7 28.4 10.7 14.8Z"/>
               <path d="M53.8 -2.1Q53.4 -11.8 65.4 -11.8L78.4 -11.8Q88.6 -11.8 87.4 -0.3L86.2 12.1Q85.2 21.8 83 22.7L80.7 23.7Q78.9 24.5 70.7 23.5L61.8 22.5Q54.8 21.7 54.3 10.3Z"/>
@@ -122,7 +129,52 @@
       <p>Клапан закрывается на две магнитные кнопки. Под ним одно отделение, карман на молнии и отдельный карман для мелочей.</p>
     </div>
     <div class="story-art">
-      <span class="frame-plan" role="img" aria-label="Приподнятый клапан · обе магнитные кнопки. 3:2, 1200 на 800 пикселей" style="--frame-ratio: 1200 / 800"><span class="frame-plan-label">Приподнятый клапан · обе магнитные кнопки</span><small>3:2 · 1200 × 800 px</small></span>
+      <span class="frame-plan robbie-flap-frame" role="img" aria-label="Схема раскрытия клапана Robbie. Под ним видны две магнитные кнопки. 3:2, 1200 на 800 пикселей" style="--frame-ratio: 1200 / 800">
+        <svg class="flap-drawing" viewBox="46 -4 222 230" aria-hidden="true" focusable="false" data-flap-scene>
+          <defs>
+            <linearGradient id="body-leather" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#909da1"/><stop offset=".48" stop-color="#6e7c82"/><stop offset="1" stop-color="#526269"/>
+            </linearGradient>
+            <linearGradient id="strap-tone" x2="0" y2="1">
+              <stop stop-color="#64747b" stop-opacity="0"/><stop offset=".57" stop-color="#64747b"/>
+            </linearGradient>
+            <path id="flap-shape" d="M81 86 Q149 82 230 84 L229 145 Q228 157 216 160 L199 162 L198 172 Q197 177 191 178 L135 180 Q129 180 128 175 L127 166 L97 166 Q82 166 81 153 Z"/>
+            <clipPath id="flap-crop"><use href="#flap-shape"/></clipPath>
+            <g id="robbie-snap" fill="#d8d0b9" stroke="#575b55">
+              <circle r="4.8"/><circle r="2.65" fill="none" stroke-width=".8"/>
+            </g>
+          </defs>
+          <g transform="rotate(-4 160 148)" stroke-linejoin="round" stroke-linecap="round">
+            <g fill="url(#strap-tone)">
+              <path d="m229 98 7-35q5-25 16-52l5 2q-10 29-15 52l-7 34Z"/>
+              <path d="m75 99 5-25 9-27 4 2-8 28-4 23Z"/>
+            </g>
+            <path fill="#879399" stroke="#45555c" d="M77 91 89 83 103 85 92 207 83 205 Q76 204 75 195 Z"/>
+            <path fill="url(#body-leather)" stroke="#42535a" stroke-width="1.5" d="M82 88 Q153 81 229 84 Q234 85 234 91 L236 189 Q236 203 223 206 L100 212 Q84 212 82 199 Z"/>
+            <path fill="none" stroke="#b1bbbc" d="M85 94 Q151 88 230 90 M88 192 Q89 206 103 206 L219 201"/>
+            <path fill="#4a595f" stroke="#435158" d="M82 88 Q148 76 231 83 Q157 93 82 88Z"/>
+            <g class="flap-shadow">
+              <use href="#flap-shape" fill="#344751" opacity=".23"/>
+            </g>
+            <use href="#robbie-snap" x="109" y="144"/><use href="#robbie-snap" x="206" y="140"/>
+            <g class="flap-leaf">
+              <use href="#flap-shape" fill="#a2abad" stroke="#435158" stroke-width="1.5"/>
+              <g class="flap-outer" clip-path="url(#flap-crop)">
+                <use href="#flap-shape" fill="#677980"/>
+                <use href="#robbie-grain" transform="translate(89 91) scale(.83 .55)" fill="none" opacity=".8"/>
+                <path d="m126 166 6-14 68-3 1 13" fill="#677980" stroke="#526369"/>
+              </g>
+              <g class="flap-inner">
+                <path d="M87 93 87 151 Q87 160 99 161 L132 160 135 174 192 172 195 157 215 155 Q222 153 223 146 L225 91" fill="none" stroke="#778185" stroke-dasharray="2.3 2.8"/>
+                <use href="#robbie-snap" x="109" y="144"/><use href="#robbie-snap" x="206" y="140"/>
+              </g>
+            </g>
+            <path d="M82 86 Q151 81 230 84" fill="none" stroke="#506066"/>
+          </g>
+        </svg>
+        <span class="frame-plan-label">Две магнитные кнопки</span>
+        <small>3:2 · <span class="flap-size">1200 × 800&nbsp;px</span></small>
+      </span>
     </div>
   </section>
 
@@ -208,4 +260,5 @@
 </template>
 <script src="navigation.js?v=menu-2"></script>
 <script src="details.js?v=wire-layout"></script><script src="product.js?v=collection-stories"></script>
+<script src="robbie-motion.js"></script>
 </body></html>

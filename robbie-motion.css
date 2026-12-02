@@ -1,0 +1,37 @@
+.relief-light {
+  transform: translateX(calc(-92px + 275px * var(--light-pass, .54)));
+}
+
+.model-page[data-model="robbie"] .robbie-flap-frame {
+  --frame-ground: #dce1df;
+  --frame-ink: #303e43;
+  --muted: #4a575b;
+  grid-template-columns: minmax(0, 34%) 1fr;
+  align-content: end;
+  justify-items: start;
+  padding: clamp(14px, 5cqi, 25px);
+  text-align: left;
+}
+.robbie-flap-frame :is(.frame-plan-label, small) {grid-column: 1;}
+.flap-size {display: inline-block;}
+.robbie-flap-frame .frame-plan-label {max-width: 100%; text-wrap: initial;}
+.flap-drawing {
+  --flap-open: 1;
+  position: absolute;
+  right: 3%;
+  top: 3.5%;
+  width: 65%;
+  height: 91%;
+  pointer-events: none;
+}
+/* Both faces turn about the top seam. The fully open drawing is the static view. */
+.flap-leaf, .flap-shadow {transform-box: view-box; transform-origin: 50% 88px;}
+.flap-leaf {
+  transform: scaleY(calc(1 - 1.76 * var(--flap-open)));
+}
+.flap-shadow {
+  transform: translateY(3px) scaleY(calc(1 - .86 * var(--flap-open)));
+  opacity: calc(1 - .7 * var(--flap-open));
+}
+.flap-drawing .flap-inner {opacity: clamp(0, calc(14 * var(--flap-open) - 7.5), 1);}
+.flap-drawing .flap-outer {opacity: clamp(0, calc(8.5 - 14 * var(--flap-open)), 1);}
