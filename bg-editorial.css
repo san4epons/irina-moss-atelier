@@ -1,4 +1,4 @@
-/* The portrait, handle study and diptych share the two outside edges of a spread. */
+/* Keep the outside edges of the editorial photographs on one grid. */
 .model-page[data-model="bg"] {
   --bg-spread: min(100%, 61rem);
   --bg-gutter: clamp(14px, 2.4vw, 36px);
@@ -17,6 +17,17 @@
 .model-page[data-model="bg"] .story-material h2 {
   font-size: clamp(1.8rem, 3vw, 3rem);
 }
+.model-page[data-model="bg"] .story-material .story-art {width: 100%; margin: 0;}
+.bg-grain-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25em 1em;
+  margin-top: .65rem;
+  color: var(--muted);
+  font: 400 .8rem/1.45 var(--sans);
+}
+.bg-grain-caption small, .bg-shot-format {font-size: .73rem; font-variant-numeric: tabular-nums;}
 .model-page[data-model="bg"] .story-construction {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 1.8vw, 28px);
@@ -28,43 +39,42 @@
   width: 100%;
 }
 .model-page[data-model="bg"] .story-construction .detail-copy {grid-area: auto;}
+.model-page[data-model="bg"] .story-fit {display: block; width: var(--bg-spread);}
+.model-page[data-model="bg"] .story-fit h2 {width: 100%; justify-self: start;}
+.model-page[data-model="bg"] .story-fit-pair {grid-template-columns: 1fr; gap: 1.65rem;}
+.model-page[data-model="bg"] .story-fit-pair figure {
+  display: block;
+  margin: 0;
+  max-width: none;
+  grid-row: auto;
+}
+.model-page[data-model="bg"] .story-fit-pair figcaption {margin: .9rem 0 0;}
+.bg-shot-format {display: block; margin-top: .55rem; color: var(--muted);}
 
 @media (min-width: 701px) {
-  .model-page[data-model="bg"] :is(.layout-opening, .story-material, .layout-purchase),
+  .model-page[data-model="bg"] :is(.layout-opening, .layout-purchase),
   .model-page[data-model="bg"] .story-construction .detail-copy {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--bg-gutter);
   }
   .model-page[data-model="bg"] .opening-art {justify-self: start;}
+  .model-page[data-model="bg"] .story-material {
+    grid-template-columns: minmax(0, .41fr) minmax(0, .59fr);
+    gap: var(--bg-gutter);
+  }
   .model-page[data-model="bg"] .story-material .detail-copy {
     width: auto;
     justify-self: start;
   }
-  .model-page[data-model="bg"] .story-material .story-art {
-    width: min(100%, 22.5rem);
-    justify-self: end;
-  }
   .model-page[data-model="bg"] .story-construction .detail-copy {align-items: end;}
   .model-page[data-model="bg"] .story-construction p {margin-top: 0;}
-  .model-page[data-model="bg"] .story-fit {display: block; width: var(--bg-spread);}
-  .model-page[data-model="bg"] .story-fit h2 {width: auto;}
-  .model-page[data-model="bg"] .story-fit-pair figure {
-    display: block;
-    max-width: none;
-    grid-row: auto;
-  }
-  .model-page[data-model="bg"] .story-fit-pair figure:first-child {margin-inline: 0;}
-}
-@media (min-width: 561px) {
   .model-page[data-model="bg"] .story-fit-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--bg-gutter);
+    gap: 0;
   }
-}
-@media (max-width: 700px) {
-  .model-page[data-model="bg"] .story-material .story-art {
-    width: min(76%, 20rem);
-    justify-self: end;
+  .model-page[data-model="bg"] .story-fit-pair figure:first-child {margin: 0;}
+  .model-page[data-model="bg"] .story-fit-pair figure:first-child figcaption {
+    padding-inline-end: var(--bg-gutter);
   }
 }

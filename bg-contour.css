@@ -8,14 +8,14 @@
   --bag-leather: #bfaa91;
   --bag-edge: #a8947e;
 }
-.model-page[data-model="bg"] :is(.bg-cover, .bg-handle-frame, .bg-wear) {
+.model-page[data-model="bg"] :is(.bg-cover, .bg-handle-frame) {
   --frame-ink: #383933;
   --frame-ground: #e8e6e0;
   --muted: #555950;
   align-content: end;
   padding: clamp(16px, 2.3vw, 32px);
 }
-.bg-cover-drawing, .bg-wear > svg {
+.bg-cover-drawing {
   position: absolute;
   inset: 5% 7% auto;
   width: 86%;
@@ -44,5 +44,23 @@
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--contour-progress, 1));
 }
-.model-page[data-model="bg"] .bg-wear {--frame-ground: #ebe8e2;}
-.bg-wear > svg {inset-block-start: 4%; height: 71%;}
+.model-page[data-model="bg"] :is(.bg-wear, .bg-grain) {
+  padding: 0;
+  overflow: hidden;
+}
+.model-page[data-model="bg"] .bg-grain {--frame-ground: #beb9ae;}
+.model-page[data-model="bg"] .bg-wear {
+  aspect-ratio: 1.12;
+  background: linear-gradient(#d7d2c7, #e4ded2);
+}
+:is(.bg-wear, .bg-grain)::before, :is(.bg-wear, .bg-grain)::after {content: none;}
+:is(.bg-wear, .bg-grain) > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 700px) {
+  .model-page[data-model="bg"] .bg-wear {aspect-ratio: 4 / 3;}
+}
