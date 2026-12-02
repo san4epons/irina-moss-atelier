@@ -42,7 +42,8 @@
 .opening-art {grid-column: 2; grid-row: 1 / -1; align-self: center;}
 .model-page [hidden] {display: none !important;}
 .model-page[data-layout="portrait"] .layout-opening,
-.model-page[data-model="bg"] .story-detail {
+.model-page[data-model="bg"] .story-detail,
+.model-page[data-model="bg"] .story-fit {
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
 }
 .model-page[data-layout="portrait"] .opening-art {
@@ -104,6 +105,36 @@
 }
 .story-fit-pair p {margin-top: 6px; max-width: 40ch; line-height: 1.5;}
 .story-portrait {width: min(100%, 76rem); margin-inline: auto;}
+
+@media (min-width: 701px) {
+  .model-page[data-model="bg"] .story-fit {
+    display: grid;
+    column-gap: var(--layout-gap);
+    width: 100%;
+  }
+  .model-page[data-model="bg"] .story-fit h2 {
+    width: min(100%, 47svh, 31rem);
+    justify-self: center;
+  }
+  .model-page[data-model="bg"] .story-fit-pair {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    row-gap: 0;
+  }
+  .model-page[data-model="bg"] .story-fit-pair figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: start;
+    max-width: 30rem;
+  }
+  .model-page[data-model="bg"] .story-fit-pair figure:first-child {
+    /* Follow the left edge of the centered handle photograph above. */
+    margin-inline-start: max(0px, calc((100% - min(47svh, 31rem)) / 2));
+    /* Let both portraits reach the reference width when they fit side by side. */
+    margin-inline-end: calc(8px - var(--layout-gap));
+  }
+}
 
 .model-colors {display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px;}
 .model-colors button {
