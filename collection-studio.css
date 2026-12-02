@@ -1,0 +1,28 @@
+.collection-studio {
+  border-top: 1px solid var(--line);
+  background: var(--about);
+}
+.collection-studio h2 {margin-bottom: clamp(20px, 2.8vw, 44px);}
+.collection-studio-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3.2vw, 56px);
+}
+.collection-studio-pair a {display: block; min-width: 0; text-decoration: none;}
+.collection-studio-pair img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.collection-studio-pair h3 {
+  margin: .35em 0 .1em;
+  font: 400 clamp(1.7rem, 3.1vw, 3.5rem)/1.12 var(--serif);
+  letter-spacing: -.035em;
+}
+.collection-studio-pair span {font-size: .9rem;}
+.collection-studio-pair i {font-style: normal; margin-left: .3em;}
+.collection-studio-pair a:is(:hover, :focus-visible) span {text-decoration: underline; text-underline-offset: .3em;}
+@media (max-width: 650px) {
+  .collection-studio-pair {grid-template-columns: 1fr; gap: 30px;}
+}

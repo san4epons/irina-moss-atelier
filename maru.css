@@ -1,39 +1,28 @@
 .maru-cover {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  align-content: end;
-  min-height: clamp(540px, 71svh, 850px);
-  padding: clamp(48px, 5vw, 88px) var(--model-space);
-  background: #291012;
-  color: #fff8f1;
-}
-.maru-cover-image, .maru-cover::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-areas: "back photo" "intro photo";
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  column-gap: var(--model-gap);
+  padding: clamp(20px, 3.2vw, 52px) var(--model-space);
+  background: var(--milk);
 }
 .maru-cover-image {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 64% 57%;
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.maru-cover::before {
-  z-index: -1;
-  content: "";
-  background: linear-gradient(90deg, #1d090aca, #260a0b79 32%, transparent 58%);
+.maru-cover .model-back {grid-area: back;}
+.maru-cover-copy {
+  grid-area: intro;
+  padding-block: clamp(16px, 2.4vw, 40px);
 }
-.maru-cover .model-back {
-  position: absolute;
-  inset: 16px auto auto var(--model-space);
-  color: inherit;
-}
-.maru-cover-copy {max-width: min(39vw, 35rem);}
 .maru-kicker {font-size: .88rem;}
 .maru-cover h1 {
   margin: .13em 0 .19em -.045em;
-  font: 400 clamp(5.5rem, 11vw, 12.5rem)/.97 var(--serif);
+  font: 400 clamp(4.5rem, 8.25vw, 9.5rem)/.97 var(--serif);
   letter-spacing: -.055em;
 }
 .maru-intent {
@@ -52,7 +41,6 @@
   text-underline-offset: .3em;
   font-size: .88rem;
 }
-.maru-cover :focus-visible {outline-color: #fff8f1;}
 .maru-material, .maru-selection-grid {
   display: grid;
   align-items: center;
@@ -82,7 +70,7 @@
   object-fit: cover;
   object-position: center 63%;
 }
-.maru-material figcaption, .maru-image-note {
+.maru-material figcaption {
   margin-top: 10px;
   font-size: .78rem;
   color: var(--muted);
@@ -96,8 +84,9 @@
 .maru-looks img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
 }
 .maru-looks figcaption {margin-top: clamp(13px, 1.5vw, 27px);}
 .maru-looks h3, .maru-selection h3 {
@@ -109,7 +98,6 @@
   margin-top: .5em;
   font-size: clamp(.94rem, 1.12vw, 1.14rem);
 }
-.maru-image-note {margin-top: 22px;}
 .maru-selection {background: var(--paper); border-top: 1px solid var(--line);}
 .maru-selection-grid {grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);}
 .maru-selection .model-image-surface {
@@ -129,35 +117,12 @@
 }
 @media (max-width: 700px) {
   .maru-cover {
-    display: block;
-    min-height: 0;
-    padding: 0;
+    grid-template-columns: 1fr;
+    grid-template-areas: "back" "photo" "intro";
+    grid-template-rows: auto;
+    padding-block: 4px 20px;
   }
-  .maru-cover-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    position: static;
-    aspect-ratio: 1.27;
-    object-position: 73% center;
-  }
-  .maru-cover::before {display: none;}
-  .maru-cover .model-back {
-    inset: 4px auto auto var(--model-space);
-    text-shadow: 0 1px 5px #1d1112;
-  }
-  .maru-cover-copy {
-    position: relative;
-    max-width: none;
-    padding: 19px var(--model-space) 21px;
-  }
-  .maru-cover-copy::before {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    left: 0; right: 0; bottom: 100%; height: 34px;
-    background: linear-gradient(transparent, #291012);
-  }
+  .maru-cover-copy {padding-block: 18px 0;}
   .maru-cover h1 {font-size: clamp(4.5rem, 15vw, 6.8rem); margin: .06em 0 .15em -.045em;}
   .maru-intent {font-size: 1rem; max-width: 40ch;}
   .maru-next {margin-top: 5px;}

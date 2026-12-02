@@ -26,10 +26,13 @@ const PRODUCTS = [
         "hue": "#29292A",
         "price": "17 900 ₽",
         "images": [
-          "jpylcvh-0.webp",
+          "maru-studio.webp",
           "jpylcvh-1.webp",
-          "jpylcvh-2.webp",
-          "jpylcvh-3.webp"
+          "maru-profile.webp",
+          "jpylcvh-3.webp",
+          "maru-hand-workshop.webp",
+          "maru-front-model.webp",
+          "maru-shoulder-workshop.webp"
         ]
       }
     ]
@@ -237,6 +240,17 @@ const PRODUCTS = [
           "nflvnya-3.webp",
           "nflvnya-4.webp",
           "nflvnya-5.webp"
+        ]
+      },
+      {
+        "color": "Рыжий",
+        "hue": "#A95523",
+        "price": "от 20 600 ₽",
+        "images": [
+          "malika-l-orange-front.webp",
+          "malika-l-orange-interior.webp",
+          "malika-l-orange-flap.webp",
+          "malika-l-orange-straps.webp"
         ]
       }
     ]

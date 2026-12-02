@@ -52,6 +52,8 @@
 .bg-opening figcaption, .bg-wear-photos figcaption {margin-top: 7px;}
 .bg-material {grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);}
 .bg-material img {width: 100%; height: auto;}
+.bg-clasp-study {max-width: 18rem; margin-top: 18px;}
+.bg-clasp-study figcaption {margin-top: 7px; color: var(--muted); font-size: .86rem;}
 .bg-material-copy h2, .bg-fit h2, .bg-order h2 {
   font: 400 clamp(2.6rem, 5.25vw, 6rem)/1.04 var(--serif);
   letter-spacing: -.045em;
@@ -126,7 +128,10 @@
   .bg-opening-figure {width: 100%; max-width: 34rem;}
   .bg-lede, .bg-material-copy p, .bg-fit-copy p {max-width: 44ch;}
   .bg-chapter-link {margin-top: 6px;}
-  .bg-material-copy {grid-row: 1;}
+  .bg-material-copy {display: contents;}
+  .bg-material-copy h2 {grid-row: 1;}
+  .bg-material-copy p {grid-row: 2; margin-top: 0;}
+  .bg-clasp-study {margin-top: 0;}
   .bg-order .model-choice {margin: 0;}
   .bg-order .model-image-surface {height: clamp(275px, 43svh, 385px);}
   .bg-order .model-purchase {row-gap: 13px;}
