@@ -1,119 +1,40 @@
-.berta-opening, .berta-material, .berta-carry, .berta-order {
-  padding: clamp(42px, 5.2vw, 88px) var(--model-space);
-}
-.berta-opening, .berta-material {
+.berta-detail {
   display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
   align-items: center;
-  gap: var(--model-gap);
+  column-gap: var(--layout-gap);
+  padding-block: clamp(24px, 4vw, 64px);
 }
-.berta-opening {
-  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
-  padding-block: clamp(20px, 3.2vw, 52px);
+.berta-leather .detail-copy {grid-column: 2; grid-row: 1;}
+.berta-leather .berta-detail-art {
+  grid-column: 1;
+  grid-row: 1;
+  width: min(100%, 22rem);
+  justify-self: center;
 }
-.berta-intro {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  align-self: stretch;
-  align-items: center;
-}
-.berta-intro-text {padding-block: clamp(18px, 2.4vw, 40px);}
-.berta-intro h1 {
-  margin: .035em 0 .11em -.035em;
-  font: 400 clamp(4.9rem, 8.7vw, 10.5rem)/.97 var(--serif);
-  letter-spacing: -.052em;
-}
-.berta-lede, .berta-material-copy p {
-  max-width: 34ch;
-  font-size: clamp(1rem, 1.32vw, 1.3rem);
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-.berta-intro .model-text-link {margin-top: 12px;}
-.berta-opening-art img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  max-height: 62svh;
-  object-fit: contain;
-}
-.berta-opening-art figcaption {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: .82rem;
-}
-.berta-material {
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
-  background: var(--about);
-}
-.berta-material-copy {grid-column: 2; grid-row: 1;}
-.berta-material-art {grid-column: 1; grid-row: 1;}
-.berta-material-art img {
-  width: 100%;
-  max-width: 640px;
-  height: auto;
-  aspect-ratio: 1.55;
-  object-fit: cover;
-  object-position: center 49%;
-}
-.berta-material h2, .berta-carry h2, .berta-order h2 {
-  font: 400 clamp(2.55rem, 4.9vw, 5.65rem)/1.06 var(--serif);
-  letter-spacing: -.042em;
-}
-.berta-material-copy p {margin-top: 1em;}
-.berta-looks {
+.berta-flap .berta-detail-art {width: min(100%, 34rem);}
+.berta-fit, .berta-city {margin-top: clamp(40px, 5vw, 80px);}
+.berta-fit {width: min(100%, 57rem); margin-inline: auto;}
+.berta-fit h2, .berta-city h2 {margin-bottom: clamp(18px, 2.4vw, 34px);}
+.berta-fit-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 48px);
-  margin-top: clamp(22px, 3vw, 48px);
+  gap: var(--layout-gap);
 }
-.berta-looks img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 20%;
+.berta-fit-pair figcaption {margin-top: 12px;}
+.berta-fit-pair h3 {
+  font: 400 clamp(1.45rem, 2.1vw, 2.15rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
 }
-.berta-looks h3 {
-  margin-top: clamp(14px, 1.8vw, 26px);
-  font: 400 clamp(1.63rem, 2.65vw, 3rem)/1.12 var(--serif);
-  letter-spacing: -.028em;
-}
-.berta-looks figcaption p {
-  max-width: 43ch;
-  margin-top: 8px;
-  font-size: clamp(.95rem, 1.12vw, 1.14rem);
-}
-.berta-order {background: var(--paper); border-top: 1px solid var(--line);}
-.berta-order-grid {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  align-items: center;
-  padding: 0;
-  margin-top: clamp(22px, 3vw, 48px);
-}
-.berta-order .model-choice {max-width: none;}
-.berta-order .model-image-surface {
-  height: clamp(320px, 50svh, 570px);
-  background: var(--milk);
-}
-.berta-order .model-color-line {justify-content: space-between; padding-block: 10px;}
-.berta-order details {border-top: 1px solid var(--line);}
-.berta-order summary {cursor: pointer; width: fit-content; padding-block: 13px; font-size: .92rem;}
-.berta-order .model-purchase {margin-block: 0;}
-.berta-order .model-price {display: block;}
+.berta-fit-pair p {margin-top: 6px; max-width: 40ch; line-height: 1.5;}
+.berta-city {width: min(100%, 76rem); margin-inline: auto;}
+
 @media (max-width: 700px) {
-  .berta-opening, .berta-material {grid-template-columns: 1fr; gap: 18px;}
-  .berta-opening {padding-block: 4px 26px;}
-  .berta-intro {display: block;}
-  .berta-intro-text {padding: 0;}
-  .berta-intro h1 {font-size: clamp(4rem, 15vw, 6.5rem);}
-  .berta-intro .model-text-link {margin-top: 3px;}
-  .berta-lede, .berta-material-copy p {max-width: 42ch;}
-  .berta-material-art, .berta-material-copy {grid-column: auto; grid-row: auto;}
-  .berta-material-copy p {margin-top: 12px;}
-  .berta-order-grid {display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch;}
-  .berta-order .model-choice {margin: 0;}
+  .berta-detail {grid-template-columns: 1fr; gap: 16px; padding-block: 20px;}
+  .berta-leather .detail-copy, .berta-leather .berta-detail-art {grid-area: auto;}
+  .berta-leather .berta-detail-art {width: min(80%, 19rem); justify-self: start;}
+  .berta-flap .berta-detail-art {justify-self: end; width: min(94%, 28rem);}
 }
-@media (max-width: 540px) {
-  .berta-looks {grid-template-columns: 1fr; gap: 26px;}
+@media (max-width: 560px) {
+  .berta-fit-pair {grid-template-columns: 1fr; gap: 30px;}
 }

@@ -25,7 +25,8 @@
   function save() {
     const url = new URL(location.href);
     url.searchParams.set('color', color);
-    url.searchParams.set('shot', shot);
+    if (shots) url.searchParams.set('shot', shot);
+    else url.searchParams.delete('shot');
     if (kit && kit.selectedIndex > 0) url.searchParams.set('kit', kit.value);
     else if (kit) url.searchParams.delete('kit');
     history.replaceState(history.state, '', url);
@@ -68,9 +69,11 @@
       row.append(term, content);
       return row;
     }));
-    shots.replaceChildren(...variant.photos.map((picture, i) => new Option(picture.caption, String(i))));
-    shots.parentElement.hidden = shots.length < 2;
-    selectShot();
+    if (shots) {
+      shots.replaceChildren(...variant.photos.map((picture, i) => new Option(picture.caption, String(i))));
+      shots.parentElement.hidden = shots.length < 2;
+      selectShot();
+    }
   }
 
   colors.addEventListener('click', event => {
@@ -81,7 +84,7 @@
     selectColor();
     save();
   });
-  shots.addEventListener('change', () => {
+  shots?.addEventListener('change', () => {
     shot = Number(shots.value);
     selectShot();
     save();
