@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="frame-plan.css">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=wire-layout"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=collection-stories">
+<link rel="stylesheet" href="character-maru-malika.css?v=1">
 
 </head><body data-page="model"><a class="skip" href="#main">К содержанию</a>
 <header class="mast" id="top">
@@ -34,9 +35,55 @@
       <p class="product-kind">Сумка через плечо</p>
       <h1 id="p-name">Malika L</h1>
     </div>
-    <p class="opening-lede">К Malika L прилагаются два ремня и декоративный платок. Широкий ремень можно сменить на узкий, а платок повязать сбоку.</p>
+    <p class="opening-lede">Когда вы поворачиваетесь, сумка остаётся у бедра, а концы платка ещё летят следом. Платок можно перевязать, а широкий ремень сменить на узкий.</p>
     <div class="opening-art" id="hero-frame">
-      <span class="frame-plan" role="img" aria-label="Malika L целиком · вид спереди, платок у бокового крепления. 3:2, 1500 на 1000 пикселей" style="--frame-ratio: 1500 / 1000"><span class="frame-plan-label">Malika L целиком · вид спереди, платок у бокового крепления</span><small>3:2 · 1500 × 1000 px</small></span>
+      <span class="frame-plan malika-sequence" role="img" aria-label="Три фазы поворота. Кадр приближается к сумке у бедра. Модель поворачивается, платок подхватывает движение. 3:2, 1800 на 1200 пикселей" style="--frame-ratio: 3 / 2">
+        <svg class="shot-drawing" viewBox="0 0 720 480" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="step-crop"><rect x="34" y="188" width="147" height="197"/></clipPath>
+            <clipPath id="turn-crop"><rect x="191" y="120" width="179" height="265"/></clipPath>
+            <clipPath id="scarf-crop"><rect x="381" y="37" width="305" height="348"/></clipPath>
+            <g id="malika-figure" stroke-linecap="round" stroke-linejoin="round">
+              <g class="motion-cloth">
+                <path d="M66 -13 Q68 16 84 19 Q93 15 98 0 L99 -14 M73 10 L70 25 M89 15 L91 27"/>
+                <path d="M70 24 Q50 27 43 43 L32 93 Q25 123 15 150 Q32 159 50 152 L61 140 M46 87 L53 114 L43 163 Q56 170 76 162 L95 140 L114 147 L115 109 L109 83 L117 65 Q113 44 100 31 L90 24 Q84 32 70 24 Z"/>
+                <path d="M45 163 L25 252 L59 252 L82 185 L86 252 L120 252 L115 147 M69 45 Q59 83 61 107 M99 51 L91 84 L100 121"/>
+              </g>
+              <path class="motion-strap" d="M94 30 C101 45 97 70 88 100 L83 124"/>
+              <g class="motion-bag" transform="rotate(6 85 136)">
+                <path d="M62 119 Q84 114 109 118 L113 151 Q113 157 107 158 L63 160 Q57 159 58 154 Z"/>
+                <path d="M61 121 Q85 116 109 120 L106 138 Q104 142 96 142 L64 143 Z"/>
+                <path d="M82 140 L90 140 L89 145 L84 146 Z" class="motion-clasp"/>
+              </g>
+            </g>
+          </defs>
+          <g class="motion-crops">
+            <rect x="34" y="188" width="147" height="197"/>
+            <rect x="191" y="120" width="179" height="265"/>
+            <rect x="381" y="37" width="305" height="348"/>
+          </g>
+          <g clip-path="url(#step-crop)">
+            <g transform="translate(48 194) scale(.8)">
+              <use href="#malika-figure"/>
+              <path class="motion-scarf" d="M109 130 Q122 138 117 156 Q115 163 119 171 Q108 161 112 151 Q115 140 109 130 Z"/>
+            </g>
+          </g>
+          <g clip-path="url(#turn-crop)">
+            <g transform="translate(177 126) rotate(-5 110 155) scale(1.38)">
+              <use href="#malika-figure"/>
+              <path class="motion-scarf" d="M109 130 Q119 126 124 142 Q128 154 143 154 Q129 162 122 149 Q118 137 109 130 Z"/>
+            </g>
+          </g>
+          <g clip-path="url(#scarf-crop)">
+            <g transform="translate(338 -44) rotate(-8 225 220) scale(2.42)">
+              <use href="#malika-figure"/>
+              <path class="motion-scarf" d="M110 129 Q118 125 129 135 Q139 145 148 140 Q160 133 169 143 Q156 139 150 148 Q141 156 128 143 Q116 132 110 134 Z"/>
+              <path class="scarf-print" d="M119 130 L117 135 M127 134 L123 140 M135 140 L131 146 M145 142 L140 150 M154 140 L150 146"/>
+            </g>
+          </g>
+        </svg>
+        <span class="frame-plan-label">Три фазы поворота</span><small>3:2 · 1800 × 1200 px</small>
+      </span>
     </div>
   </section>
 
@@ -76,7 +123,7 @@
 
   <section class="story-portrait" id="portrait" aria-labelledby="portrait-title">
     <h2 id="portrait-title">Malika L в движении</h2>
-    <span class="frame-plan" role="img" aria-label="Модель в полный рост на светлом фоне · Malika L у бедра, платок в движении. 16:9, 1920 на 1080 пикселей" style="--frame-ratio: 1920 / 1080"><span class="frame-plan-label">Модель в полный рост на светлом фоне · Malika L у бедра, платок в движении</span><small>16:9 · 1920 × 1080 px</small></span>
+    <span class="frame-plan" role="img" aria-label="Модель целиком в момент поворота на нейтральном фоне. Сумка у бедра в фокусе, концы платка ещё движутся. 3:2, 1800 на 1200 пикселей" style="--frame-ratio: 3 / 2"><span class="frame-plan-label">Поворот в полный рост · сумка у бедра, платок в движении</span><small>3:2 · 1800 × 1200 px</small></span>
   </section>
 
   <section class="layout-purchase" id="order" aria-labelledby="order-title">

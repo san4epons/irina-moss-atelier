@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="frame-plan.css">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=material-note-2"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=wire-layout"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=collection-stories">
+<link rel="stylesheet" href="character-berta-robbie.css">
 </head><body data-page="model"><a class="skip" href="#main">К содержанию</a>
 <header class="mast" id="top">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -35,7 +36,17 @@
     </div>
     <p class="opening-lede">Berta — небольшой кожаный карман с широким ремнём. Его можно застегнуть на талии или удлинить, чтобы носить сумку через плечо.</p>
     <div class="opening-art" id="hero-frame">
-      <span class="frame-plan" role="img" aria-label="Berta целиком · вид спереди с ремнём. 3:2, 1500 на 1000 пикселей" style="--frame-ratio: 1500 / 1000"><span class="frame-plan-label">Berta целиком · вид спереди с ремнём</span><small>3:2 · 1500 × 1000 px</small></span>
+      <span class="frame-plan berta-object" role="img" aria-label="Berta целиком, ремень разложен по горизонтали. 2:1, 1800 на 900 пикселей" style="--frame-ratio: 2 / 1">
+        <svg class="shot-drawing" viewBox="0 0 300 90" aria-hidden="true" focusable="false">
+          <path class="garment-line" d="M7 39h286"/>
+          <g class="bag-line">
+            <path d="M17 37q34-9 68-6l21 3v7l-21-3q-39-3-68 5z M191 34q33 0 74-8l13 3-5 5q-47 8-82 8z"/>
+            <path class="bag-area" d="M103 28q43-4 93-1l-1 39q0 9-12 11l-68 1q-11-1-12-11z"/>
+            <path d="m105 30 1 17q0 6 11 7 34 3 68-2 8-1 8-7l1-16"/>
+          </g>
+        </svg>
+        <span class="frame-plan-label">Вид спереди · ремень в длину</span><small>2:1 · 1800 × 900 px</small>
+      </span>
     </div>
   </section>
 
@@ -59,15 +70,33 @@
     </div>
   </section>
 
-  <section class="story-fit" id="carry" aria-labelledby="study-title">
+  <section class="story-fit berta-sequence" id="carry" aria-labelledby="study-title">
     <h2 id="study-title">Две посадки</h2>
-    <div class="story-fit-pair">
+    <div class="story-fit-pair berta-diptych">
       <figure>
-        <span class="frame-plan" role="img" aria-label="На поясе · три четверти, сумка у бедра. 4:5, 1000 на 1250 пикселей" style="--frame-ratio: 1000 / 1250"><span class="frame-plan-label">На поясе · три четверти, сумка у бедра</span><small>4:5 · 1000 × 1250 px</small></span>
+        <span class="frame-plan berta-pose" role="img" aria-label="Модель в светлом жакете у песочной стены. Пояс горизонтально на талии, сумка немного сбоку. 3:4, 1200 на 1600 пикселей" style="--frame-ratio: 3 / 4">
+          <svg class="shot-drawing" viewBox="0 0 160 170" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="jacket-guide" class="garment-line">
+                <path d="M67 8q-1 10-7 14L34 32q-6 2-9 13l-9 62 8 28 9-2-3-31 6-37m65-43 25 10q8 2 10 13l10 59-7 31-10-2 4-31-7-37M93 8q1 10 8 14M39 59l7 37-6 42q13 6 39 5l8-21 6 18q18 5 31-3l-7-43 6-36"/>
+                <path d="m60 22-9 15 9 5-8 4 32 51 24-53-10-4 9-4-6-14M60 22l24 75 17-75M48 143l-3 19m32-20-4 20m36-20 1 20"/>
+              </g>
+            </defs>
+            <use href="#jacket-guide"/>
+            <g class="bag-line"><path d="m45 94 72-2v5l-73 2z"/><path class="bag-area" d="M63 91q16-2 39-1l-1 19q-1 5-6 5l-27 1q-5 0-5-5zm0 2 1 7q1 3 5 3l28-1q4 0 4-3"/></g>
+          </svg>
+          <span class="frame-plan-label">Ремень на талии</span><small>3:4 · 1200 × 1600 px</small>
+        </span>
         <figcaption><h3>На поясе</h3><p>Застегните широкий ремень на талии и сдвиньте сумку чуть вбок. Клапан останется под рукой.</p></figcaption>
       </figure>
       <figure>
-        <span class="frame-plan" role="img" aria-label="Через плечо · вид спереди, сумка на груди. 4:5, 1000 на 1250 пикселей" style="--frame-ratio: 1000 / 1250"><span class="frame-plan-label">Через плечо · вид спереди, сумка на груди</span><small>4:5 · 1000 × 1250 px</small></span>
+        <span class="frame-plan berta-pose" role="img" aria-label="Та же модель в том же жакете, свет и масштаб прежние. Ремень через плечо по диагонали, сумка на груди. 3:4, 1200 на 1600 пикселей" style="--frame-ratio: 3 / 4">
+          <svg class="shot-drawing" viewBox="0 0 160 170" aria-hidden="true" focusable="false">
+            <use href="#jacket-guide"/>
+            <g class="bag-line"><path d="m109 25 5 2-39 64-29 12-1-5 27-11z"/><path class="bag-area" d="m59 78 35-12 5 16q1 5-3 7l-26 10q-4 2-6-2zm1 2 3 6q2 2 6 1l24-9q4-1 3-5"/></g>
+          </svg>
+          <span class="frame-plan-label">Ремень через плечо</span><small>3:4 · 1200 × 1600 px</small>
+        </span>
         <figcaption><h3>Через плечо</h3><p>Удлините ремень и перекиньте его через плечо. Сумка ляжет по диагонали, а задний карман окажется ближе к телу.</p></figcaption>
       </figure>
     </div>
@@ -75,7 +104,7 @@
 
   <section class="story-portrait" id="city" aria-labelledby="portrait-title">
     <h2 id="portrait-title">Berta в образе</h2>
-    <span class="frame-plan" role="img" aria-label="Модель в полный рост · Berta на талии поверх светлого жакета, графитовый фон. 16:9, 1920 на 1080 пикселей" style="--frame-ratio: 1920 / 1080"><span class="frame-plan-label">Модель в полный рост · Berta на талии поверх светлого жакета, графитовый фон</span><small>16:9 · 1920 × 1080 px</small></span>
+    <span class="frame-plan" role="img" aria-label="Модель в полный рост у песочной стены. Berta на талии поверх светлого жакета. 16:9, 1920 на 1080 пикселей" style="--frame-ratio: 1920 / 1080"><span class="frame-plan-label">В полный рост · светлый жакет у песочной стены</span><small>16:9 · 1920 × 1080 px</small></span>
   </section>
 
   <section class="layout-purchase" id="order" aria-labelledby="order-title">

@@ -1,0 +1,89 @@
+.model-page[data-model="kelly"] .frame-plan {
+  --frame-ground: color-mix(in srgb, var(--paper) 89%, #979d99);
+}
+
+.model-page[data-model="kelly"] .kelly-spread {
+  max-width: 67rem;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  grid-template-rows: 1fr auto auto auto .7fr;
+  column-gap: clamp(24px, 6vw, 90px);
+}
+
+.model-page[data-model="kelly"] .kelly-portrait {
+  grid-area: 1 / 1 / -1 / 2;
+  width: min(100%, max(17rem, 46svh), 30rem);
+  justify-self: end;
+}
+
+.kelly-spread .opening-lede {max-width: 31ch;}
+
+.kelly-inset {
+  grid-area: 4 / 2;
+  width: min(100%, clamp(8.5rem, 19svh, 13rem));
+  margin-top: clamp(20px, 3vw, 42px);
+}
+
+.model-page[data-model="kelly"] .kelly-spread .frame-plan {
+  --frame-ink: #383b37;
+  --frame-ground: #e7e8e1;
+  --muted: #565b53;
+  align-content: end;
+  padding: 8% 7%;
+  row-gap: 3px;
+}
+
+.model-page[data-model="kelly"] .kelly-inset .frame-plan {
+  --frame-ground: #edede7;
+  padding: 8%;
+}
+
+.kelly-placement {
+  position: absolute;
+  inset: 5% 10% auto;
+  width: 80%;
+  height: 75%;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.kelly-guide {stroke: #a0a49b; stroke-width: .8;}
+.kelly-figure {stroke: #73786f; stroke-width: 1.05;}
+.kelly-coat {fill: #5a5d59; stroke: #494c48;}
+.kelly-hair {fill: #a4a99e;}
+.kelly-bag {stroke: #696558; stroke-width: 1.1; fill: #d9cdbb;}
+.kelly-bag path + path {fill: none;}
+.kelly-inset .kelly-placement {inset: 10% 12% auto; width: 76%; height: 52%;}
+.kelly-interior-lines {stroke: #73756d; stroke-width: 1.25;}
+.kelly-rim {fill: #ded8cb;}
+
+@media (max-width: 700px) {
+  .model-page[data-model="kelly"] .kelly-spread {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 12px clamp(8px, 3vw, 18px);
+  }
+  .model-page .kelly-spread :is(.opening-title, .opening-lede) {
+    grid-column: 1 / -1;
+  }
+  .model-page[data-model="kelly"] .kelly-spread .kelly-portrait {
+    grid-area: 3 / 1;
+    justify-self: end;
+    width: min(100%, 19rem);
+  }
+  .kelly-inset {
+    grid-area: 3 / 2;
+    align-self: end;
+    width: min(100%, 12rem);
+    margin: 0 0 12%;
+  }
+}
+
+@media (max-width: 440px) {
+  .kelly-spread .frame-plan > small {
+    font-size: .64rem;
+    line-height: 1.2;
+  }
+  .kelly-inset .kelly-placement {inset-block-start: 9%; height: 42%;}
+}

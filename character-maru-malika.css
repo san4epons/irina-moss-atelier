@@ -1,0 +1,123 @@
+/* The drawings describe framing and light for the shoot. */
+.shot-drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+[data-model="maru"] .frame-plan {
+  --frame-ground: color-mix(in srgb, var(--paper) 93%, #c1bba8);
+}
+[data-model="maru"] .maru-still,
+[data-model="maru"] .maru-fold {
+  --frame-ground: #ebe8df;
+  --frame-ink: #413e37;
+  --muted: #605d55;
+  align-content: start;
+  justify-items: start;
+  padding: clamp(18px, 3.3vw, 52px);
+  text-align: left;
+}
+.maru-still .still-shadow {fill: #6b655a; opacity: .21;}
+.maru-still .still-leather {
+  fill: #3e4041;
+  stroke: #353638;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+.maru-still .still-flap {fill: #4a4b4c; stroke: #81817e;}
+.maru-still .still-fold {stroke: #9a9993; stroke-width: 2;}
+.maru-still .still-hardware {fill: #bdb8ac;}
+.maru-still .still-stitch {fill: none; stroke: #9a9992; stroke-dasharray: 2 3; opacity: .67;}
+[data-model="maru"] .maru-fold {
+  align-content: end;
+  padding: clamp(18px, 2vw, 34px);
+}
+.maru-fold .shot-drawing {color: #82796a;}
+
+@media (min-width: 701px) {
+  .model-page[data-model="maru"] .opening-art {
+    width: min(100%, 152svh);
+    justify-self: start;
+  }
+  .maru-studies {
+    display: grid;
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+    align-items: end;
+    gap: clamp(22px, 5vw, 80px);
+    max-width: 76rem;
+    margin-inline: auto;
+  }
+  .maru-studies .story-detail {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: start;
+    justify-content: end;
+    gap: 20px;
+    padding-block: 0;
+  }
+  .maru-studies .detail-copy {min-height: 10em;}
+  .maru-studies .detail-copy p {max-width: 41ch;}
+  .maru-studies .story-art {width: 100%;}
+}
+@media (max-width: 700px) {
+  .maru-studies .story-detail {padding-block: 17px;}
+  .maru-studies .story-material .story-art {width: min(72%, 18rem);}
+  .maru-studies .story-construction .story-art {width: 100%;}
+}
+
+[data-model="malika"] .frame-plan {
+  --frame-ground: color-mix(in srgb, var(--paper) 92%, #c9c1ad);
+}
+.model-page[data-model="malika"] .malika-sequence {
+  --frame-ground: #f0ede6;
+  --frame-ink: #373731;
+  --muted: #5d5c53;
+  --motion-color: #727c9b;
+  --motion-edge: #495373;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 6px;
+  padding: clamp(17px, 2vw, 33px);
+  text-align: left;
+}
+.model-page[data-model="malika"]:has([data-color="1"][aria-pressed="true"]) .malika-sequence {
+  --motion-color: #b48766;
+  --motion-edge: #805a42;
+}
+.malika-sequence .frame-plan-label {max-width: 64%;}
+.malika-sequence > small {text-align: right;}
+.malika-sequence .motion-crops {fill: #e4e0d6; stroke: #aca79b; stroke-width: 1;}
+.motion-cloth {
+  fill: #ece9e1;
+  stroke: #918a7c;
+  stroke-width: 1;
+}
+.motion-strap {fill: none; stroke: var(--motion-edge); stroke-width: 2.5;}
+.motion-bag {fill: var(--motion-color); stroke: var(--motion-edge); stroke-width: 1;}
+.motion-clasp {fill: #d3cbaf;}
+.malika-sequence .motion-scarf {fill: #c6aa73; stroke: #887249; stroke-width: .8;}
+.malika-sequence .scarf-print {fill: none; stroke: #7a6950; stroke-width: 1;}
+
+@media (min-width: 701px) {
+  [data-model="malika"] .layout-opening {
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+  }
+  [data-model="malika"] .story-fit {width: min(100%, 67rem);}
+  [data-model="malika"] .story-fit-pair {
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+    align-items: start;
+    gap: clamp(18px, 4vw, 66px);
+  }
+  [data-model="malika"] .story-fit-pair figure:first-child {
+    margin-top: clamp(32px, 5vw, 82px);
+  }
+  [data-model="malika"] .story-portrait {width: min(100%, 67rem);}
+}
+
+@media (forced-colors: active) {
+  .shot-drawing {forced-color-adjust: none;}
+}

@@ -1,0 +1,128 @@
+/* The drawings are crop guides for the shoot. Type and measurements stay live. */
+.shot-drawing {
+  display: block;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.shot-drawing path {vector-effect: non-scaling-stroke;}
+.garment-line {
+  stroke: var(--guide-stroke);
+  stroke-width: 1;
+}
+.bag-line {
+  stroke: var(--object-stroke);
+  stroke-width: 1.5;
+}
+.bag-area {fill: var(--object-wash);}
+
+.model-page[data-model="berta"] {
+  --guide-stroke: #a68e75;
+  --object-stroke: #66503e;
+  --object-wash: #d3bda5;
+}
+[data-model="berta"] .frame-plan {
+  --frame-ground: color-mix(in srgb, var(--paper) 91%, #c8a980);
+}
+[data-model="berta"] :is(.berta-object, .berta-pose) {
+  --frame-ground: #e8dbca;
+  --frame-ink: #41362d;
+  --muted: #665849;
+  align-content: end;
+  padding: clamp(16px, 2.8vw, 36px) 9px;
+}
+.berta-object .shot-drawing {
+  position: absolute;
+  width: 90%;
+  height: 54%;
+  inset: 9% 5% auto;
+}
+.berta-sequence {width: min(100%, 69rem, 144svh);}
+.berta-diptych {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(3px, .75vw, 12px);
+}
+.berta-diptych .shot-drawing {
+  position: absolute;
+  inset: 5% 8% auto;
+  width: 84%;
+  height: 69%;
+}
+.berta-diptych figcaption {padding-inline-end: clamp(4px, 2vw, 32px);}
+.berta-pose .frame-plan-label {max-width: 100%;}
+
+.model-page[data-model="robbie"] {
+  --guide-stroke: #89979e;
+  --object-stroke: #3e4c54;
+  --object-wash: #a8b5bd;
+}
+[data-model="robbie"] .frame-plan {
+  --frame-ground: color-mix(in srgb, var(--paper) 89%, #98aab6);
+}
+.robbie-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: clamp(3px, .6vw, 9px);
+}
+.robbie-spread .frame-plan {
+  --frame-ground: #d7dfe1;
+  --frame-ink: #28353c;
+  --muted: #46565e;
+  align-content: end;
+  padding: 18px 6px;
+}
+.robbie-spread .robbie-relief .frame-plan {
+  --frame-ground: #c9d2d6;
+}
+.robbie-spread .shot-drawing {
+  position: absolute;
+  width: 90%;
+  inset: 6% 5% auto;
+  height: 73%;
+}
+.robbie-profile .frame-plan > small {
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.robbie-profile .frame-plan-label {
+  max-width: 100%;
+  white-space: nowrap;
+}
+.robbie-relief .shot-drawing {
+  width: 88%;
+  inset-inline: 6%;
+}
+[data-model="robbie"] .layout-opening .story-material {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: end;
+  padding-top: clamp(22px, 4vw, 60px);
+}
+[data-model="robbie"] .story-material h2 {
+  font-size: clamp(1.75rem, 2.5vw, 3.25rem);
+}
+@media (min-width: 701px) {
+  [data-model="robbie"] .layout-opening {
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    grid-template-rows: 1fr auto auto minmax(min-content, 1fr);
+  }
+  [data-model="robbie"] .robbie-spread {
+    justify-self: end;
+    width: min(100%, 70svh, 42rem);
+  }
+}
+@media (max-width: 700px) {
+  [data-model="robbie"] .layout-opening .story-material {
+    grid-area: auto;
+    padding-top: 6px;
+  }
+  .berta-sequence {width: 100%;}
+}
+@media (max-width: 460px) {
+  .berta-diptych {gap: 4px;}
+  .berta-diptych .frame-plan-label {font-size: .84rem;}
+  .berta-diptych figcaption p {font-size: .88rem;}
+  .robbie-profile .frame-plan {padding-bottom: 12px;}
+  .robbie-profile .frame-plan-label {font-size: .78rem;}
+  .robbie-profile .shot-drawing {height: 67%;}
+}
