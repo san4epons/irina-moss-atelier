@@ -17,8 +17,9 @@
 <link rel="stylesheet" href="character-berta-robbie.css?v=leather-selection">
 
 <link rel="stylesheet" href="leather-swatches.css?v=under-label">
-<link rel="stylesheet" href="berta-studio.css?v=turntable">
-<link rel="stylesheet" href="berta-studio-story.css?v=gestures">
+<link rel="stylesheet" href="berta-studio.css?v=studio-order">
+<link rel="stylesheet" href="berta-studio-story.css?v=paper-detail">
+<link rel="stylesheet" href="bg-order.css?v=atelier-editions">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -193,7 +194,8 @@
       <h2 id="bst-material-title">Кожа вблизи</h2>
       <p>Мелкое зерно видно в боковом свете. Строчка огибает клапан и подчёркивает его мягкие углы.</p>
     </div>
-    <svg class="bst-macro" viewBox="0 0 760 405" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Эскиз макросъёмки. Зерно натуральной кожи, строчка и край клапана Berta в выбранном цвете.">
+    <svg class="bst-macro" viewBox="0 0 1280 697" role="img" aria-labelledby="bst-macro-title">
+      <title id="bst-macro-title">Визуализация образца кожи Berta. Рельеф и строчка на закруглённом крае в выбранном оттенке.</title>
       <defs>
         <g id="bst-grain-marks" fill="none" stroke="currentColor" stroke-width=".62" stroke-linecap="round">
           <path d="M2.6 -0.9L5.4 -0.8Q6.7 -0.8 7 -0.6L7.6 -0.2M2.6 59.1L5.4 59.2Q6.7 59.2 7 59.4L7.6 59.8M14.2 4.6L12.8 6.9Q12.3 7.8 10.9 7.6L7.9 7.2M21.3 8.3L16.2 5.2Q14.5 4.1 14.5 3.8L14.5 3M27.1 0.5L29.1 1.8Q30 2.4 30.1 3.3L30.5 6.4M30.5 5.7L30.1 3.4Q30 2.4 31.3 1.9L35 0.8M42.1 6.8L39.4 6.2Q38.3 6 37.8 4.7L36.6 1.6"/>
@@ -217,21 +219,33 @@
         <linearGradient id="bst-hide-light" x1="0" x2=".95" y1="0" y2=".6">
           <stop stop-color="#fff" stop-opacity=".16"/><stop offset=".37" stop-color="#fff" stop-opacity=".015"/><stop offset=".9" stop-color="#141422" stop-opacity=".20"/>
         </linearGradient>
-        <linearGradient id="bst-grey-wall" x1=".12" x2=".85" y1="0" y2="1">
-          <stop stop-color="#dbdbdf"/><stop offset=".65" stop-color="#c5c6cf"/><stop offset="1" stop-color="#a1a1b0"/>
-        </linearGradient>
-        <path id="bst-macro-shape" d="M-95-56H845V96Q821 197 718 218L355 298Q253 321 150 379L50 440H-95Z"/>
-        <path id="bst-macro-stitch" d="M-6 448Q104 371 197 328Q276 291 350 276L715 197Q810 176 838 94"/>
+        <filter id="bst-leather-black" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.047 0.086 0.125 0.173 0.243 0.333 0.467 0.663 0.882"/>
+            <feFuncG type="table" tableValues="0.051 0.09 0.129 0.176 0.247 0.337 0.471 0.663 0.875"/>
+            <feFuncB type="table" tableValues="0.055 0.098 0.141 0.188 0.259 0.353 0.482 0.667 0.867"/>
+          </feComponentTransfer>
+        </filter>
+        <filter id="bst-leather-white" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.322 0.533 0.678 0.808 0.918 0.953 0.98 0.996 1"/>
+            <feFuncG type="table" tableValues="0.314 0.518 0.651 0.776 0.894 0.933 0.969 0.988 1"/>
+            <feFuncB type="table" tableValues="0.353 0.529 0.631 0.749 0.851 0.906 0.945 0.973 0.996"/>
+          </feComponentTransfer>
+        </filter>
+        <filter id="bst-leather-periwinkle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.078 0.196 0.275 0.349 0.439 0.533 0.643 0.765 0.922"/>
+            <feFuncG type="table" tableValues="0.082 0.204 0.298 0.388 0.482 0.588 0.702 0.816 0.937"/>
+            <feFuncB type="table" tableValues="0.149 0.322 0.486 0.6 0.714 0.804 0.867 0.918 0.973"/>
+          </feComponentTransfer>
+        </filter>
+        <image id="bst-leather-sample" href="assets/berta-leather-relief.png" width="1280" height="697"/>
       </defs>
-      <rect width="760" height="405" fill="url(#bst-grey-wall)"/>
       <g class="bst-macro-hide">
-        <use href="#bst-macro-shape" transform="translate(0 10)" fill="#2c2934" opacity=".14"/>
-        <use href="#bst-macro-shape" transform="translate(0 4)" class="bst-cut-edge"/>
-        <use href="#bst-macro-shape" class="bst-hide"/>
-        <use href="#bst-macro-shape" fill="url(#bst-grain-lines)" opacity=".49"/>
-        <use href="#bst-macro-shape" fill="url(#bst-hide-light)"/>
-        <use href="#bst-macro-stitch" fill="none" stroke="#18181e" stroke-opacity=".3" stroke-width="3.1" stroke-dasharray="6.8 4.3" stroke-linecap="round"/>
-        <use href="#bst-macro-stitch" transform="translate(0 -1.1)" fill="none" class="bst-stitch" stroke-width="1.85" stroke-dasharray="6.8 4.3" stroke-linecap="round"/>
+        <use href="#bst-leather-sample" class="bst-sample-black" filter="url(#bst-leather-black)"/>
+        <use href="#bst-leather-sample" class="bst-sample-white" filter="url(#bst-leather-white)"/>
+        <use href="#bst-leather-sample" class="bst-sample-periwinkle" filter="url(#bst-leather-periwinkle)"/>
       </g>
     </svg>
   </section>
@@ -242,14 +256,15 @@
       <p>Клапан приподнимается за край и закрывается на магнит. Задний карман остаётся под рукой.</p>
     </div>
     <div class="bst-mechanism-art" role="img" aria-label="Эскиз Berta крупным планом. Под клапаном видны магнитная кнопка и внутренняя сторона кожи.">
-      <svg viewBox="12 34 454 260" aria-hidden="true" focusable="false">
+      <svg viewBox="12 48 454 238" aria-hidden="true" focusable="false">
           <defs>
             <path id="bst-case-shape" d="M70 130q165-10 333 0l-8 103-24 26q-129 15-265 2l-24-21z"/>
             <path id="bst-flap-face" d="M123 130Q238 126 356 130L354 202Q353 220 335 221Q244 228 146 222Q126 221 125 205Z"/>
             <path id="bst-flap-stitch" d="M129 135q109-4 221 0l-2 66q0 13-14 14-99 7-187 1-15-1-16-13z"/>
           </defs>
-          <g stroke="var(--bst-cut-edge)" stroke-width="1.4" stroke-linejoin="round">
-            <path d="M-6 124L102 135v21L-6 149zM374 137l112-19v24l-111 16z" fill="var(--bst-hide)"/>
+          <g stroke="var(--bst-outline)" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M40 130c-1-18 83-35 190-39s200 1 203 20l1 15c-11-18-99-22-203-17S53 128 41 145Z" fill="var(--bst-lining)"/>
+            <path d="M40 130c3 7 28 11 63 13v19c-40-3-63-11-63-21zm334 10c34-5 57-16 59-29l1 15c-2 15-24 25-59 32z" fill="var(--bst-hide)"/>
             <use href="#bst-case-shape" fill="var(--bst-hide)"/>
             <use href="#bst-case-shape" fill="url(#bst-grain-lines)" stroke="none" opacity=".22"/>
             <use href="#bst-case-shape" fill="url(#bst-hide-light)" stroke="none"/>
@@ -263,14 +278,14 @@
             <circle r="2" fill="#625b52"/>
           </g>
           <g class="bst-flap-lift">
-            <use href="#bst-flap-face" fill="var(--bst-hide)" stroke="var(--bst-cut-edge)" stroke-width="1.45"/>
+            <use href="#bst-flap-face" fill="var(--bst-hide)" stroke="var(--bst-outline)" stroke-width="1.45"/>
             <use href="#bst-flap-face" fill="url(#bst-grain-lines)" opacity=".22"/>
             <use href="#bst-flap-face" fill="url(#bst-hide-light)"/>
             <use href="#bst-flap-stitch" fill="none" stroke="var(--bst-thread)" stroke-width="1" stroke-dasharray="3 2.6"/>
             <rect x="194" y="207" width="91" height="15" rx="4" fill="#383735" stroke="#211f1e" stroke-width=".9"/>
             <text x="239.5" y="216.5" text-anchor="middle" fill="#c6bdad" font-family="sans-serif" font-size="5.8" letter-spacing="1.2">IRINA MOSS</text>
             <g class="bst-flap-lining">
-              <use href="#bst-flap-face" fill="var(--bst-lining)" stroke="var(--bst-cut-edge)" stroke-width="1.45"/>
+              <use href="#bst-flap-face" fill="var(--bst-lining)" stroke="var(--bst-outline)" stroke-width="1.45"/>
               <use href="#bst-flap-stitch" fill="none" stroke="var(--bst-thread)" stroke-width="1" stroke-dasharray="3 2.6"/>
               <circle cx="239" cy="199" r="8" fill="#b9a990" stroke="#776f62" stroke-width="1"/>
               <circle cx="239" cy="199" r="3.6" fill="#d6c9b3" stroke="#827967" stroke-width=".8"/>
@@ -427,23 +442,48 @@
 
   </div>
 
-  <section class="layout-purchase" id="order" aria-labelledby="order-title">
-    <div class="purchase-title">
+  <section class="layout-purchase order-panel" id="order" aria-labelledby="order-title">
+    <header class="order-heading">
       <h2 id="order-title">Ваша Berta</h2>
-      <section class="purchase-details" id="specifications" aria-labelledby="specifications-title">
-        <h3 id="specifications-title">Характеристики</h3>
-        <dl id="specs"><div><dt>Материал</dt><dd>Натуральная кожа</dd></div><div><dt>Застёжка</dt><dd>Магнитная кнопка</dd></div><div><dt>Ремень</dt><dd>Регулируемый</dd></div><div><dt>Карман</dt><dd>На задней стенке</dd></div></dl>
-      </section>
-    </div>
-    <div class="purchase-options">
-      <div class="leather-choice purchase-color">
-      <p>Цвет кожи <span id="spec-color">Чёрный</span></p>
-      <div class="leather-dabs" id="colors" role="group" aria-label="Цвет кожи сумки" hidden>
-        <button type="button" data-color="0" aria-pressed="true" aria-label="Чёрный" title="Чёрный" style="--hue:#29292A"><i class="dot" aria-hidden="true"></i></button>
-        <button type="button" data-color="1" aria-pressed="false" aria-label="Белый" title="Белый" style="--hue:#EEE8DE"><i class="dot" aria-hidden="true"></i></button>
-        <button type="button" data-color="2" aria-pressed="false" aria-label="VeryPery" title="VeryPery" style="--hue:#767BC4"><i class="dot" aria-hidden="true"></i></button>
+      <svg class="order-object" viewBox="-175 -123 357 249" aria-hidden="true" focusable="false" style="--default-leather:#29292A">
+        <defs>
+          <linearGradient id="order-light" x2=".8" y2="1"><stop stop-color="#fff5df" stop-opacity=".18"/><stop offset=".44" stop-color="#fff7eb" stop-opacity=".04"/><stop offset="1" stop-color="#171317" stop-opacity=".16"/></linearGradient>
+          <radialGradient id="order-shadow"><stop stop-color="#352f2b" stop-opacity=".23"/><stop offset="1" stop-color="#352f2b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse class="order-contact" cx="4" cy="103" rx="124" ry="5"/>
+        <g transform="rotate(-4)">
+          <path class="object-edge" d="M-159-66c-1-24 67-41 152-43 85-3 167 9 170 34l1 18c-6-22-77-35-170-32-82 2-142 17-149 37Z"/>
+          <path class="object-side" d="M-159-66c0 12 23 14 56 19v21c-38-7-55-11-55-26Zm261 4c32-4 59-7 61-16l1 18c-1 13-27 18-61 23Z"/>
+          <path class="object-stitch" d="M-151-76c19-17 73-28 143-30 65-1 122 5 151 15m-38 33 44-9"/>
+          <use href="#bt-body" class="object-edge" transform="translate(9 -4)"/>
+          <use href="#bt-body"/>
+          <use href="#bt-body" fill="url(#order-light)"/>
+          <use href="#bt-flap"/>
+          <use href="#bt-flap" fill="url(#bt-flap-light)"/>
+          <path class="object-stitch" d="M-77-62l.8 63q0 18 16 19l98 1q26-1 37-12l2-70M-102 75q1 10 16 11l171-2"/>
+          <path d="M-25 16h56v10h-56z" fill="#353337" stroke="#262528"/>
+          <g transform="translate(135 -67) rotate(-8)" fill="none" stroke="#a9a396" stroke-width="2.7">
+            <rect width="14" height="24" rx="3"/><path d="M8 12h10" stroke-width="1.8"/>
+          </g>
+        </g>
+      </svg>
+    </header>
+    <div class="order-color">
+      <p class="order-label">Цвет кожи</p>
+      <div class="order-colorline">
+        <span id="spec-color" data-color-name>Чёрный</span>
+        <div class="leather-dabs" id="colors" role="group" aria-label="Цвет изделия при заказе" hidden>
+          <button type="button" data-color="0" aria-label="Чёрный" title="Чёрный" aria-pressed="true"><i aria-hidden="true" class="dot" style="--hue:#29292A"></i></button>
+          <button type="button" data-color="1" aria-label="Белый" title="Белый" aria-pressed="false"><i aria-hidden="true" class="dot" style="--hue:#EEE8DE"></i></button>
+          <button type="button" data-color="2" aria-label="VeryPery" title="VeryPery" aria-pressed="false"><i aria-hidden="true" class="dot" style="--hue:#767BC4"></i></button>
+        </div>
       </div>
     </div>
+    <section class="purchase-details" id="specifications" aria-labelledby="specifications-title">
+      <h3 id="specifications-title">Характеристики</h3>
+      <dl id="specs"><div><dt>Материал</dt><dd>Натуральная кожа</dd></div><div><dt>Застёжка</dt><dd>Магнитная кнопка</dd></div><div><dt>Ремень</dt><dd>Регулируемый</dd></div><div><dt>Карман</dt><dd>На задней стенке</dd></div></dl>
+    </section>
+    <div class="purchase-options">
       <div class="model-purchase">
         <p class="model-price" id="p-price" aria-live="polite">13 600 ₽</p>
         <a id="p-order" class="model-order" target="_blank" rel="noopener" href="https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20Berta%20%D0%B2%20%D1%87%D1%91%D1%80%D0%BD%D0%BE%D0%BC%20%D1%86%D0%B2%D0%B5%D1%82%D0%B5%20%D0%B7%D0%B0%2013%E2%80%AF600%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F"><span id="p-order-label">Заказать в Telegram</span> <span aria-hidden="true">↗</span></a>

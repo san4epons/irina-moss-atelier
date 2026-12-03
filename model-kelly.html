@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=atelier-signature"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=collection-stories">
 <link rel="stylesheet" href="character-kelly.css">
+<link rel="stylesheet" href="leather-swatches.css">
+<link rel="stylesheet" href="bg-order.css?v=atelier-editions">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -109,16 +111,38 @@
     <span class="frame-plan" role="img" aria-label="Образ целиком в шаге. Профиль модели в длинном пальто у светлой стены, бежевый шоппер на плече. 3:2, 1800 на 1200 пикселей" style="--frame-ratio: 3 / 2"><span class="frame-plan-label">Шаг вдоль светлой стены · шоппер на плече, образ целиком</span><small>3:2 · 1800 × 1200 px</small></span>
   </section>
 
-  <section class="layout-purchase" id="order" aria-labelledby="order-title">
-    <div class="purchase-title">
-      <h2 id="order-title">Выбрать KELLY</h2>
-      <section class="purchase-details" id="specifications" aria-labelledby="specifications-title">
-        <h3 id="specifications-title">Характеристики</h3>
-        <dl id="specs"><div><dt>Размер</dt><dd>35 × 28 × 6 см</dd></div><div><dt>Длина ручек</dt><dd>26 см</dd></div><div><dt>Съёмный ремень</dt><dd>77 см</dd></div><div><dt>Внутри</dt><dd>Без подкладки</dd></div></dl>
-      </section>
+  <section class="layout-purchase order-panel" id="order" aria-labelledby="order-title">
+    <header class="order-heading">
+      <h2 id="order-title">Ваша KELLY</h2>
+      <svg class="order-object" viewBox="0 0 174 157" aria-hidden="true" focusable="false" style="--default-leather:#C4AC96">
+        <defs>
+          <linearGradient id="order-light" x2=".8" y2="1"><stop stop-color="#fff5df" stop-opacity=".18"/><stop offset=".44" stop-color="#fff7eb" stop-opacity=".04"/><stop offset="1" stop-color="#171317" stop-opacity=".16"/></linearGradient>
+          <radialGradient id="order-shadow"><stop stop-color="#352f2b" stop-opacity=".23"/><stop offset="1" stop-color="#352f2b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse class="order-contact" cx="85" cy="145" rx="55" ry="2.3"/>
+        <path class="object-side" d="M62 64q-4-45 12-51 18-9 24 48l-4 1q-5-50-19-45-11 5-9 47Z"/>
+        <path class="object-edge" d="m27 59 20 3 91-8 7 75-14 12-88-8Z"/>
+        <path d="M28 59q55-4 101-3l1 79q-4 8-17 9-42 2-68-10-12-5-14-19Z"/>
+        <path fill="url(#order-light)" d="M28 59q55-4 101-3l1 79q-4 8-17 9-42 2-68-10-12-5-14-19Z"/>
+        <path class="object-side" d="M49 60C48 34 52 13 65 11c17-3 26 15 30 47h-4C87 27 79 13 67 15 56 16 53 35 54 60Z"/>
+        <path class="object-stitch" d="m33 63 89-3m-7 76q-35 3-63-4"/>
+        <path class="object-stroke" d="M130 58q5 32 7 58l-7 18"/>
+      </svg>
+    </header>
+    <div class="order-color">
+      <p class="order-label">Цвет кожи</p>
+      <div class="order-colorline">
+        <span id="spec-color" data-color-name>Бежевый</span>
+        <div class="leather-dabs" id="colors" role="group" aria-label="Цвет изделия при заказе" hidden>
+          <button type="button" data-color="0" aria-label="Бежевый" title="Бежевый" aria-pressed="true"><i aria-hidden="true" class="dot" style="--hue:#C4AC96"></i></button>
+        </div>
+      </div>
     </div>
+    <section class="purchase-details" id="specifications" aria-labelledby="specifications-title">
+      <h3 id="specifications-title">Характеристики</h3>
+      <dl id="specs"><div><dt>Размер</dt><dd>35 × 28 × 6 см</dd></div><div><dt>Длина ручек</dt><dd>26 см</dd></div><div><dt>Съёмный ремень</dt><dd>77 см</dd></div><div><dt>Внутри</dt><dd>Без подкладки</dd></div></dl>
+    </section>
     <div class="purchase-options">
-      <div class="purchase-color"><p>Цвет</p><span id="spec-color" hidden>Бежевый</span><div aria-label="Цвет изделия" class="model-colors" id="colors" role="group"><button aria-pressed="true" data-color="0" type="button"><i aria-hidden="true" class="dot" style="--hue:#C4AC96"></i>Бежевый</button></div></div>
       <div class="model-purchase">
         <p class="model-price" id="p-price" aria-live="polite">11 900 ₽</p>
         <a id="p-order" class="model-order" target="_blank" rel="noopener" href="https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%BB%D0%B8%20%D0%B2%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B8%20KELLY%2C%20%D1%86%D0%B2%D0%B5%D1%82%20%C2%AB%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D1%8B%D0%B9%C2%BB%3F"><span id="p-order-label">Уточнить наличие</span> <span aria-hidden="true">↗</span></a>

@@ -95,16 +95,6 @@
   width: min(calc(100% - var(--studio-pad) * 2), 64rem);
   margin-inline: auto;
 }
-[data-model="berta"] #order {
-  border-top: 1px solid var(--ink);
-  padding-block: clamp(2.3rem, 5vw, 4.5rem);
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .85fr);
-  gap: clamp(24px, 6vw, 5.5rem);
-}
-[data-model="berta"] #order h2 {margin: 0; font-size: clamp(2.45rem, 5vw, 4.7rem);}
-[data-model="berta"] #order .purchase-color {align-items: start; gap: .18rem; margin: 0;}
-[data-model="berta"] #order .model-purchase {margin-top: .75rem; align-items: baseline;}
-[data-model="berta"] #order .model-price {font: 400 clamp(1.5rem, 2.7vw, 2.4rem)/1.15 var(--serif);}
 [data-model="berta"] > .model-end {display: flex; padding-bottom: 1rem;}
 @media (max-width: 700px) {
   .turntable-stage {
@@ -124,7 +114,6 @@
   .turntable-lede {max-width: 32ch; font-size: 1rem; line-height: 1.34;}
   .turntable-intro .leather-choice {margin-block: clamp(.55rem, 2.2vh, 1.05rem) 0;}
   .turntable-camera {width: calc(100% + var(--studio-pad)); margin-left: calc(-.5 * var(--studio-pad));}
-  [data-model="berta"] #order {grid-template-columns: minmax(0, 1fr);}
 }
 @media (min-width: 360px) and (max-width: 700px) {
   .turntable-intro {

@@ -1,4 +1,4 @@
-.model-page[data-model="bg"] .bg-order {
+.model-page[data-model] .order-panel {
   display: grid;
   grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr);
   gap: clamp(24px, 3.2vw, 46px) clamp(36px, 8.5vw, 126px);
@@ -7,55 +7,55 @@
   padding-block: clamp(20px, 3vw, 44px) clamp(30px, 5vw, 72px);
   border-top: 1px solid var(--ink);
 }
-.bg-order-heading {
+.order-heading {
   display: flex;
   align-items: center;
   gap: clamp(15px, 3vw, 42px);
 }
-.bg-order .bg-order-heading h2 {
+.order-panel .order-heading h2 {
   font-size: clamp(3.2rem, 6.7vw, 6.5rem);
   letter-spacing: -.065em;
 }
-.bg-order-heading svg {
+.order-heading svg {
   display: block;
   flex: none;
   width: clamp(48px, 6.5vw, 83px);
   height: auto;
 }
-.bg-order-contact {display: none;}
+.order-contact {display: none;}
 @media (min-width: 701px) {
-  .bg-order-heading {
+  .order-heading {
     align-items: flex-end;
     gap: clamp(12px, 1.65vw, 24px);
   }
-  .bg-order .bg-order-heading h2 {
+  .order-panel .order-heading h2 {
     font-size: clamp(2.5rem, 4.65vw, 3.75rem);
   }
-  .bg-order-heading svg {width: clamp(6.6rem, 36%, 11rem);}
-  .bg-order-contact {display: inline;}
+  .order-heading svg {width: clamp(6.6rem, 36%, 11rem);}
+  .order-contact {display: inline;}
 }
-.bg-order .bg-order-label, .bg-order .purchase-details h3 {
+.order-panel .order-label, .order-panel .purchase-details h3 {
   display: block;
   padding: 0;
   color: var(--muted);
   font: 400 .86rem/1.45 var(--sans);
 }
-.bg-order-color {align-self: center;}
-.bg-order-colorline {
+.order-color {align-self: center;}
+.order-colorline {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: .125rem;
 }
-.bg-order-colorline [data-color-name] {
+.order-colorline [data-color-name] {
   font: 400 clamp(1.7rem, 2.8vw, 2.6rem)/1.2 var(--serif);
   letter-spacing: -.035em;
 }
-.bg-order .purchase-details {
+.order-panel .purchase-details {
   margin: 0;
   max-width: none;
 }
-.bg-order .purchase-details dl > div {
+.order-panel .purchase-details dl > div {
   grid-template-columns: minmax(min(6.25em, 38%), .42fr) minmax(0, 1fr);
   column-gap: .55rem;
   align-items: baseline;
@@ -63,12 +63,12 @@
   border: 0;
   line-height: 1.5;
 }
-.bg-order .purchase-details dt {color: var(--muted);}
-.bg-order .purchase-details dl > div + div dt {
+.order-panel .purchase-details dt {color: var(--muted);}
+.order-panel .purchase-details dl > div + div dt {
   display: flex;
   gap: .55rem;
 }
-.bg-order .purchase-details dl > div + div dt::after {
+.order-panel .purchase-details dl > div + div dt::after {
   content: "";
   flex: 1;
   align-self: flex-start;
@@ -78,19 +78,19 @@
   background: repeating-linear-gradient(to right, currentColor 0 3px, transparent 3px 6px);
 }
 @media (forced-colors: active) {
-  .bg-order .purchase-details dl > div + div dt::after {
+  .order-panel .purchase-details dl > div + div dt::after {
     background: none;
     border-block-end: 1px dashed GrayText;
   }
 }
-.bg-order .purchase-details dl > div:first-child {
+.order-panel .purchase-details dl > div:first-child {
   display: flex;
   flex-direction: column-reverse;
   align-items: flex-start;
   gap: 0;
   padding: 10px 0 clamp(16px, 2vw, 30px);
 }
-.bg-order .purchase-details dl > div:first-child dd {
+.order-panel .purchase-details dl > div:first-child dd {
   font: 400 clamp(2.12rem, 4.15vw, 4rem)/1.18 var(--serif);
   letter-spacing: -.045em;
 }
@@ -103,7 +103,7 @@
 }
 .bg-kit label:last-child {margin-inline-end: 0;}
 .bg-kit input {margin: 0; width: 16px; height: 16px; accent-color: var(--ink);}
-.bg-order .model-purchase {
+.order-panel .model-purchase {
   display: grid;
   justify-content: stretch;
   gap: .85rem;
@@ -111,18 +111,46 @@
   margin: clamp(16px, 2.6vw, 32px) 0 0;
   padding: 0;
 }
-.bg-order .model-price {font: 400 clamp(1.8rem, 2.6vw, 2.6rem)/1.12 var(--serif); letter-spacing: -.035em;}
-.bg-order .model-order {
+.order-panel .model-price {font: 400 clamp(1.8rem, 2.6vw, 2.6rem)/1.12 var(--serif); letter-spacing: -.035em;}
+.order-panel .model-order {
   justify-content: space-between;
   min-height: 49px;
   padding-inline: 1rem;
 }
-.bg-order .purchase-service {gap: 0 1.15rem; margin-top: .5rem;}
-.bg-order .purchase-service a {font-size: .79rem;}
+.order-panel .purchase-service {gap: 0 1.15rem; margin-top: .5rem;}
+.order-panel .purchase-service a {font-size: .79rem;}
 @media (max-width: 700px) {
-  .model-page[data-model="bg"] .bg-order {grid-template-columns: 1fr; gap: 23px;}
-  .bg-order-heading {justify-content: space-between;}
-  .bg-order-heading svg {width: 57px;}
-  .bg-order-color {padding-bottom: 16px; border-bottom: 1px solid var(--line);}
-  .bg-order .purchase-details dl > div:first-child {padding-bottom: 12px;}
+  .model-page[data-model] .order-panel {grid-template-columns: 1fr; gap: 23px;}
+  .order-heading {justify-content: space-between;}
+  .order-heading svg {width: 57px;}
+  .order-color {padding-bottom: 16px; border-bottom: 1px solid var(--line);}
+  .order-panel .purchase-details dl > div:first-child {padding-bottom: 12px;}
+}
+
+/* The miniature borrows its leather colour from the same selection as the order. */
+.order-object {
+  --hide: var(--selected-leather, var(--default-leather));
+  --object-edge: color-mix(in srgb, var(--hide) 63%, #252329);
+  --object-gusset: color-mix(in srgb, var(--hide) 77%, #41404a);
+  --object-thread: color-mix(in srgb, var(--hide) 62%, #aea496);
+  fill: var(--hide);
+  stroke: var(--object-edge);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.order-object .object-edge {fill: var(--object-edge);}
+.order-object .object-side {fill: var(--object-gusset);}
+.order-object .object-metal {fill: #b6b0a7; stroke: #79756e;}
+.order-object .object-stroke, .order-object .object-stitch {fill: none;}
+.order-object .object-stitch {stroke: var(--object-thread); stroke-width: .8; stroke-dasharray: 2 2;}
+.order-object .order-contact {fill: url(#order-shadow); stroke: none;}
+.order-heading h2 {min-width: 0;}
+.order-panel .purchase-options {min-width: 0;}
+.order-panel .purchase-options > .model-purchase:first-child {margin-top: 0;}
+/* Longer Russian names still leave a clear margin next to the accessory illustration. */
+[data-model="case"] .order-heading h2 {font-size: clamp(2.05rem, 3.65vw, 3.4rem);}
+@media (max-width: 380px) {
+  .order-panel:where(:not(.bg-order)) .order-heading h2 {font-size: clamp(2.25rem, 11vw, 3rem);}
+  [data-model="case"] .order-heading h2 {font-size: 1.95rem;}
 }

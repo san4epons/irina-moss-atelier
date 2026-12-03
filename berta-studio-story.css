@@ -29,21 +29,24 @@
   gap: var(--bst-gutter);
   padding: var(--bst-pause) var(--bst-gutter);
 }
-#berta-story .bst-macro {height: clamp(14rem, 31vw, 28rem); overflow: hidden;}
-.bst-macro-hide {transform-origin: 60% 65%;}
+#berta-story .bst-macro {width: 100%; height: auto; overflow: visible;}
+.bst-macro-hide {transform-origin: center;}
+.bst-sample-white, .bst-sample-periwinkle {display: none;}
+[data-model="berta"]:is([data-selected-color="1"], [data-selected-color="2"]) .bst-sample-black {display: none;}
+[data-model="berta"][data-selected-color="1"] .bst-sample-white,
+[data-model="berta"][data-selected-color="2"] .bst-sample-periwinkle {display: inline;}
 
 .bst-mechanism {
+  --bst-outline: color-mix(in srgb, var(--bst-cut-edge) 73%, var(--ink));
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
   grid-template-areas: "closeup copy";
   align-items: center;
   gap: clamp(1rem, 4.5vw, 4.5rem);
   padding: clamp(1.5rem, 3.6vw, 4rem) var(--bst-gutter);
-  background: linear-gradient(118deg, #5c5b68 0%, #474854 36%, #393b49 63%, #333642 100%);
-  color: #fcfaf4;
 }
 .bst-mechanism-copy {grid-area: copy;}
-.bst-mechanism-copy p {color: #ece9e6;}
+.bst-mechanism-copy p {color: var(--muted);}
 .bst-mechanism-art {grid-area: closeup; transform: rotate(-3deg);}
 .bst-flap-lift {transform-origin: 0 130px; transform: scaleY(calc(1 - 1.65 * var(--berta-open, .93)));}
 .bst-flap-lining {opacity: clamp(0, calc((var(--berta-open, .93) - .59) * 32), 1);}
@@ -110,8 +113,8 @@
       animation-range: entry 12% exit 30%;
     }
     @keyframes bst-grain-shift {
-      from {transform: translate(-2px, 1px) scale(1.025);}
-      to {transform: translate(4px, -2px) scale(1.075);}
+      from {transform: translateY(3px) scale(.98);}
+      to {transform: translateY(-2px) scale(1.015);}
     }
   }
 }
@@ -119,7 +122,6 @@
   #berta-story :is(.bst-material,.bst-mechanism,.bst-carry,.bst-outfit) h2 {font-size: clamp(2.28rem, 8.5vw, 3.45rem);}
   .bst-material {grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 2.8rem var(--bst-gutter);}
   #berta-story :is(.bst-material-copy,.bst-mechanism-copy,.bst-outfit-copy) p {margin-top: .6rem;}
-  #berta-story .bst-macro {height: auto; aspect-ratio: 1.5;}
   .bst-mechanism {grid-template-columns: 1fr; grid-template-areas: "copy" "closeup"; gap: .25rem; padding: 2.35rem var(--bst-gutter) 1.4rem;}
   .bst-mechanism-art {width: 100%; max-width: 31rem; justify-self: center;}
   #berta-story .bst-carry h2 {max-width: 12ch;}
