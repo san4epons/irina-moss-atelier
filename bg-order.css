@@ -43,10 +43,9 @@
 .bg-order-color {align-self: center;}
 .bg-order-colorline {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .125rem;
 }
 .bg-order-colorline [data-color-name] {
   font: 400 clamp(1.7rem, 2.8vw, 2.6rem)/1.2 var(--serif);

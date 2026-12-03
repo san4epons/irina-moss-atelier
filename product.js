@@ -6,6 +6,7 @@
   const article = document.querySelector('.model-page');
   const colorPickers = article.querySelectorAll('#colors, [data-color-picker]');
   const colorNames = article.querySelectorAll('#spec-color, [data-color-name]');
+  const drawings = article.querySelectorAll('[data-variant-drawing]');
   const kit = find('p-kit');
   const orderLabel = find('p-order-label');
   const defaultOrderLabel = orderLabel.textContent;
@@ -49,7 +50,9 @@
 
   function selectColor() {
     const variant = model.variants[color];
+    article.dataset.selectedColor = color;
     article.style.setProperty('--selected-leather', variant.hue);
+    for (const drawing of drawings) drawing.setAttribute('href', variant.drawing);
     for (const picker of colorPickers) {
       for (const button of picker.querySelectorAll('button[data-color]')) {
         button.setAttribute('aria-pressed', Number(button.dataset.color) === color);

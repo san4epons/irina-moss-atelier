@@ -59,7 +59,7 @@
 .bg-scene-look .bg-pose-art {background: radial-gradient(ellipse at 60% 35%, #676b63, #414641);}
 .bg-pose-art svg {display: block; width: 100%; height: 100%;}
 .bg-profile-note {color: #42433c;}
-.bg-profile-note text {font: 7px var(--sans);}
+.bg-profile-note text {font: 8px var(--sans);}
 .is-pinned .bg-profile-note {
   --leader: 0;
 }

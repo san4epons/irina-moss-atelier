@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=atelier-signature"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=bg-pearl-frames">
 <link rel="stylesheet" href="bg-editorial.css?v=duga-i-shag">
-<link rel="stylesheet" href="bg-contour.css?v=matte-macro">
-<link rel="stylesheet" href="bg-poses.css?v=smooth-poses">
+<link rel="stylesheet" href="bg-contour.css?v=leather-tones">
+<link rel="stylesheet" href="bg-poses.css?v=profile-caption">
 
-<link rel="stylesheet" href="leather-swatches.css?v=fixed-swatches">
-<link rel="stylesheet" href="bg-order.css?v=bag-proportions">
+<link rel="stylesheet" href="leather-swatches.css?v=under-label">
+<link rel="stylesheet" href="bg-order.css?v=grouped-shades">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -52,17 +52,22 @@
       <span class="frame-plan bg-cover" role="img" aria-label="Силуэт BG с широкой ручкой. 4:5, 1200 на 1500 пикселей" style="--frame-ratio: 1200 / 1500">
         <svg class="bg-cover-drawing" viewBox="0 0 320 250" aria-hidden="true" focusable="false">
           <defs>
-            <linearGradient id="bg-face" x1="0" x2=".8" y1="0" y2="1">
-              <stop stop-color="var(--bag-light)"/><stop offset=".64" stop-color="var(--bag-leather)"/><stop offset="1" stop-color="var(--bag-edge)"/>
+            <linearGradient id="bg-face-white" x1="0" x2=".8" y1="0" y2="1">
+              <stop stop-color="#fbf8ee"/><stop offset=".64" stop-color="#e8e2d5"/><stop offset="1" stop-color="#d3cbba"/>
+            </linearGradient>
+            <linearGradient id="bg-face-beige" x1="0" x2=".8" y1="0" y2="1">
+              <stop stop-color="#ddcbb5"/><stop offset=".64" stop-color="#bfaa91"/><stop offset="1" stop-color="#a8947e"/>
             </linearGradient>
             <g id="bg-bag" stroke="#847d71" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
-              <path d="M47 140 C56 95 69 57 97 32 C131 1 173 1 202 20 C224 35 242 68 249 104 L241 116 C234 75 218 46 198 30 C173 10 137 11 107 36 C81 58 65 96 55 146Z" fill="var(--bag-edge)"/>
-              <path d="M241 105 Q249 101 253 113 L277 188 Q280 201 267 206 L250 210 241 188Z" fill="var(--bag-edge)"/>
-              <path d="M48 128 Q58 128 70 144 Q87 165 111 164 C162 160 204 128 236 99 Q242 94 245 105 C250 127 262 162 268 189 Q272 204 256 208 L61 230 Q41 231 40 212 Q40 178 48 128Z" fill="url(#bg-face)"/>
+              <path d="M47 140 C56 95 69 57 97 32 C131 1 173 1 202 20 C224 35 242 68 249 104 L241 116 C234 75 218 46 198 30 C173 10 137 11 107 36 C81 58 65 96 55 146Z" fill="currentColor"/>
+              <path d="M241 105 Q249 101 253 113 L277 188 Q280 201 267 206 L250 210 241 188Z" fill="currentColor"/>
+              <path d="M48 128 Q58 128 70 144 Q87 165 111 164 C162 160 204 128 236 99 Q242 94 245 105 C250 127 262 162 268 189 Q272 204 256 208 L61 230 Q41 231 40 212 Q40 178 48 128Z"/>
               <path d="M246 109 Q257 152 269 183" fill="none" stroke="#a49b8d" stroke-width=".75"/>
             </g>
+            <use id="bg-bag-white" href="#bg-bag" color="#d3cbba" fill="url(#bg-face-white)"/>
+            <use id="bg-bag-beige" href="#bg-bag" color="#a8947e" fill="url(#bg-face-beige)"/>
           </defs>
-          <use href="#bg-bag"/>
+          <use data-variant-drawing href="#bg-bag-white"/>
         </svg>
         <span class="frame-plan-label">Силуэт BG</span><small>4:5 · 1200 × 1500 px</small>
       </span>
@@ -109,7 +114,7 @@
     <div class="story-art">
       <span class="frame-plan bg-handle-frame" role="img" aria-label="BG в три четверти. Линия очерчивает изгиб от нижнего угла корпуса через широкую ручку. 16:9, 1600 на 900 пикселей" style="--frame-ratio: 16 / 9">
         <svg class="bg-handle-drawing" viewBox="0 0 320 250" data-bg-contour aria-hidden="true" focusable="false">
-          <use href="#bg-bag"/>
+          <use data-variant-drawing href="#bg-bag-white"/>
           <path class="bg-trace" pathLength="1" d="M60 230 Q42 231 40 212 Q40 178 48 128 C58 89 71 55 97 32 C131 1 173 1 202 20 C224 35 242 68 249 104"/>
         </svg>
         <span class="frame-plan-label">От корпуса к ручке</span><small>16:9 · 1600 × 900 px</small>
@@ -150,7 +155,7 @@
                     </defs>
                     <path d="M54 132Q88 142 122 131L120 275 98 276 88 179 82 275 55 275Z" fill="#76736a" stroke-width=".92"/>
                     <use href="#bg-wear-jacket"/>
-                    <use href="#bg-bag" transform="translate(61 24) scale(.30)"/>
+                    <use data-variant-drawing href="#bg-bag-white" transform="translate(61 24) scale(.30)"/>
                     <path d="M112 32Q122 33 126 48L132 75 144 66 149 71 135 90Q129 97 124 91L109 64Q100 43 112 32Z" fill="#5d5c56" stroke-width=".95"/>
                     <path d="M126 49 130 74 132 80 142 73" fill="none" stroke="#4d4e48" stroke-width=".85"/>
                     <path d="M144 66 149 57 153 56 151 62 157 58 159 60 153 68 149 72Z" fill="#cbb7a5" stroke-width=".68"/>
@@ -171,7 +176,7 @@
                     <defs><path id="bg-wear-strap" d="M60 165Q77 90 104 31Q106 28 108 34L111 159" fill="none"/></defs>
                     <use href="#bg-wear-strap" stroke="#413e38" stroke-width="2.4"/>
                     <use href="#bg-wear-strap" stroke="var(--bag-light)" stroke-width="1.45"/>
-                    <use href="#bg-bag" transform="translate(47 131) scale(.26)"/>
+                    <use data-variant-drawing href="#bg-bag-white" transform="translate(47 131) scale(.26)"/>
                     <path d="M119 42Q126 48 124 64L128 91 135 118 130 124 123 119 115 94 110 67Z" fill="#5d5c56" stroke-width=".93"/>
                     <path d="M129 119 135 117 139 130 137 136 134 135 132 131 131 132 127 123Z" fill="#cbb7a5" stroke-width=".65"/>
                   </svg>
@@ -198,15 +203,15 @@
                   <path d="M88 46q-10 2-12 22l1 32-6 40 7 5 7-3 10-42 2-30q3-15-9-24Z" fill="#5a5951"/>
                   <path d="m71 139 12 2-2 12-5 8-4 1-3-7Z" fill="#cbb7a5" stroke-width=".8"/>
                   <g transform="translate(144 35) rotate(-8)">
-                    <use href="#bg-bag" transform="translate(-23) scale(.205 .405)"/>
+                    <use data-variant-drawing href="#bg-bag-white" transform="translate(-23) scale(.205 .405)"/>
                   </g>
                   <path d="M161 42q11-3 16 9l8 27 9 24-5 6-8-2-12-24-11-25q-4-10 3-15Z" fill="#67665d"/>
                   <path d="m184 103 8-3 4 5 3 11-2 2-3-5-1 6-3 1-4-8Z" fill="#cbb7a5" stroke-width=".8"/>
                   <path d="m167 51 9 28 11 20m-7 4 8-3" fill="none" stroke="#52534a" stroke-width=".74"/>
                   <g class="bg-profile-note" stroke="none" fill="#42433c">
-                    <path class="bg-profile-leader" pathLength="1" d="M170 118 Q181 130 193 133 L205 141 H228" fill="none" stroke="currentColor" stroke-width=".85"/>
+                    <path class="bg-profile-leader" pathLength="1" d="M170 118 Q177 126 186 130 L201 136 H209" fill="none" stroke="currentColor" stroke-width=".85"/>
                     <circle cx="170" cy="118" r="1.4"/>
-                    <text x="228" y="137" text-anchor="end">Бок сумки</text>
+                    <text x="228" y="150" text-anchor="end">Бок сумки</text>
                   </g>
                 </svg>
               </div>
@@ -234,7 +239,7 @@
                   <use href="#bg-wear-jacket"/>
                   <path d="M61 35q-8 1-11 12l-8 39-2 27 5 7 7-2 4-8 3-28 9-32q0-12-7-15Z" fill="#585950" stroke-width=".95"/>
                   <path d="m41 115 11 1-1 13-3 6-3 1-4-5-2-8Z" fill="#cbb7a5" stroke-width=".7"/>
-                  <use href="#bg-bag" transform="translate(57 24) scale(.27)"/>
+                  <use data-variant-drawing href="#bg-bag-white" transform="translate(57 24) scale(.27)"/>
                   <path d="M111 32q10-2 14 11l9 25 7 13-6 8q-4 4-9 0l-14-17-8-24q-2-11 7-16Z" fill="#68675e" stroke-width=".95"/>
                   <path d="m131 80 7-4 10-17-4-5-8 5-11 14Z" fill="#68675e" stroke-width=".85"/>
                   <path d="m138 60 4-9 5-8q2-2 3 1l-2 8 3-2q3-1 2 2l-5 8-5 3Z" fill="#cbb7a5" stroke-width=".7"/>
@@ -263,7 +268,7 @@
           </radialGradient>
         </defs>
         <ellipse class="bg-order-contact" cx="153" cy="222" rx="104" ry="5.6" transform="rotate(-6 153 222)" fill="url(#bg-order-shadow)"/>
-        <use href="#bg-bag"/>
+        <use data-variant-drawing href="#bg-bag-white"/>
       </svg>
     </header>
     <div class="bg-order-color">
@@ -298,7 +303,7 @@
   </section>
   <a class="model-back model-end" href="collection.html#catalog"><span aria-hidden="true">←</span> Весь каталог</a>
 </article>
-<script type="application/json" id="model-data">{"id":"bg","name":"BG","color":1,"shot":0,"variants":[{"color":"Бежевый","hue":"#B59C83","price":"14 900 ₽","photos":[{"file":"dbhtliy-0.webp","caption":"В руке, вполоборота"},{"file":"dbhtliy-1.webp","caption":"В полный рост"}],"specs":[["Размер","17 × 5 × 29 см"],["Внутри","Одно отделение и карман"],["Ручка","Широкая, для ношения на плече"]],"chapter":{"file":"dbhtliy-0.webp","caption":"Бежевая BG на руке, вид сбоку"},"order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D1%83%D1%8E%20BG%20%D0%B1%D0%B5%D0%B7%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D0%BC%D0%BD%D1%8F%20%D0%B7%D0%B0%2014%E2%80%AF900%20%E2%82%BD.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F","more":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20BG%2C%20%D1%86%D0%B2%D0%B5%D1%82%20%C2%AB%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D1%8B%D0%B9%C2%BB.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%20%D0%B8%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D0%B8%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%8F%3F","offers":{"strap":{"price":"Цена по запросу","orderLabel":"Уточнить в Telegram","order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BB%D0%B8%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D1%83%D1%8E%20BG%20%D1%81%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D1%81%D1%8A%D1%91%D0%BC%D0%BD%D1%8B%D0%BC%20%D1%80%D0%B5%D0%BC%D0%BD%D1%91%D0%BC%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D0%BA%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0%D1%86%D0%B8%D1%8F%3F"}}},{"color":"Белый","hue":"#EFEDE5","price":"14 900 ₽","photos":[{"file":"otgjjlm-0.webp","caption":"На плече, вид сбоку"},{"file":"otgjjlm-1.webp","caption":"Вид со спины"},{"file":"otgjjlm-2.webp","caption":"Широкая ручка"},{"file":"otgjjlm-3.webp","caption":"В полный рост"},{"file":"otgjjlm-4.webp","caption":"В движении"}],"specs":[["Размер","17 × 5 × 29 см"],["Внутри","Одно отделение и карман"],["Ручка","Широкая, для ношения на плече"]],"chapter":{"file":"otgjjlm-0.webp","caption":"Белая BG на плече, вид сбоку"},"order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%BB%D1%83%D1%8E%20BG%20%D0%B1%D0%B5%D0%B7%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D0%BC%D0%BD%D1%8F%20%D0%B7%D0%B0%2014%E2%80%AF900%20%E2%82%BD.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F","more":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20BG%2C%20%D1%86%D0%B2%D0%B5%D1%82%20%C2%AB%D0%B1%D0%B5%D0%BB%D1%8B%D0%B9%C2%BB.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%20%D0%B8%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D0%B8%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%8F%3F","offers":{"strap":{"price":"15 900 ₽","order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%BB%D1%83%D1%8E%20BG%20%D1%81%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D1%81%D1%8A%D1%91%D0%BC%D0%BD%D1%8B%D0%BC%20%D1%80%D0%B5%D0%BC%D0%BD%D1%91%D0%BC%20%D0%B7%D0%B0%2015%E2%80%AF900%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F"}}}]}</script>
+<script type="application/json" id="model-data">{"id":"bg","name":"BG","color":1,"shot":0,"variants":[{"color":"Бежевый","drawing":"#bg-bag-beige","hue":"#B59C83","price":"14 900 ₽","photos":[{"file":"dbhtliy-0.webp","caption":"В руке, вполоборота"},{"file":"dbhtliy-1.webp","caption":"В полный рост"}],"specs":[["Размер","17 × 5 × 29 см"],["Внутри","Одно отделение и карман"],["Ручка","Широкая, для ношения на плече"]],"chapter":{"file":"dbhtliy-0.webp","caption":"Бежевая BG на руке, вид сбоку"},"order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D1%83%D1%8E%20BG%20%D0%B1%D0%B5%D0%B7%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D0%BC%D0%BD%D1%8F%20%D0%B7%D0%B0%2014%E2%80%AF900%20%E2%82%BD.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F","more":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20BG%2C%20%D1%86%D0%B2%D0%B5%D1%82%20%C2%AB%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D1%8B%D0%B9%C2%BB.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%20%D0%B8%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D0%B8%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%8F%3F","offers":{"strap":{"price":"Цена по запросу","orderLabel":"Уточнить в Telegram","order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BB%D0%B8%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%B6%D0%B5%D0%B2%D1%83%D1%8E%20BG%20%D1%81%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D1%81%D1%8A%D1%91%D0%BC%D0%BD%D1%8B%D0%BC%20%D1%80%D0%B5%D0%BC%D0%BD%D1%91%D0%BC%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D0%BA%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0%D1%86%D0%B8%D1%8F%3F"}}},{"color":"Белый","drawing":"#bg-bag-white","hue":"#EFEDE5","price":"14 900 ₽","photos":[{"file":"otgjjlm-0.webp","caption":"На плече, вид сбоку"},{"file":"otgjjlm-1.webp","caption":"Вид со спины"},{"file":"otgjjlm-2.webp","caption":"Широкая ручка"},{"file":"otgjjlm-3.webp","caption":"В полный рост"},{"file":"otgjjlm-4.webp","caption":"В движении"}],"specs":[["Размер","17 × 5 × 29 см"],["Внутри","Одно отделение и карман"],["Ручка","Широкая, для ношения на плече"]],"chapter":{"file":"otgjjlm-0.webp","caption":"Белая BG на плече, вид сбоку"},"order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%BB%D1%83%D1%8E%20BG%20%D0%B1%D0%B5%D0%B7%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D0%BC%D0%BD%D1%8F%20%D0%B7%D0%B0%2014%E2%80%AF900%20%E2%82%BD.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F","more":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20BG%2C%20%D1%86%D0%B2%D0%B5%D1%82%20%C2%AB%D0%B1%D0%B5%D0%BB%D1%8B%D0%B9%C2%BB.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%20%D0%B8%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D0%B8%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%8F%3F","offers":{"strap":{"price":"15 900 ₽","order":"https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D0%BB%D1%83%D1%8E%20BG%20%D1%81%20%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D1%81%D1%8A%D1%91%D0%BC%D0%BD%D1%8B%D0%BC%20%D1%80%D0%B5%D0%BC%D0%BD%D1%91%D0%BC%20%D0%B7%D0%B0%2015%E2%80%AF900%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F"}}}]}</script>
 </main>
 <footer id="contacts" class="site-footer">
   <div class="footer-inner">
@@ -338,7 +343,7 @@
   </details>
 </template>
 <script src="navigation.js?v=menu-2"></script>
-<script src="details.js?v=wire-layout"></script><script src="product.js?v=leather-selection"></script>
+<script src="details.js?v=wire-layout"></script><script src="product.js?v=complete-shades"></script>
 <script src="robbie-motion.js?v=matte-macro"></script>
 <script src="bg-poses.js?v=smooth-poses"></script>
 </body></html>

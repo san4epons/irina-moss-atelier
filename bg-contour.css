@@ -3,7 +3,7 @@
   --bag-leather: #e8e2d5;
   --bag-edge: #d3cbba;
 }
-.model-page[data-model="bg"]:has(#colors [data-color="0"][aria-pressed="true"]) {
+.model-page[data-model="bg"][data-selected-color="0"] {
   --bag-light: #ddcbb5;
   --bag-leather: #bfaa91;
   --bag-edge: #a8947e;
