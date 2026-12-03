@@ -65,6 +65,20 @@
 }
 #berta-story .bst-carry figcaption p {margin-top: .62rem; max-width: 32ch;}
 .bst-carry figcaption small {display: block; margin-top: 1.15rem; color: var(--muted); font: 400 .76rem/1.35 var(--sans);}
+.bst-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  margin-top: .5rem;
+  padding: .25rem .25rem .25rem 0;
+  font: 400 .83rem/1.35 var(--sans);
+  color: inherit;
+}
+.bst-replay[hidden] {display: none;}
+.bst-replay span {font: 400 1.2rem/1 var(--sans);}
+.bst-replay:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .22em;}
+@media print {.bst-replay {display: none;}}
 #berta-story .bst-shoulder {
   width: min(81%, 49rem);
   margin: clamp(2.75rem, 6vw, 6rem) 0 0 auto;
