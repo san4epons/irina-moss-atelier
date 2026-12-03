@@ -1,0 +1,117 @@
+/* The close-up, the two portraits and the full look share the direction
+   of the studio light. Each changes the scale and position of the bag. */
+.berta-lookbook {
+  --study-gap: clamp(2.4rem, 6vw, 5.2rem);
+  --study-inset: clamp(1rem, 4vw, 3.25rem);
+}
+.berta-lookbook .berta-material {
+  background-color: #e9dfd1;
+  padding-block: clamp(2rem, 4.8vw, 3.75rem);
+}
+.berta-lookbook .berta-sample-heading h2 {
+  font-size: clamp(2.25rem, 4.8vw, 4.2rem);
+}
+.berta-lookbook .berta-sample > svg {
+  height: clamp(9.25rem, 20vw, 15.5rem);
+}
+
+.berta-lookbook .story-construction.berta-closeup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, .86fr);
+  grid-template-areas: "detail words";
+  align-items: center;
+  width: 100%;
+  margin: var(--study-gap) 0 0;
+  padding: 0;
+  gap: clamp(1.5rem, 5vw, 4.75rem);
+}
+.berta-lookbook .story-construction .story-art {grid-area: detail; width: 100%;}
+.berta-lookbook .story-construction .detail-copy {grid-area: words;}
+.berta-lookbook .detail-copy p {max-width: 32ch; line-height: 1.5;}
+.berta-lookbook .berta-closeup .berta-clasp-frame {
+  --frame-ground: #c9b9ae;
+  background-image: linear-gradient(110deg, #ab9696 0%, #c5b1aa 31%, #dbcabc 70%, #e3d5c6);
+}
+.berta-lookbook .berta-detail-caption {margin-block-start: .55rem;}
+
+.berta-lookbook .berta-sequence {
+  width: min(100%, 55rem);
+  margin: var(--study-gap) auto 0;
+}
+.berta-lookbook .berta-sequence h2 {margin-bottom: clamp(1rem, 2.5vw, 2rem);}
+.berta-lookbook .berta-diptych {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(.85rem, 4.5vw, 4.25rem);
+}
+.berta-lookbook .berta-diptych figure {display: block; align-self: start; margin: 0;}
+.berta-lookbook .berta-diptych .berta-crossbody {margin-block-start: clamp(3rem, 8.2vw, 7rem);}
+.berta-lookbook .berta-diptych .berta-pose {padding: 0;}
+.berta-lookbook .berta-waist .berta-pose {
+  --frame-ground: #e9d8bd;
+  background-image: linear-gradient(108deg, #d6bdab 0%, #dbc5b3 30%, #e7d5be 32%, #f0e2cd 92%);
+}
+.berta-lookbook .berta-crossbody .berta-pose {
+  --frame-ground: #625367;
+  background-image: linear-gradient(108deg, #493e4c 0%, #5e4d60 29%, #705d72 31%, #857488 100%);
+}
+.berta-lookbook .frame-plan::before, .berta-lookbook .frame-plan::after {content: none;}
+.berta-lookbook .berta-diptych figcaption {
+  margin-top: clamp(.6rem, 1.5vw, 1.1rem);
+  padding: 0;
+}
+.berta-lookbook .berta-diptych figcaption p {max-width: 34ch; line-height: 1.44;}
+
+.berta-lookbook .berta-full-look {
+  position: relative;
+  width: 100%;
+  margin: var(--study-gap) 0 0;
+}
+.berta-lookbook .berta-full-look h2 {
+  position: absolute;
+  z-index: 1;
+  left: var(--study-inset);
+  top: var(--study-inset);
+  max-width: 36%;
+  margin: 0;
+  color: #382e2c;
+}
+.berta-lookbook .berta-full-look .frame-plan {--frame-ground: #dfcdb9;}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .berta-full-look {view-timeline: --berta-room block;}
+    .berta-window-light {
+      animation: berta-afternoon 1s linear both;
+      animation-timeline: --berta-room;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes berta-afternoon {
+      from {transform: translateX(-18px);}
+      to {transform: translateX(18px);}
+    }
+  }
+}
+
+@media (max-width: 650px) {
+  .berta-lookbook .story-construction.berta-closeup {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "words" "detail";
+    gap: 1rem;
+  }
+  .berta-lookbook .story-construction .detail-copy p {max-width: 43ch; margin-top: .5rem;}
+  .berta-lookbook .story-construction.berta-closeup .story-art {justify-self: end; width: 94%;}
+  .berta-lookbook .berta-diptych {gap: clamp(.65rem, 3vw, 1.25rem);}
+  .berta-lookbook .berta-diptych .berta-crossbody {margin-block-start: clamp(2.25rem, 10vw, 3.75rem);}
+  .berta-lookbook .berta-diptych figcaption h3 {font-size: clamp(1.17rem, 4.8vw, 1.65rem);}
+  .berta-lookbook .berta-diptych figcaption p {font-size: .91rem;}
+  .berta-lookbook .berta-diptych figcaption small {font-size: .7rem;}
+  .berta-lookbook .berta-full-look h2 {
+    position: static;
+    max-width: none;
+    margin-bottom: 1rem;
+    color: inherit;
+  }
+  /* The panoramic camera keeps the whole figure in view on a narrow screen. */
+  .berta-lookbook .berta-full-look .frame-plan {aspect-ratio: 1.22;}
+}

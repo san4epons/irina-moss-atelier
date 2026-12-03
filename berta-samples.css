@@ -1,4 +1,4 @@
-.berta-concertina .berta-sample-fold {
+.berta-lookbook .berta-material {
   --sample-space: clamp(14px, 3.8vw, 48px);
   display: block;
   padding: clamp(24px, 5vw, 64px) var(--sample-space) clamp(18px, 4vw, 44px);
