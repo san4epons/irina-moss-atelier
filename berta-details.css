@@ -1,0 +1,69 @@
+[data-model="berta"] .berta-closeup {
+  --berta-hide: var(--selected-leather, #29292a);
+  --berta-cut-edge: color-mix(in srgb, var(--berta-hide) 58%, #231f21);
+  --berta-thread: color-mix(in srgb, var(--berta-hide) 47%, #ac9985);
+  --berta-lining: color-mix(in srgb, var(--berta-hide) 72%, #a89884);
+  margin-inline: auto;
+  width: min(100%, 70rem);
+}
+[data-model="berta"] .berta-closeup .story-art {margin: 0;}
+[data-model="berta"] .berta-closeup .frame-plan {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  --frame-ground: #e6ddd1;
+}
+[data-model="berta"] .berta-closeup .frame-plan::before,
+[data-model="berta"] .berta-closeup .frame-plan::after {content: none;}
+[data-model="berta"] .berta-closeup svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-model="berta"] .berta-closeup .berta-swatch-frame {--frame-ground: #d3c4b1;}
+[data-model="berta"] .berta-detail-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem 1rem;
+  margin-block-start: .55rem;
+  color: var(--muted);
+  font: 400 .8rem/1.45 var(--sans);
+}
+[data-model="berta"] .berta-detail-caption small {
+  align-self: baseline;
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The flap turns about its sewn edge. The lining faces us once it passes the hinge. */
+[data-model="berta"] .berta-flap-lift {
+  transform-origin: 0 130px;
+  transform: scaleY(calc(1 - 1.65 * var(--berta-open, .93)));
+}
+[data-model="berta"] .berta-flap-lining {
+  opacity: clamp(0, calc((var(--berta-open, .93) - .59) * 32), 1);
+}
+@media (min-width: 701px) {
+  [data-model="berta"] .berta-closeup {
+    column-gap: clamp(28px, 5.2vw, 82px);
+    padding-block: clamp(22px, 3.4vw, 54px);
+  }
+  [data-model="berta"] .story-material.berta-closeup {
+    width: min(100%, 56rem);
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  }
+  [data-model="berta"] .story-material.berta-closeup .story-art {width: 100%;}
+  [data-model="berta"] .story-construction.berta-closeup {
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  }
+  [data-model="berta"] .story-construction.berta-closeup .story-art {width: 100%;}
+}
+@media (max-width: 700px) {
+  [data-model="berta"] .story-material.berta-closeup .story-art {width: min(85%, 24rem);}
+  [data-model="berta"] .story-construction.berta-closeup .story-art {width: 100%;}
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-model="berta"] .berta-flap-lift {transform: scaleY(-.535);}
+  [data-model="berta"] .berta-flap-lining {opacity: 1;}
+}
