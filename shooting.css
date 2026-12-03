@@ -56,7 +56,7 @@
 .shoot-bracket .low {filter: brightness(.42) contrast(1.12);}
 .shoot-bracket .high {filter: brightness(1.85) contrast(1.12);}
 .shoot-note samp {font: 400 .9em/1.4 var(--sans); overflow-wrap: anywhere;}
-.shoot-dialog {box-sizing: border-box; height: auto; margin: auto; width: min(94vw, 70rem); max-width: 100%; max-height: 94dvh; padding: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line);}
+.shoot-dialog {box-sizing: border-box; height: fit-content; margin: auto; width: min(94vw, 70rem); max-width: 100%; max-height: 94dvh; padding: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line);}
 .shoot-dialog::backdrop {background: rgb(17 21 21 / 76%);}
 .shoot-dialog > div {padding: clamp(.6rem, 2vw, 1.5rem);}
 .shoot-dialog header {display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: .6rem;}
