@@ -1,0 +1,144 @@
+.bg-poses {
+  --pose-progress: 0;
+  --pose-line: color-mix(in srgb, var(--ink) 25%, var(--paper));
+  --pose-art-height: clamp(245px, min(49svh, 42vw), 435px);
+}
+.bg-poses .bg-stage h2 {margin-bottom: clamp(8px, 1.4vw, 16px);}
+.bg-pose-route {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: clamp(10px, 1.8vw, 20px);
+  position: relative;
+}
+.bg-pose-route svg {
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: calc(100% - 6px);
+  height: 18px;
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.5;
+}
+.bg-thread-base {stroke: var(--pose-line);}
+.bg-thread-fill {
+  stroke: var(--ink);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1px - var(--pose-progress) * 1px);
+}
+.bg-pose-route a {
+  position: relative;
+  padding: 21px 0 6px;
+  display: block;
+  min-height: 44px;
+  text-decoration: none;
+  font: 400 clamp(.73rem, 1.2vw, .9rem)/1.35 var(--sans);
+  color: var(--muted);
+}
+.bg-pose-route a:nth-of-type(2) {text-align: center;}
+.bg-pose-route a:last-child {text-align: right;}
+.bg-pose-route a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.bg-pose-route a:nth-of-type(2)::before {left: calc(50% - 3.5px);}
+.bg-pose-route a:last-child::before {left: auto; right: 0;}
+.bg-pose-route a:is(:hover, :focus-visible, [aria-current]) {color: var(--ink);}
+.bg-pose-route a[aria-current]::before {background: var(--ink); border-color: var(--ink);}
+.bg-scene + .bg-scene {margin-top: clamp(28px, 5vw, 60px);}
+.bg-scene-figure {margin: 0;}
+.bg-pose-art {height: var(--pose-art-height); overflow: hidden;}
+.bg-scene-turn .bg-pose-art {background: linear-gradient(110deg, #c5c6bf, #dfded6);}
+.bg-scene-look .bg-pose-art {background: radial-gradient(ellipse at 60% 35%, #676b63, #414641);}
+.bg-pose-art svg {display: block; width: 100%; height: 100%;}
+.bg-profile-note {color: #42433c;}
+.bg-profile-note text {font: 7px var(--sans);}
+.is-pinned .bg-profile-note {
+  --leader: clamp(0, (var(--pose-progress) - .24) * 4.5, 1);
+}
+.bg-profile-leader {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1px - var(--leader, 1) * 1px);
+}
+.bg-profile-note :is(text, circle) {opacity: var(--leader, 1);}
+.bg-pose-caption {margin-top: .9rem;}
+.bg-pose-caption h3 {
+  font: 400 clamp(1.45rem, 2.1vw, 2.15rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
+}
+.bg-pose-caption p {margin-top: 6px; line-height: 1.5;}
+.bg-poses.is-pinned {height: calc(var(--stage-height) + var(--pose-travel));}
+.bg-poses.is-pinned .bg-stage {
+  position: sticky;
+  top: calc(var(--mast-height) + 10px);
+}
+.is-pinned .bg-window {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.is-pinned .bg-window::-webkit-scrollbar {display: none;}
+.is-pinned .bg-track {display: flex; align-items: flex-start;}
+.is-pinned .bg-scene {flex: 0 0 100%; min-width: 0; margin: 0;}
+.model-page[data-model="bg"] .is-pinned .bg-wear {
+  height: var(--pose-art-height);
+  aspect-ratio: auto;
+}
+.is-pinned .bg-shot-format {display: none;}
+.is-pinned .bg-scene-figure .bg-pose-art {position: relative;}
+.is-pinned .bg-scene-turn .bg-pose-art svg {width: 77%; margin-left: auto;}
+.is-pinned .bg-scene-look .bg-pose-art svg {width: 85%; margin-inline: auto;}
+@media (min-width: 701px) {
+  .bg-pose-caption {display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap;}
+  .bg-pose-caption p {margin: 0;}
+}
+@media (max-width: 700px) {
+  .bg-poses {--pose-art-height: clamp(245px, 48svh, 425px);}
+  .model-page[data-model="bg"] .is-pinned .story-fit-pair {
+    gap: 0;
+    background: linear-gradient(#d7d2c7, #e4ded2);
+  }
+  .is-pinned .bg-scene-duga figure {position: relative;}
+  .model-page[data-model="bg"] .is-pinned .bg-wear {
+    width: 64%;
+    height: calc(var(--pose-art-height) * .5);
+    background: transparent;
+  }
+  .is-pinned .bg-scene-duga figure:last-child .bg-wear {margin-left: auto;}
+  .model-page[data-model="bg"] .is-pinned .story-fit-pair figcaption {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 34%;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-right: 9px;
+    color: #393a32;
+  }
+  .model-page[data-model="bg"] .is-pinned .story-fit-pair figure:last-child figcaption {
+    inset: 0 auto 0 0; padding: 0 0 0 clamp(10px, 3vw, 24px);
+  }
+  .is-pinned .bg-scene-duga figcaption h3 {font-size: clamp(1.05rem, 3.8vw, 1.38rem);}
+  .is-pinned .bg-scene-duga figcaption p {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .is-pinned .bg-scene-turn .bg-pose-art svg,
+  .is-pinned .bg-scene-look .bg-pose-art svg {width: 100%;}
+}
+@media print {
+  .bg-stage nav {display: none;}
+  .bg-poses.is-pinned {height: auto;}
+  .bg-poses.is-pinned .bg-stage {position: static;}
+  .bg-poses.is-pinned .bg-window {overflow: visible;}
+  .bg-poses.is-pinned .bg-track {display: block;}
+}
