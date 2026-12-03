@@ -2,15 +2,11 @@
 
 (() => {
   const cover = document.querySelector('#cover');
-  const scene = cover?.querySelector('#berta-origin-scene');
+  const scene = cover?.querySelector('.turntable-stage');
   const flap = document.querySelector('#flap');
-  if (!scene || !flap) return;
+  if (!scene || !flap || typeof window.paintBertaAngle !== 'function') return;
 
   const mast = document.querySelector('.mast');
-  const pastCopy = scene.querySelector('.origin-past-copy');
-  const presentCopy = scene.querySelector('.origin-now-copy');
-  const oldInk = scene.querySelector('#origin-ink-old');
-  const newInk = scene.querySelector('#origin-ink-new');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const secondsPerReveal = 1.8;
   const settlingMillis = 165;
@@ -40,20 +36,8 @@
     const t = Math.round(position * 1000) / 1000;
     if (t === painted) return;
     painted = t;
-    setFraction(scene, '--origin-progress', t);
-    setFraction(scene, '--cinch', ease(t, .02, .67));
-    setFraction(scene, '--weave', 1 - ease(t, .10, .95));
-    setFraction(scene, '--past', 1 - ease(t, .72, .94));
-    setFraction(scene, '--present', ease(t, .12, .78));
-    setFraction(scene, '--past-type', 1 - ease(t, .24, .47));
-    setFraction(scene, '--present-type', ease(t, .47, .70));
-
-    const cut = (80 + 190 * ease(t, .14, .88)).toFixed(2);
-    const shift = 'translate(0 ' + cut + ')';
-    oldInk.setAttribute('gradientTransform', shift);
-    newInk.setAttribute('gradientTransform', shift);
-    pastCopy.inert = t >= .47;
-    presentCopy.inert = t < .47;
+    setFraction(scene, '--camera-progress', t);
+    window.paintBertaAngle(t);
   }
 
   function measure() {
@@ -137,18 +121,14 @@
       window.removeEventListener('pageshow', onPageShow);
       document.removeEventListener('visibilitychange', onVisibility);
       delete scene.dataset.motion;
-      for (const name of ['top', '--origin-progress', '--cinch', '--weave', '--past', '--present', '--past-type', '--present-type']) {
-        scene.style.removeProperty(name);
-      }
+      scene.style.removeProperty('top');
+      scene.style.removeProperty('--camera-progress');
       flap.style.removeProperty('--berta-open');
-      presentCopy.hidden = true;
-      pastCopy.inert = false;
-      presentCopy.inert = false;
+      window.paintBertaAngle(0);
       return;
     }
 
     scene.dataset.motion = 'scroll';
-    presentCopy.hidden = false;
     window.addEventListener('scroll', schedule, {passive: true});
     window.addEventListener('resize', schedule);
     window.addEventListener('pageshow', onPageShow);
