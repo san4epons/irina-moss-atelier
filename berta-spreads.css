@@ -1,0 +1,167 @@
+/* The same spread is laid out at full size on the two faces of a turning sheet. */
+#berta-book.is-bound .berta-leaf:is(.berta-closeup, .berta-sequence, .berta-full-look) {
+  container-type: inline-size;
+  --spread-margin: clamp(18px, 3.9cqi, 47px);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--book-ink);
+  background-color: var(--book-paper);
+}
+#berta-book.is-bound .berta-leaf :is(.story-art, .berta-diptych, .frame-plan, figure) {min-height: 0;}
+#berta-book.is-bound .berta-leaf .berta-pose::before,
+#berta-book.is-bound .berta-leaf .berta-pose::after {content: none;}
+#berta-book.is-bound .berta-leaf.berta-closeup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+#berta-book.is-bound .berta-closeup .detail-copy {
+  align-self: center;
+  padding: var(--spread-margin);
+}
+#berta-book.is-bound .berta-leaf .detail-copy h2,
+#berta-book.is-bound :is(.berta-sequence, .berta-full-look) > h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5.2cqi, 3.65rem);
+  line-height: 1.02;
+  letter-spacing: -.047em;
+}
+#berta-book.is-bound .berta-closeup .detail-copy p {
+  max-width: 29ch;
+  margin: 1em 0 0;
+  font-size: clamp(.94rem, 1.75cqi, 1.12rem);
+  line-height: 1.48;
+}
+#berta-book.is-bound .berta-closeup .story-art {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#berta-book.is-bound .berta-closeup .frame-plan {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+#berta-book.is-bound .story-material .detail-copy {grid-area: 1 / 2;}
+#berta-book.is-bound .story-material .story-art {grid-area: 1 / 1;}
+#berta-book.is-bound .story-construction .detail-copy {grid-area: 1 / 1;}
+#berta-book.is-bound .story-construction .story-art {grid-area: 1 / 2;}
+#berta-book.is-bound .berta-leaf .berta-detail-caption,
+#berta-book.is-bound .berta-full-look figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .12em .85em;
+  margin: 0;
+  padding: .65rem max(12px, 2cqi);
+  color: #5a5046;
+  font: 400 clamp(.72rem, 1.25cqi, .83rem)/1.35 var(--sans);
+}
+#berta-book.is-bound .berta-leaf :is(.berta-detail-caption, figcaption) small {
+  color: inherit;
+  font: 400 clamp(.67rem, 1.2cqi, .76rem)/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The waist and shoulder are printed on opposite sides of the binding. */
+#berta-book.is-bound .berta-leaf.berta-sequence {display: block;}
+#berta-book.is-bound .berta-sequence > h2,
+#berta-book.is-bound .berta-full-look > h2 {
+  position: absolute;
+  z-index: 1;
+  top: clamp(13px, 2.5cqi, 28px);
+  left: clamp(14px, 3cqi, 35px);
+  max-width: calc(50% - 24px);
+}
+#berta-book.is-bound .berta-sequence > h2 {font-size: clamp(1.45rem, 4.1cqi, 2.8rem);}
+#berta-book.is-bound .berta-leaf .berta-diptych {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+#berta-book.is-bound .berta-diptych figure {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  align-self: stretch;
+  align-items: stretch;
+  align-content: stretch;
+  gap: 0;
+  padding-block-start: clamp(54px, 8cqi, 85px);
+  margin: 0;
+}
+#berta-book.is-bound .berta-waist {background-color: #ddc2ab;}
+#berta-book.is-bound .berta-crossbody {background-color: #ccc7d2;}
+#berta-book.is-bound .berta-diptych .berta-pose {
+  grid-area: 1 / 1;
+  aspect-ratio: auto;
+  height: 100%;
+}
+#berta-book.is-bound .berta-diptych figcaption {
+  grid-area: 2 / 1;
+  align-self: start;
+  max-width: none;
+  margin: 0;
+  background-color: var(--book-paper);
+  border-top: 1px solid rgb(73 57 43 / .15);
+  padding: clamp(10px, 2.1cqi, 24px) clamp(13px, 3cqi, 35px) clamp(13px, 2.5cqi, 28px);
+}
+#berta-book.is-bound .berta-diptych h3 {
+  margin: 0;
+  font-size: clamp(1.23rem, 3.35cqi, 2.3rem);
+  line-height: 1.12;
+}
+#berta-book.is-bound .berta-diptych figcaption p {
+  margin: .34em 0 0;
+  font-size: clamp(.82rem, 1.5cqi, 1rem);
+  line-height: 1.38;
+}
+#berta-book.is-bound .berta-diptych figcaption small {margin-top: .55em;}
+#berta-book.is-bound .berta-leaf.berta-full-look {display: block;}
+#berta-book.is-bound .berta-full-look figure {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  height: 100%;
+}
+#berta-book.is-bound .berta-full-look .frame-plan {aspect-ratio: auto;}
+#berta-book.is-bound .berta-full-look .frame-plan::before,
+#berta-book.is-bound .berta-full-look .frame-plan::after {content: none;}
+
+@media (max-width: 650px) {
+  #berta-book.is-bound .berta-leaf.berta-closeup {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  #berta-book.is-bound .berta-closeup .story-art {grid-area: 1 / 1;}
+  #berta-book.is-bound .berta-closeup .detail-copy {
+    grid-area: 2 / 1;
+    padding: clamp(14px, 3.8cqi, 24px) clamp(17px, 4.7cqi, 30px) clamp(18px, 5.2cqi, 32px);
+  }
+  #berta-book.is-bound .berta-closeup .detail-copy p {max-width: 42ch; margin-top: .52em;}
+  #berta-book.is-bound .berta-sequence > h2 {top: 17px; max-width: calc(50% - 20px);}
+  #berta-book.is-bound .berta-full-look > h2 {max-width: 6.7ch;}
+  #berta-book.is-bound .berta-diptych figure {padding-block-start: 68px;}
+  #berta-book.is-bound .berta-diptych figcaption {min-height: 8.6em; padding-inline: clamp(10px, 3.2cqi, 20px);}
+  /* These two plates remain double pages even in the portrait edition. */
+  #berta-book.is-bound .berta-leaf:is(.berta-sequence, .berta-full-look)::after {
+    position: absolute;
+    z-index: 1;
+    content: '';
+    inset: 0 auto 0 50%;
+    width: 7px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #46362724 45%, #46362740 50%, #fff8e83b 57%, transparent);
+    pointer-events: none;
+  }
+}

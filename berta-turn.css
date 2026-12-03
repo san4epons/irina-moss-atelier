@@ -1,0 +1,63 @@
+/* The higher spread is the bed of the book. Its neighbour keeps its left page
+   on the table while its right page rotates and becomes the new left page. */
+.berta-book-stage {position: relative;}
+.is-bound .berta-book-stage {touch-action: pan-y pinch-zoom;}
+.is-bound .berta-book-stage > .berta-leaf {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%; margin: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.is-bound .berta-book-stage > .is-current {visibility: visible; pointer-events: auto;}
+.is-bound .berta-book-stage > .book-bed {visibility: visible; z-index: 1; pointer-events: none;}
+.is-bound .berta-book-stage > .book-still {
+  visibility: visible; z-index: 2; pointer-events: none;
+  clip-path: inset(0 50% 0 0);
+}
+.is-bound .berta-book-stage > .book-still.berta-book-cover {background-color: var(--milk);}
+.berta-book-defs {position: absolute; width: 0; height: 0; pointer-events: none; overflow: hidden;}
+.book-perspective {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  perspective: 1900px;
+  perspective-origin: 50% 48%;
+}
+.book-turn-sheet {
+  position: absolute; inset: 0 0 0 50%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform;
+}
+.book-turn-face {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background: var(--book-paper, #f8f2e7);
+  box-shadow: inset 0 0 0 1px rgb(75 55 38 / .1);
+}
+.book-turn-back {transform: rotateY(180deg);}
+#berta-book.is-bound .book-turn-face > .berta-leaf {
+  position: absolute; left: 0; top: 0;
+  width: 200%; max-width: none; height: 100%; margin: 0;
+  visibility: visible; pointer-events: none;
+}
+#berta-book.is-bound .book-turn-front > .berta-leaf {left: -100%;}
+.book-turn-face::after {
+  position: absolute; inset: 0; content: ''; pointer-events: none;
+  opacity: var(--fold-light, 0);
+  background: linear-gradient(90deg, rgb(45 32 22 / .27), transparent 35%, rgb(255 249 228 / .15) 74%, rgb(75 55 34 / .12));
+}
+.book-turn-back::after {
+  background: linear-gradient(90deg, rgb(54 42 36 / .1), transparent 22%, rgb(255 250 231 / .15) 58%, rgb(55 38 25 / .22));
+}
+.book-perspective::before {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none; opacity: var(--fold-light, 0);
+  background: linear-gradient(90deg, transparent 22%, rgb(47 32 21 / .06) 42%, rgb(47 32 21 / .2) 50%, rgb(47 32 21 / .07) 58%, transparent 83%);
+}
+@media (max-width: 650px) {
+  .is-bound .berta-book-stage > .book-still {visibility: hidden;}
+  .book-perspective {perspective: 1300px; perspective-origin: 0 47%; overflow: clip;}
+  .book-turn-sheet {left: 0;}
+  #berta-book.is-bound .book-turn-face > .berta-leaf {left: 0; width: 100%;}
+  .book-perspective::before {background: linear-gradient(90deg, rgb(54 37 22 / .15), transparent 72%);}
+}
