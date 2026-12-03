@@ -1,0 +1,125 @@
+/* The first fold stays flat so the belt can keep its position between eras. */
+.berta-concertina[data-fold-motion] .berta-fold:has(> .origin-fold) {
+  perspective: none;
+  overflow: visible;
+}
+.berta-concertina[data-fold-motion] .berta-fold > .origin-fold,
+.berta-concertina[data-fold-motion] .berta-fold > .origin-fold::after {
+  animation: none;
+  transform: none;
+}
+.berta-concertina[data-fold-motion] .origin-fold::after {display: none;}
+.origin-fold {
+  --studio: #58514d;
+  --ivory: #fff3dc;
+}
+.origin-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ivory);
+  background: linear-gradient(103deg, #332e30 4%, var(--studio) 60%, #9e9587);
+  height: clamp(24rem, 61svh, 36rem);
+  --origin-progress: 0;
+  --weave: 1;
+  --past: 1;
+  --present: 0;
+  --past-type: 1;
+  --present-type: 0;
+}
+.origin-scene[data-motion] {
+  position: sticky;
+  top: var(--mast-height);
+  height: max(17rem, calc(100svh - var(--mast-height)));
+}
+.origin-tapestry, .origin-tapestry img {display: block; position: absolute; inset: 0; width: 100%; height: 100%;}
+.origin-tapestry {
+  opacity: var(--weave);
+  transform: scale(calc(1 + .045 * var(--origin-progress)));
+}
+.origin-tapestry img {object-fit: cover; object-position: center 53%;}
+.origin-tapestry::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(93deg, rgb(41 12 23 / .67), rgb(48 18 26 / .25) 45%, transparent 85%);
+}
+.origin-copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--fold-pad);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 37%;
+}
+.origin-copy h1 {
+  font: italic 400 clamp(4.85rem, 9.7vw, 8.6rem)/.98 var(--serif);
+  letter-spacing: -.07em;
+  margin: .035em 0 .22em -.052em;
+}
+.origin-kind {font: 400 .86rem/1.35 var(--sans);}
+.origin-words {display: grid; max-width: 29ch;}
+.origin-words > * {grid-area: 1 / 1;}
+.origin-era {font: italic 400 clamp(1.05rem, 1.65vw, 1.45rem)/1.3 var(--serif); margin-bottom: .35em;}
+.origin-era a {color: inherit; text-decoration-color: rgb(255 243 220 / .45); text-decoration-thickness: 1px; text-underline-offset: .22em;}
+.origin-era a span {font: 400 .65em var(--sans); vertical-align: .22em;}
+.origin-words > div > p:last-child, .origin-still p:last-child {font: 400 clamp(.95rem, 1.3vw, 1.12rem)/1.45 var(--sans);}
+.origin-past-copy {opacity: var(--past-type);}
+.origin-now-copy {opacity: var(--present-type);}
+.origin-illustration {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black 16%);
+}
+.origin-model, .origin-strap-skin, .origin-modern {opacity: var(--present);}
+.origin-model {mask: url(#origin-studio-side-fade);}
+.origin-modern > use {filter: drop-shadow(0 1.8px 1.2px rgb(27 20 17 / .32));}
+.origin-archive {opacity: var(--past);}
+.origin-strap {
+  transform-origin: 200px 132px;
+  transform: scaleX(calc(1 - .51 * var(--cinch, 0)));
+}
+.origin-scene[data-motion] .origin-archive {mask: url(#origin-wipe-old);}
+.origin-scene[data-motion] .origin-modern {mask: url(#origin-wipe-new);}
+.origin-travel {display: none;}
+.origin-scene[data-motion] ~ .origin-travel {display: block; height: clamp(17rem, 51svh, 29rem);}
+.origin-still {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  background: var(--studio);
+  color: var(--ivory);
+}
+.origin-still > div {padding: 1.35rem var(--fold-pad); max-width: 31ch;}
+.origin-still svg {display: block; width: 100%; max-height: 23rem;}
+.origin-scene[data-motion] ~ .origin-still {display: none;}
+@media (max-width: 650px) {
+  .origin-scene {height: clamp(26rem, 66svh, 35rem);}
+  .origin-copy {top: 1.25rem; transform: none; width: calc(100% - 2 * var(--fold-pad));}
+  .origin-kind {font-size: .79rem;}
+  .origin-copy h1 {font-size: clamp(3.8rem, 16vw, 5.2rem); margin-block: .01em .09em;}
+  .origin-words {max-width: 28ch;}
+  .origin-era {font-size: 1.06rem;}
+  .origin-words > div > p:last-child {font-size: .93rem; line-height: 1.32;}
+  .origin-illustration {inset: auto 0 0; width: 100%; height: 67%; mask-image: linear-gradient(to bottom, transparent, black 13%);}
+  .origin-model {mask: url(#origin-studio-top-fade);}
+  .origin-tapestry::after {background: linear-gradient(145deg, rgb(38 12 20 / .76), rgb(45 15 23 / .24) 45%, transparent 76%);}
+  .origin-tapestry img {object-position: center;}
+  .origin-still {grid-template-columns: .87fr 1.13fr;}
+  .origin-still > div {padding-right: 0;}
+}
+@media (max-height: 490px) and (min-width: 651px) {
+  .origin-scene {height: clamp(14rem, 75svh, 23rem);}
+  .origin-copy h1 {font-size: clamp(3rem, 12svh, 4.8rem);}
+}
+@media print {
+  .origin-scene[data-motion] {position: relative; top: auto; --past: 1 !important; --weave: 1 !important; --present: 0 !important; --past-type: 1 !important; --present-type: 0 !important; --origin-progress: 0 !important;}
+  .origin-scene[data-motion] .origin-archive {mask: none;}
+  .origin-scene[data-motion] ~ .origin-travel {display: none;}
+  .origin-scene[data-motion] ~ .origin-still {display: grid;}
+}
