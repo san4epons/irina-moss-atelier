@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="424" viewBox="0 0 680 424" role="img" aria-labelledby="title desc">
+<title id="title">Мягкий свет от окна. Вид сверху</title><desc id="desc">Сумка стоит в центре, окно слева и чуть впереди, отражатель справа, камера перед сумкой.</desc>
+<defs><linearGradient id="beam" x2="1" y2=".6"><stop stop-color="#d7e3dd"/><stop offset="1" stop-color="#eef0e8" stop-opacity=".2"/></linearGradient><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="m1 1 4.7 2.5L1 6" fill="none" stroke="#718780"/></marker></defs>
+<rect width="680" height="424" fill="#eeede5"/><g fill="none" stroke="#c6c7bb"><path d="M22 18H658V403H22Z"/><path d="M307 125h65m-32-30v61" stroke-dasharray="3 6"/></g>
+<path d="m69 174 68 113 340-113-87-75z" fill="url(#beam)"/>
+<g stroke="#485f59" fill="#dae7e2" stroke-width="2"><path d="m66 179 56 105 13-7-56-105z"/><path d="m74 175 56 105"/></g>
+<g fill="none" stroke="#81978f" stroke-width="1.7" marker-end="url(#tip)"><path d="m117 193 107-38M137 226l102-42M153 254l91-40"/></g>
+<g transform="translate(336 170) rotate(-8)"><path d="M-58-10Q-43-36 4-37q37 1 54 28l-5 7q-20-24-49-25-38 0-52 25z" fill="#827d74" stroke="#343a37" stroke-width="2"/><path d="M-77-7q33-11 149-1l4 29q-17 11-147 5z" fill="#454846" stroke="#303631" stroke-width="2"/><path d="M-62 6q65-7 121 0" fill="none" stroke="#b2aea0" stroke-dasharray="4 3"/><rect x="-8" y="7" width="13" height="4" rx="1" fill="#b7ac98"/></g>
+<g stroke="#99998a" stroke-width="2" fill="#fcfbf5"><path d="m500 154-18 97 12 4 21-99z"/></g><path d="M474 196q-30-10-66-7" fill="none" stroke="#83958b" marker-end="url(#tip)"/>
+<g fill="none" stroke="#858b80" stroke-width="1.3" stroke-dasharray="4 5"><path d="M335 315v-69"/></g><g transform="translate(335 316)" stroke="#3b4541" fill="#747d76" stroke-width="2"><rect x="-27" y="0" width="54" height="24" rx="4"/><path d="m-11 0 1-13h20l1 13z" fill="#515c56"/><path d="M-19 6h8"/></g>
+<g font-family="Arial,sans-serif" font-size="21" fill="#343c36"><text x="45" y="122">Окно</text><text x="227" y="70">Сумка</text><text x="443" y="113">Белый картон</text><text x="294" y="378">Камера</text></g>
+<g stroke="#858b80" fill="none" stroke-width="1.2"><path d="m79 132 6 36M288 78l27 49M522 122l-14 26"/></g>
+</svg>
