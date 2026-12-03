@@ -14,7 +14,9 @@
 <link rel="stylesheet" href="frame-plan.css">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=material-note-2"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=atelier-signature"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=collection-stories">
-<link rel="stylesheet" href="character-berta-robbie.css">
+<link rel="stylesheet" href="character-berta-robbie.css?v=leather-selection">
+
+<link rel="stylesheet" href="leather-swatches.css">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -34,6 +36,14 @@
     <div class="opening-title">
       <p class="product-kind">Поясная сумка</p>
       <h1 id="p-name">Berta</h1>
+      <div class="leather-choice">
+        <p>Цвет кожи <span data-color-name>Чёрный</span></p>
+        <div class="leather-dabs" data-color-picker role="group" aria-label="Цвет кожи сумки" hidden>
+          <button type="button" data-color="0" aria-pressed="true" aria-label="Чёрный" title="Чёрный" style="--hue:#29292A"><i class="dot" aria-hidden="true"></i></button>
+          <button type="button" data-color="1" aria-pressed="false" aria-label="Белый" title="Белый" style="--hue:#EEE8DE"><i class="dot" aria-hidden="true"></i></button>
+          <button type="button" data-color="2" aria-pressed="false" aria-label="VeryPery" title="VeryPery" style="--hue:#767BC4"><i class="dot" aria-hidden="true"></i></button>
+        </div>
+      </div>
     </div>
     <p class="opening-lede">Berta — небольшой кожаный карман с широким ремнём. Его можно застегнуть на талии или удлинить, чтобы носить сумку через плечо.</p>
     <div class="opening-art" id="hero-frame">
@@ -41,9 +51,9 @@
         <svg class="shot-drawing" viewBox="0 0 300 90" aria-hidden="true" focusable="false">
           <path class="garment-line" d="M7 39h286"/>
           <g class="bag-line">
-            <path d="M17 37q34-9 68-6l21 3v7l-21-3q-39-3-68 5z M191 34q33 0 74-8l13 3-5 5q-47 8-82 8z"/>
+            <path class="bag-area" d="M17 37q34-9 68-6l21 3v7l-21-3q-39-3-68 5z M191 34q33 0 74-8l13 3-5 5q-47 8-82 8z"/>
             <path class="bag-area" d="M103 28q43-4 93-1l-1 39q0 9-12 11l-68 1q-11-1-12-11z"/>
-            <path d="m105 30 1 17q0 6 11 7 34 3 68-2 8-1 8-7l1-16"/>
+            <path class="bag-flap" d="m105 30 1 17q0 6 11 7 34 3 68-2 8-1 8-7l1-16"/>
           </g>
         </svg>
         <span class="frame-plan-label">Вид спереди · ремень в длину</span><small>2:1 · 1800 × 900 px</small>
@@ -84,7 +94,11 @@
               </g>
             </defs>
             <use href="#jacket-guide"/>
-            <g class="bag-line"><path d="m45 94 72-2v5l-73 2z"/><path class="bag-area" d="M63 91q16-2 39-1l-1 19q-1 5-6 5l-27 1q-5 0-5-5zm0 2 1 7q1 3 5 3l28-1q4 0 4-3"/></g>
+            <g class="bag-line">
+              <path class="bag-area" d="m45 94 72-2v5l-73 2z"/>
+              <path class="bag-area" d="M63 91q16-2 39-1l-1 19q-1 5-6 5l-27 1q-5 0-5-5z"/>
+              <path class="bag-flap" d="M63 93l1 7q1 3 5 3l28-1q4 0 4-3"/>
+            </g>
           </svg>
           <span class="frame-plan-label">Ремень на талии</span><small>3:4 · 1200 × 1600 px</small>
         </span>
@@ -94,7 +108,11 @@
         <span class="frame-plan berta-pose" role="img" aria-label="Та же модель в том же жакете, свет и масштаб прежние. Ремень через плечо по диагонали, сумка на груди. 3:4, 1200 на 1600 пикселей" style="--frame-ratio: 3 / 4">
           <svg class="shot-drawing" viewBox="0 0 160 170" aria-hidden="true" focusable="false">
             <use href="#jacket-guide"/>
-            <g class="bag-line"><path d="m109 25 5 2-39 64-29 12-1-5 27-11z"/><path class="bag-area" d="m59 78 35-12 5 16q1 5-3 7l-26 10q-4 2-6-2zm1 2 3 6q2 2 6 1l24-9q4-1 3-5"/></g>
+            <g class="bag-line">
+              <path class="bag-area" d="m109 25 5 2-39 64-29 12-1-5 27-11z"/>
+              <path class="bag-area" d="m59 78 35-12 5 16q1 5-3 7l-26 10q-4 2-6-2z"/>
+              <path class="bag-flap" d="M60 80l3 6q2 2 6 1l24-9q4-1 3-5"/>
+            </g>
           </svg>
           <span class="frame-plan-label">Ремень через плечо</span><small>3:4 · 1200 × 1600 px</small>
         </span>
@@ -117,7 +135,7 @@
       </section>
     </div>
     <div class="purchase-options">
-      <div class="purchase-color"><p>Цвет</p><span id="spec-color" hidden>Чёрный</span><div aria-label="Цвет изделия" class="model-colors" id="colors" role="group"><button aria-pressed="true" data-color="0" type="button"><i aria-hidden="true" class="dot" style="--hue:#29292A"></i>Чёрный</button><button aria-pressed="false" data-color="1" type="button"><i aria-hidden="true" class="dot" style="--hue:#EEE8DE"></i>Белый</button><button aria-pressed="false" data-color="2" type="button"><i aria-hidden="true" class="dot" style="--hue:#767BC4"></i>VeryPery</button></div></div>
+      <div class="purchase-color"><p>Цвет кожи <span class="purchase-shade" id="spec-color">Чёрный</span></p><div aria-label="Цвет изделия" class="model-colors" id="colors" role="group" hidden><button aria-pressed="true" data-color="0" type="button"><i aria-hidden="true" class="dot" style="--hue:#29292A"></i>Чёрный</button><button aria-pressed="false" data-color="1" type="button"><i aria-hidden="true" class="dot" style="--hue:#EEE8DE"></i>Белый</button><button aria-pressed="false" data-color="2" type="button"><i aria-hidden="true" class="dot" style="--hue:#767BC4"></i>VeryPery</button></div></div>
       <div class="model-purchase">
         <p class="model-price" id="p-price" aria-live="polite">13 600 ₽</p>
         <a id="p-order" class="model-order" target="_blank" rel="noopener" href="https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20Berta%20%D0%B2%20%D1%87%D1%91%D1%80%D0%BD%D0%BE%D0%BC%20%D1%86%D0%B2%D0%B5%D1%82%D0%B5%20%D0%B7%D0%B0%2013%E2%80%AF600%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%3F"><span id="p-order-label">Заказать в Telegram</span> <span aria-hidden="true">↗</span></a>
@@ -170,5 +188,5 @@
   </details>
 </template>
 <script src="navigation.js?v=menu-2"></script>
-<script src="details.js?v=material-note-2"></script><script src="product.js?v=collection-stories"></script>
+<script src="details.js?v=material-note-2"></script><script src="product.js?v=leather-selection"></script>
 </body></html>

@@ -3,7 +3,9 @@
 (() => {
   const model = JSON.parse(document.getElementById('model-data').textContent);
   const find = id => document.getElementById(id);
-  const colors = find('colors');
+  const article = document.querySelector('.model-page');
+  const colorPickers = article.querySelectorAll('#colors, [data-color-picker]');
+  const colorNames = article.querySelectorAll('#spec-color, [data-color-name]');
   const kit = find('p-kit');
   const orderLabel = find('p-order-label');
   const defaultOrderLabel = orderLabel.textContent;
@@ -15,21 +17,31 @@
 
   let color = indexParam(query.get('color'), model.variants.length - 1, model.color);
 
-  if (kit && Array.from(kit.options).some(option => option.value === query.get('kit'))) {
-    kit.value = query.get('kit');
+  if (kit) {
+    for (const choice of kit.querySelectorAll('input, option')) {
+      if (choice.value !== query.get('kit')) continue;
+      if (choice.tagName === 'OPTION') choice.selected = true;
+      else choice.checked = true;
+    }
+    kit.disabled = false;
+  }
+
+  function selectedKit() {
+    // Older product pages use a select instead of the current pair of radios.
+    return kit?.value || kit?.querySelector('input:checked')?.value || 'base';
   }
 
   function save() {
     const url = new URL(location.href);
     url.searchParams.set('color', color);
     url.searchParams.delete('shot');
-    if (kit && kit.selectedIndex > 0) url.searchParams.set('kit', kit.value);
+    if (kit && selectedKit() !== 'base') url.searchParams.set('kit', selectedKit());
     else if (kit) url.searchParams.delete('kit');
     history.replaceState(history.state, '', url);
   }
 
   function showOffer(variant) {
-    const offer = (kit && variant.offers?.[kit.value]) || variant;
+    const offer = variant.offers?.[selectedKit()] || variant;
     find('p-price').textContent = offer.price;
     find('p-order').href = offer.order;
     orderLabel.textContent = offer.orderLabel || defaultOrderLabel;
@@ -37,12 +49,15 @@
 
   function selectColor() {
     const variant = model.variants[color];
-    for (const button of colors.children) {
-      button.setAttribute('aria-pressed', Number(button.dataset.color) === color);
+    article.style.setProperty('--selected-leather', variant.hue);
+    for (const picker of colorPickers) {
+      for (const button of picker.querySelectorAll('button[data-color]')) {
+        button.setAttribute('aria-pressed', Number(button.dataset.color) === color);
+      }
     }
+    for (const name of colorNames) name.textContent = variant.color;
     showOffer(variant);
     find('p-more').href = variant.more;
-    find('spec-color').textContent = variant.color;
     find('specs').replaceChildren(...variant.specs.map(([name, value]) => {
       const row = document.createElement('div');
       const term = document.createElement('dt');
@@ -55,13 +70,17 @@
     }));
   }
 
-  colors.addEventListener('click', event => {
+  function chooseColor(event) {
     const button = event.target.closest('button');
     if (!button || Number(button.dataset.color) === color) return;
     color = Number(button.dataset.color);
     selectColor();
     save();
-  });
+  }
+  for (const picker of colorPickers) {
+    picker.addEventListener('click', chooseColor);
+    picker.hidden = false;
+  }
   kit?.addEventListener('change', () => {
     showOffer(model.variants[color]);
     save();

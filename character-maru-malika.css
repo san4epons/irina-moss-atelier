@@ -75,18 +75,14 @@
   --frame-ground: #f0ede6;
   --frame-ink: #373731;
   --muted: #5d5c53;
-  --motion-color: #727c9b;
-  --motion-edge: #495373;
+  --motion-color: color-mix(in srgb, var(--selected-leather, #3441a9) 84%, #e0dcd2);
+  --motion-edge: color-mix(in srgb, var(--selected-leather, #3441a9) 52%, #302e38);
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 6px;
   padding: clamp(17px, 2vw, 33px);
   text-align: left;
-}
-.model-page[data-model="malika"]:has([data-color="1"][aria-pressed="true"]) .malika-sequence {
-  --motion-color: #b48766;
-  --motion-edge: #805a42;
 }
 .malika-sequence .frame-plan-label {max-width: 64%;}
 .malika-sequence > small {text-align: right;}

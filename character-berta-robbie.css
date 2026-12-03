@@ -18,9 +18,14 @@
 
 .model-page[data-model="berta"] {
   --guide-stroke: #a68e75;
-  --object-stroke: #66503e;
-  --object-wash: #d3bda5;
+  --object-wash: var(--selected-leather, #29292a);
+  --object-stroke: color-mix(in srgb, var(--object-wash) 37%, #312e2b);
+  --flap-edge: var(--object-stroke);
 }
+.model-page[data-model="berta"]:has(#colors [data-color="0"][aria-pressed="true"]) {
+  --flap-edge: #8c8987;
+}
+[data-model="berta"] .bag-flap {fill: none; stroke: var(--flap-edge);}
 [data-model="berta"] .frame-plan {
   --frame-ground: color-mix(in srgb, var(--paper) 91%, #c8a980);
 }
