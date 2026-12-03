@@ -9,9 +9,7 @@
   margin-inline: auto;
 }
 .turntable-cover {
-  --studio-ink: #292932;
-  --studio-muted: #43424b;
-  color: var(--studio-ink);
+  color: var(--ink);
 }
 .turntable-stage {
   --camera-progress: 0;
@@ -26,30 +24,15 @@
   align-items: center;
   height: clamp(29rem, 76svh, 52rem);
   padding: clamp(16px, 2.8vw, 42px) var(--studio-pad);
-  background: #d7d4d3;
-}
-.turntable-room, .turntable-room img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
-.turntable-room img {object-fit: cover; object-position: center; display: block;}
-.turntable-room::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(251 248 244 / .46), transparent 55%);
 }
 .turntable-stage[data-motion] {
   position: sticky;
   top: var(--mast-height);
   height: max(23rem, calc(100svh - var(--mast-height)));
 }
-.turntable-back {grid-area: back; align-self: start; justify-self: start; color: var(--studio-muted);}
+.turntable-back {grid-area: back; align-self: start; justify-self: start; color: var(--muted);}
 .turntable-intro {grid-area: intro; position: relative; z-index: 1;}
-.turntable-kind {font: 400 .93rem/1.35 var(--sans); color: var(--studio-muted);}
+.turntable-kind {font: 400 .93rem/1.35 var(--sans); color: var(--muted);}
 .turntable-intro h1 {
   margin: .035em 0 .11em -.053em;
   font: 400 clamp(4.5rem, 8.6vw, 8.4rem)/.97 var(--serif);
@@ -58,8 +41,8 @@
 .turntable-lede {max-width: 28ch; font: 400 clamp(1rem, 1.5vw, 1.18rem)/1.44 var(--sans);}
 .turntable-intro .leather-choice {margin-top: clamp(1.05rem, 3.8vh, 2.15rem);}
 [data-model="berta"] .leather-choice p {flex-wrap: nowrap; white-space: nowrap; line-height: 1.4;}
-.turntable-intro .leather-choice p, .turntable-intro .leather-choice [data-color-name] {color: var(--studio-ink);}
-.turntable-intro .leather-dabs button[aria-pressed=true]::after {border-color: var(--studio-ink);}
+.turntable-intro .leather-choice p, .turntable-intro .leather-choice [data-color-name] {color: var(--ink);}
+.turntable-intro .leather-dabs button[aria-pressed=true]::after {border-color: var(--ink);}
 .turntable-art {
   grid-area: art;
   display: grid;
@@ -82,7 +65,7 @@
   justify-self: start;
   gap: .75rem;
   min-height: 44px;
-  color: var(--studio-ink);
+  color: var(--ink);
   text-decoration: none;
   font: 400 .88rem/1.35 var(--sans);
 }
@@ -107,9 +90,6 @@
   }
   .turntable-intro h1 {font-size: clamp(3.9rem, 17vw, 5.7rem); margin-block: .01em .08em;}
   .turntable-kind {font-size: .83rem;}
-  .turntable-room::after {
-    background: linear-gradient(165deg, rgb(251 248 244 / .72), rgb(251 248 244 / .28) 29%, transparent 58%);
-  }
   .turntable-intro {padding-top: clamp(0px, 1.5vh, 1rem);}
   .turntable-lede {max-width: 32ch; font-size: 1rem; line-height: 1.34;}
   .turntable-intro .leather-choice {margin-block: clamp(.55rem, 2.2vh, 1.05rem) 0;}
