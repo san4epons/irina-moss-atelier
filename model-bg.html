@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=atelier-signature"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="product.css?v=bg-pearl-frames">
 <link rel="stylesheet" href="bg-editorial.css?v=duga-i-shag">
-<link rel="stylesheet" href="bg-contour.css?v=duga-i-shag">
-<link rel="stylesheet" href="bg-poses.css">
+<link rel="stylesheet" href="bg-contour.css?v=matte-macro">
+<link rel="stylesheet" href="bg-poses.css?v=smooth-poses">
 
-<link rel="stylesheet" href="leather-swatches.css">
-<link rel="stylesheet" href="bg-order.css?v=stitched-specs">
+<link rel="stylesheet" href="leather-swatches.css?v=fixed-swatches">
+<link rel="stylesheet" href="bg-order.css?v=bag-proportions">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -76,24 +76,26 @@
     </div>
     <figure class="story-art">
       <span class="frame-plan bg-grain" role="img" aria-label="Эскиз макрокадра. Мелкое зерно на изгибе верхнего края BG при боковом свете." style="--frame-ratio: 3 / 2">
-        <svg viewBox="0 0 600 400" aria-hidden="true" focusable="false">
-          <defs>
-            <path id="bg-upper-edge" d="M-25 41 C31 119 83 152 160 153 C318 155 477 71 625 -36 V420 H-25Z"/>
-            <linearGradient id="bg-grain-light" x1="0" y1="0" x2="1" y2=".75">
-              <stop stop-color="var(--bag-light)"/><stop offset=".52" stop-color="var(--bag-leather)"/><stop offset="1" stop-color="var(--bag-edge)"/>
-            </linearGradient>
-            <filter id="bg-grain-relief" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency=".23 .35" numOctaves="2" seed="23"/>
-              <feDiffuseLighting surfaceScale="1.9" diffuseConstant="1.1" lighting-color="#e6ded1">
-                <feDistantLight azimuth="215" elevation="45"/>
-              </feDiffuseLighting>
-              <feComposite in2="SourceGraphic" operator="in"/>
-            </filter>
-          </defs>
-          <use href="#bg-upper-edge" transform="translate(0 -3)" fill="var(--bag-edge)" stroke="#978e80" stroke-width="1.2"/>
-          <use href="#bg-upper-edge" fill="url(#bg-grain-light)"/>
-          <use href="#bg-upper-edge" opacity=".27" filter="url(#bg-grain-relief)"/>
-        </svg>
+        <span class="bg-grain-camera" aria-hidden="true">
+          <svg viewBox="0 0 600 400" focusable="false">
+            <defs>
+              <path id="bg-upper-edge" d="M-25 41 C31 119 83 152 160 153 C318 155 477 71 625 -36 V420 H-25Z"/>
+              <linearGradient id="bg-grain-light" x1="0" y1="0" x2="1" y2=".75">
+                <stop stop-color="var(--bag-light)"/><stop offset=".52" stop-color="var(--bag-leather)"/><stop offset="1" stop-color="var(--bag-edge)"/>
+              </linearGradient>
+              <filter id="bg-grain-relief" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".23 .35" numOctaves="2" seed="23"/>
+                <feDiffuseLighting surfaceScale="1.9" diffuseConstant="1.1" lighting-color="#e6ded1">
+                  <feDistantLight azimuth="215" elevation="45"/>
+                </feDiffuseLighting>
+                <feComposite in2="SourceGraphic" operator="in"/>
+              </filter>
+            </defs>
+            <use href="#bg-upper-edge" transform="translate(0 -3)" fill="var(--bag-edge)" stroke="#978e80" stroke-width="1.2"/>
+            <use href="#bg-upper-edge" fill="url(#bg-grain-light)"/>
+            <use href="#bg-upper-edge" opacity=".27" filter="url(#bg-grain-relief)"/>
+          </svg>
+        </span>
       </span>
       <figcaption class="bg-grain-caption"><span>Верхний край, боковой свет</span><small>3:2 · 1200 × 800 px</small></figcaption>
     </figure>
@@ -253,7 +255,16 @@
   <section class="layout-purchase bg-order" id="order" aria-labelledby="order-title">
     <header class="bg-order-heading">
       <h2 id="order-title">Ваша BG</h2>
-      <svg viewBox="32 0 257 240" aria-hidden="true" focusable="false"><use href="#bg-bag"/></svg>
+      <svg viewBox="32 0 257 240" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="bg-order-shadow">
+            <stop stop-color="#292722" stop-opacity=".24"/>
+            <stop offset="1" stop-color="#292722" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="bg-order-contact" cx="153" cy="222" rx="104" ry="5.6" transform="rotate(-6 153 222)" fill="url(#bg-order-shadow)"/>
+        <use href="#bg-bag"/>
+      </svg>
     </header>
     <div class="bg-order-color">
       <p class="bg-order-label">Цвет кожи</p>
@@ -328,6 +339,6 @@
 </template>
 <script src="navigation.js?v=menu-2"></script>
 <script src="details.js?v=wire-layout"></script><script src="product.js?v=leather-selection"></script>
-<script src="robbie-motion.js?v=bg-contour"></script>
-<script src="bg-poses.js"></script>
+<script src="robbie-motion.js?v=matte-macro"></script>
+<script src="bg-poses.js?v=smooth-poses"></script>
 </body></html>

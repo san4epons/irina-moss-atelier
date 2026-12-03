@@ -1,5 +1,4 @@
 .bg-poses {
-  --pose-progress: 0;
   --pose-line: color-mix(in srgb, var(--ink) 25%, var(--paper));
   --pose-art-height: clamp(245px, min(49svh, 42vw), 435px);
 }
@@ -25,7 +24,7 @@
 .bg-thread-fill {
   stroke: var(--ink);
   stroke-dasharray: 1;
-  stroke-dashoffset: calc(1px - var(--pose-progress) * 1px);
+  stroke-dashoffset: 1;
 }
 .bg-pose-route a {
   position: relative;
@@ -62,7 +61,7 @@
 .bg-profile-note {color: #42433c;}
 .bg-profile-note text {font: 7px var(--sans);}
 .is-pinned .bg-profile-note {
-  --leader: clamp(0, (var(--pose-progress) - .24) * 4.5, 1);
+  --leader: 0;
 }
 .bg-profile-leader {
   stroke-dasharray: 1;
@@ -75,7 +74,10 @@
   letter-spacing: -.025em;
 }
 .bg-pose-caption p {margin-top: 6px; line-height: 1.5;}
-.bg-poses.is-pinned {height: calc(var(--stage-height) + var(--pose-travel));}
+.bg-poses.is-pinned {
+  --pose-travel: clamp(730px, 164svh, 1600px);
+  height: calc(var(--stage-height) + var(--pose-travel));
+}
 .bg-poses.is-pinned .bg-stage {
   position: sticky;
   top: calc(var(--mast-height) + 10px);
@@ -87,7 +89,9 @@
   scrollbar-width: none;
 }
 .is-pinned .bg-window::-webkit-scrollbar {display: none;}
-.is-pinned .bg-track {display: flex; align-items: flex-start;}
+.is-pinned .bg-track {display: flex; align-items: flex-start; will-change: transform;}
+/* Keep native swiping available even when the translated strip sits to the left. */
+.is-pinned .bg-window::after {content: ""; display: block; width: 300%; height: 0;}
 .is-pinned .bg-scene {flex: 0 0 100%; min-width: 0; margin: 0;}
 .model-page[data-model="bg"] .is-pinned .bg-wear {
   height: var(--pose-art-height);
@@ -140,5 +144,6 @@
   .bg-poses.is-pinned {height: auto;}
   .bg-poses.is-pinned .bg-stage {position: static;}
   .bg-poses.is-pinned .bg-window {overflow: visible;}
-  .bg-poses.is-pinned .bg-track {display: block;}
+  .bg-poses.is-pinned .bg-track {display: block; transform: none !important;}
+  .bg-poses.is-pinned .bg-window::after {display: none;}
 }

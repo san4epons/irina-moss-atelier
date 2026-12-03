@@ -14,7 +14,14 @@
   gap: .38em;
   color: var(--muted);
 }
-.leather-choice [data-color-name] {color: var(--ink); font-weight: 500;}
+.leather-choice [data-color-name] {
+  min-inline-size: 8ch;
+  color: var(--ink);
+  font-weight: 500;
+}
+@media (max-width: 400px) {
+  .leather-choice {column-gap: .45rem;}
+}
 .leather-dabs {display: inline-flex; align-items: center;}
 .leather-dabs button {
   position: relative;
