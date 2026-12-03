@@ -1,0 +1,86 @@
+.berta-concertina .berta-sample-fold {
+  --sample-space: clamp(14px, 3.8vw, 48px);
+  display: block;
+  padding: clamp(24px, 5vw, 64px) var(--sample-space) clamp(18px, 4vw, 44px);
+  background-color: #e9dfd0;
+  color: #322c29;
+}
+.berta-sample-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .74fr);
+  align-items: end;
+  gap: .6rem clamp(20px, 4vw, 52px);
+  margin-block-end: clamp(18px, 3vw, 34px);
+}
+.berta-sample-heading h2 {
+  margin: 0;
+  font: 400 clamp(2.15rem, 5.2vw, 4.65rem)/1.02 var(--serif);
+  letter-spacing: -.05em;
+}
+.berta-sample-heading p {
+  max-width: 37ch;
+  margin: 0;
+  color: #4b4139;
+  font: 400 clamp(.94rem, 1.4vw, 1.06rem)/1.44 var(--sans);
+}
+.berta-sample-hint {display: none;}
+[data-selected-color] .berta-sample-hint {display: inline;}
+.berta-sample-set, .berta-sample-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.15vw, 14px);
+}
+.berta-sample-set {position: relative;}
+.berta-sample-library {position: absolute; pointer-events: none; overflow: hidden;}
+.berta-sample {
+  --sample-edge: color-mix(in srgb, var(--sample-hue) 72%, #443327);
+  --sample-thread: color-mix(in srgb, var(--sample-hue) 56%, #aa947c);
+  margin: 0;
+}
+.berta-sample > svg {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 26vw, 21rem);
+  overflow: hidden;
+}
+.berta-sample figcaption {
+  box-sizing: border-box;
+  padding: .65rem 1rem .5rem 0;
+  color: #322c29;
+  font: 400 clamp(.87rem, 2.35vw, 1.5rem)/1.25 var(--serif);
+  border-bottom: 1px solid #bcad9c;
+}
+.berta-sample-actions {position: absolute; inset: 0;}
+.berta-sample-actions[hidden] {display: none;}
+.berta-sample-actions button {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.berta-sample-actions button[aria-pressed="true"] {border-color: #44392f;}
+.berta-sample-actions button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 2px;
+  bottom: .88rem;
+  width: .56rem;
+  height: .28rem;
+  transform: rotate(-45deg);
+  border: solid #44392f;
+  border-width: 0 0 1.6px 1.6px;
+}
+.berta-sample-actions button:focus-visible {outline: 2px solid #44392f; outline-offset: 2px;}
+@media (max-width: 650px) {
+  .berta-sample-heading {grid-template-columns: 1fr; align-items: start;}
+}
+@media (forced-colors: active) {
+  .berta-sample > svg {forced-color-adjust: none;}
+  .berta-sample-actions button[aria-pressed="true"], .berta-sample-actions button[aria-pressed="true"]::after {border-color: ButtonText;}
+  .berta-sample-actions button:focus-visible {outline-color: Highlight;}
+}

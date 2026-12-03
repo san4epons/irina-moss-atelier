@@ -1,0 +1,83 @@
+/* The untransformed wrapper is the paper hinge and the scroll measuring point. */
+.berta-concertina .berta-fold {
+  position: relative;
+  --berta-hinge-angle: -64deg;
+}
+.berta-concertina .berta-fold:nth-child(odd) {--berta-hinge-angle: 48deg;}
+.berta-concertina .berta-fold + .berta-fold::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(55 38 29 / .24), rgb(255 254 246 / .65));
+}
+.berta-concertina .berta-fold > .berta-leaf {position: relative;}
+
+@media (prefers-reduced-motion: no-preference) {
+  .berta-concertina[data-fold-motion] .berta-fold {
+    perspective: 1800px;
+    perspective-origin: center top;
+    overflow: clip;
+  }
+  .berta-concertina[data-fold-motion] .berta-fold > .berta-leaf {
+    transform-origin: center top;
+  }
+  .berta-concertina[data-fold-motion] .berta-fold > .berta-leaf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transform-origin: center top;
+    background: linear-gradient(to bottom, rgb(59 40 30 / .26), rgb(88 64 43 / .11) 27%, transparent 85%);
+  }
+  .berta-concertina[data-fold-motion] .berta-fold:nth-child(odd) > .berta-leaf::after {
+    background: linear-gradient(to bottom, rgb(255 253 236 / .18), transparent 25%, rgb(62 44 31 / .16) 95%);
+  }
+  .berta-concertina[data-fold-motion="native"] .berta-fold {view-timeline: --berta-hinge block;}
+  .berta-concertina[data-fold-motion="native"] .berta-leaf,
+  .berta-concertina[data-fold-motion="native"] .berta-leaf::after {
+    animation: berta-paper-hinge 1s linear both;
+    animation-timeline: --berta-hinge;
+    animation-range: entry 0% entry 58%;
+  }
+  .berta-concertina[data-fold-motion="native"] .berta-leaf::after {animation-name: berta-paper-light;}
+  /* The samples start in view below the cover. Let this first hinge open
+     over the first scroll strokes, settling by the upper third of the screen. */
+  .berta-concertina[data-fold-motion="native"] #material,
+  .berta-concertina[data-fold-motion="native"] #material::after {
+    animation-range: cover 12vh cover 69vh;
+  }
+  .berta-concertina[data-fold-motion] .berta-fold:has(> #material) {
+    background: linear-gradient(to top, rgb(111 86 65 / .13), transparent 45%), var(--fold-paper, #f6f0e6);
+  }
+  .berta-concertina[data-fold-motion="script"] .berta-leaf {
+    transform: rotateX(calc(var(--berta-hinge-angle) * var(--berta-folded, 0)));
+  }
+  .berta-concertina[data-fold-motion="script"] .berta-leaf::after {
+    opacity: var(--berta-folded, 0);
+    transform: scaleY(calc(.18 + .82 * var(--berta-folded, 0)));
+  }
+  @keyframes berta-paper-hinge {
+    from {transform: rotateX(var(--berta-hinge-angle));}
+    to {transform: none;}
+  }
+  @keyframes berta-paper-light {
+    from {opacity: 1; transform: scaleY(1);}
+    to {opacity: 0; transform: scaleY(.18);}
+  }
+  /* A tab stop near the bottom edge of the screen must already be readable. */
+  .berta-concertina[data-fold-motion] .berta-leaf:has(:focus-visible),
+  .berta-concertina[data-fold-motion] .berta-leaf:has(:focus-visible)::after {
+    animation: none;
+    transform: none;
+  }
+  .berta-concertina[data-fold-motion] .berta-leaf:has(:focus-visible)::after {opacity: 0;}
+}
+@media print {
+  .berta-concertina[data-fold-motion] .berta-fold > .berta-leaf,
+  .berta-concertina[data-fold-motion] .berta-fold > .berta-leaf::after {animation: none; transform: none;}
+  .berta-concertina .berta-fold > .berta-leaf::after {display: none;}
+}

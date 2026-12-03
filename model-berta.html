@@ -20,9 +20,9 @@
 <link rel="stylesheet" href="berta-rhythm.css?v=pocket">
 <link rel="stylesheet" href="berta-details.css?v=pocket">
 <link rel="stylesheet" href="berta-fit.css?v=pocket">
-<link rel="stylesheet" href="berta-book.css?v=binding">
-<link rel="stylesheet" href="berta-spreads.css?v=binding">
-<link rel="stylesheet" href="berta-turn.css?v=binding">
+<link rel="stylesheet" href="berta-concertina.css?v=vertical">
+<link rel="stylesheet" href="berta-samples.css?v=vertical">
+<link rel="stylesheet" href="berta-fold-motion.css?v=vertical">
 </head><body data-page="model" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -48,16 +48,14 @@
       </div>
     </div>
   </div>
-  <div id="berta-book" class="berta-book" role="region" aria-label="Книга о сумке Berta">
-    <div class="berta-book-stage" tabindex="0" aria-label="Развороты книги Berta" role="group">
-  <section class="berta-leaf berta-book-cover" id="cover" data-book-title="Обложка" aria-labelledby="p-name">
-    <div class="berta-cover-intro">
+  <div id="berta-book" class="berta-concertina" role="region" aria-label="Презентация Berta">
+    <div class="berta-fold">
+  <section class="berta-leaf berta-fold-cover" id="cover" aria-labelledby="p-name">
+    <div class="berta-cover-copy">
       <p class="product-kind">Поясная сумка</p>
-      <p class="opening-lede">Маленький кожаный карман на широком ремне. На талии Berta сидит чуть сбоку, а через плечо ложится наискосок.</p>
+      <h1 id="p-name">Berta</h1>
+      <p class="opening-lede">Ещё один карман поверх жакета. Широкий ремень можно застегнуть на талии или перекинуть через плечо.</p>
     </div>
-    <div class="berta-cover-board">
-      <div class="berta-cover-type"><h1 id="p-name">Berta</h1></div>
-      <span class="berta-book-fastener" aria-hidden="true"></span>
     <div class="opening-art" id="hero-frame">
       <span class="frame-plan berta-object" role="img" aria-label="Эскиз для съёмки. Berta спереди с разложенным ремнём. 2:1, 1800 на 900 пикселей." style="--frame-ratio: 2 / 1">
         <svg class="berta-front" viewBox="0 0 560 260" aria-hidden="true" focusable="false">
@@ -87,54 +85,88 @@
         <span class="frame-plan-label">Вид спереди</span><small>2:1 · 1800 × 900 px</small>
       </span>
     </div>
-      <button type="button" class="berta-cover-open" data-book-open>Открыть книгу <span aria-hidden="true">↗</span></button>
-    </div>
   </section>
-
-  <section class="berta-leaf story-detail story-material berta-closeup" id="material" aria-labelledby="detail-title">
-    <div class="detail-copy">
-      <h2 id="detail-title">Фактура кожи</h2>
-      <p>Мелкое зерно натуральной кожи особенно заметно при боковом свете. Вдоль мягкого изгиба клапана идёт строчка.</p>
     </div>
-    <figure class="story-art">
-      <span class="frame-plan berta-swatch-frame" role="img" aria-label="Эскиз макрокадра. Зерно кожи и строчка на закруглённом углу клапана." style="--frame-ratio: 1 / 1">
-        <svg viewBox="4 4 265 265" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <defs>
-            <path id="berta-corner" d="M-6-8H290C291 91 291 167 250 217S128 295-6 304Z"/>
-            <g id="berta-grain-marks" fill="none" stroke="currentColor" stroke-width=".62" stroke-linecap="round">
-              <path d="M2.6 -0.9L5.4 -0.8Q6.7 -0.8 7 -0.6L7.6 -0.2M2.6 59.1L5.4 59.2Q6.7 59.2 7 59.4L7.6 59.8M14.2 4.6L12.8 6.9Q12.3 7.8 10.9 7.6L7.9 7.2M21.3 8.3L16.2 5.2Q14.5 4.1 14.5 3.8L14.5 3M27.1 0.5L29.1 1.8Q30 2.4 30.1 3.3L30.5 6.4M30.5 5.7L30.1 3.4Q30 2.4 31.3 1.9L35 0.8M42.1 6.8L39.4 6.2Q38.3 6 37.8 4.7L36.6 1.6"/>
-              <path d="M43.5 7.5L43.2 7.1Q43.2 7 43.5 6L44.4 3.9M57.7 1.1L58 5.3Q58.1 6.9 56.6 7.1L51.8 7.8M2 7.8L0.6 8.8Q0.1 9.1 -0.9 9L-4.2 8.5M66 7.8L64.6 8.8Q64.1 9.1 63.1 9L59.8 8.5M0.6 13.7L0.3 10.6Q0.1 9.1 0.6 8.8L1.9 7.9M64.6 13.7L64.3 10.6Q64.1 9.1 64.6 8.8L65.9 7.9M4.7 7.6L5.7 7.2Q6.1 7 7.5 7.2L10.6 7.6"/>
-              <path d="M13.4 12.9L12.6 9.2Q12.3 7.8 12.8 7L14.1 4.8M27.9 9.1L28.1 12.4Q28.2 13.6 27.7 13.9L26.7 14.5M31.5 7.4L33.6 8.8Q34.4 9.4 34.4 10.3L34.4 12.1M43.2 7.1L43.4 7.4Q43.5 7.6 42.8 9.1L40.5 14.2M49.7 14.5L49.5 15.1Q49.3 15.4 48 15.7L45.5 16.2M49.7 13.2L49.2 11.3Q49 10.5 49.6 9.9L51 8.3M61.4 16.5L58.3 14.6Q56.8 13.7 57.4 12.5L58.5 10.2"/>
-              <path d="M1.3 23.2L-0.7 20.7Q-1.4 19.9 -1.3 19.4L-0.9 17.9M65.3 23.2L63.3 20.7Q62.6 19.9 62.7 19.4L63.1 17.9M9.8 15.1L12.5 14.4Q13.6 14.2 13.9 15.5L14.2 17.9M15.7 21.5L14.9 20.8Q14.6 20.4 14.4 19L13.7 14.5M22.4 14.3L25.1 14.7Q26.1 14.8 26.7 16.2L28.2 19.7M33.9 21.1L32.8 21.9Q32.4 22.2 31.6 21.9L29.7 21.2M43.1 17.2L42.3 22.1Q42.1 23.7 42 23.8L41.7 23.9"/>
-              <path d="M42.4 21.7L42.9 18.3Q43.2 16.6 44.5 16.4L46.9 15.9M49.4 15.3L49.7 14.4Q49.9 14.1 51.3 14.1L54.4 14M57.8 14.3L61.7 16.7Q63.1 17.6 63 18.1L62.8 19.1M2 23.7L5.6 23.8Q6.8 23.8 6.9 23.9L7.1 24M8.1 26.4L7.4 24.7Q7.1 24.1 8.7 23.3L13.4 21M21.5 21.2L22.6 22.4Q23 22.7 22.9 24.1L22.8 28.7M29 21L31.5 21.9Q32.4 22.2 32.3 22.5L32.2 23.2"/>
-              <path d="M33.1 24.8L36.4 28.7Q37.7 30.2 37.1 30.8L35.5 32.4M40.6 29.3L38.4 30Q37.7 30.2 36.5 28.8L33.4 25.1M41.8 23.9L42 23.8Q42.1 23.7 43.5 23.7L47.2 23.6M50.7 31.4L49.4 30.7Q49 30.5 48.9 29L48.8 25.4M57.9 29.2L57.6 29Q57.5 28.9 57 27.6L55.8 23.8M3.3 30.4L6.8 28.1Q8.4 27 9.1 27.7L11.2 29.8M7.2 38.2L6.9 37.5Q6.7 37.2 7.8 35.6L10.1 31.9"/>
-              <path d="M19.4 38L17.4 37.6Q16.7 37.5 16.1 35.9L14 30.6M28.6 30.7L27.9 36.3Q27.7 38.2 26.4 37.8L21.9 36.6M29.2 30.3L33.5 32.3Q35 32.9 35.1 33.9L35.5 36.7M37.9 30.1L40.1 29.4Q40.8 29.2 41.5 30L42.7 31.2M52.4 38.5L52.2 38.7Q52.2 38.7 50.6 38.7L46.3 38.8M54.1 38.4L52.9 38.5Q52.4 38.5 52.1 36.9L50.9 32.1M2.1 36.1L-0.3 37.4Q-1.1 37.8 -2.2 37.4L-5.1 36.2"/>
-              <path d="M66.1 36.1L63.7 37.4Q62.9 37.8 61.8 37.4L58.9 36.2M7.1 39.8L6.6 42.1Q6.3 43.1 4.7 43.5L1.2 44.3M13.6 40.3L14.4 44Q14.7 45.2 13.1 45.3L8.6 45.6M19.8 38.8L20.5 42Q20.8 43.1 20.5 43.6L19.7 44.5M19.8 37.9L21.2 36.9Q21.7 36.5 23 36.9L25.3 37.5M29.9 39.7L33.8 38.6Q35.3 38.2 36.1 39.7L38.2 43.5M35.3 38.1L35.5 37.7Q35.6 37.5 37.4 37.1L41.1 36.3"/>
-              <path d="M50.4 46.2L44.7 46Q42.7 45.9 42.7 45.8L42.6 45.7M51.4 44.3L51.9 40.4Q52.2 38.7 52.2 38.7L52.3 38.6M57.9 43.4L55.4 39.9Q54.4 38.4 55.2 37.9L57 36.7M6.6 50.7L3.3 51.3Q2.3 51.5 2 51.3L1.2 50.8M15.4 47L14.9 50.6Q14.7 52 14.3 52.1L13.7 52.4M16.3 45.9L18.4 45.3Q19.2 45.1 20.1 46.4L22.2 49.4M25.3 49.9L23.9 50.6Q23.2 50.9 22.3 49.6L20.1 46.5"/>
-              <path d="M34.6 49L34.3 52.4Q34.2 53.8 33.4 53.9L30.5 54.4M34.3 53.1L34.6 49.2Q34.7 47.9 35.7 47.3L37.2 46.3M51.3 46.4L51.6 46.7Q51.7 46.8 51.5 48.2L51.1 51.5M57.2 48.4L57.9 50.9Q58.2 52 56.6 52.3L52.6 53M-0.6 45.7L0.5 49.3Q0.9 50.6 -0.5 51L-4.5 52.2M63.4 45.7L64.5 49.3Q64.9 50.6 63.5 51L59.5 52.2M2.7 51.4L5.9 50.8Q6.9 50.6 7 50.7L7.2 50.8"/>
-              <path d="M7.9 -0.1L7 -0.6Q6.7 -0.8 6.9 -2.6L7.3 -8.4M7.9 59.9L7 59.4Q6.7 59.2 6.9 57.4L7.3 51.6M13.9 2L12.3 0.5Q11.6 -0.1 12 -1.7L12.9 -6.1M13.9 62L12.3 60.5Q11.6 59.9 12 58.3L12.9 53.9M26 -0.1L24.8 0Q24.4 0 23.8 -0.3L22.6 -1.1M26 59.9L24.8 60Q24.4 60 23.8 59.7L22.6 58.9M35.8 -4.5L36 -0.8Q36.1 0.4 36.1 0.4L36.1 0.4"/>
-              <path d="M35.8 55.5L36 59.2Q36.1 60.4 36.1 60.4L36.1 60.4M42.9 -4.8L42.3 -1.8Q41.9 -0.4 40.7 -0.2L37.7 0.2M42.9 55.2L42.3 58.2Q41.9 59.6 40.7 59.8L37.7 60.2M50.5 -1L50.4 -0.8Q50.3 -0.8 49.1 -0L46.6 1.6M50.5 59L50.4 59.2Q50.3 59.2 49.1 60L46.6 61.6M57.2 -0L52.1 -0.8Q50.5 -1.1 50.2 -1.9L49.7 -3.4M57.2 60L52.1 59.2Q50.5 58.9 50.2 58.1L49.7 56.6"/>
-              <path d="M1.1 50.8L1.9 51.3Q2.3 51.5 2 53.2L1.2 58.5"/>
-            </g>
-            <pattern id="berta-grain-lines" patternUnits="userSpaceOnUse" width="64" height="60" patternTransform="rotate(-28) skewX(-19) scale(.8 .55)">
-              <use href="#berta-grain-marks" color="#171617"/>
-              <use href="#berta-grain-marks" color="#f0e5d7" opacity=".27" transform="translate(.2 .72)"/>
-            </pattern>
-          </defs>
-          <use href="#berta-corner" transform="translate(2 3)" fill="var(--berta-cut-edge)"/>
-          <use href="#berta-corner" fill="var(--berta-hide)"/>
-          <use href="#berta-corner" fill="url(#berta-grain-lines)" opacity=".48"/>
-          <path d="M279-3c2 97 1 169-38 214S122 286-3 294" fill="none" stroke="var(--berta-thread)" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="4.3 3.2"/>
+
+    <div class="berta-fold">
+  <section class="berta-leaf berta-sample-fold" id="material" aria-labelledby="detail-title">
+    <header class="berta-sample-heading">
+      <h2 id="detail-title">Три оттенка кожи</h2>
+      <p>На белой коже свет подчёркивает мелкое зерно, на чёрной — изгиб и строчку вдоль края.<span class="berta-sample-hint"> Выберите образец, чтобы увидеть Berta в этом цвете.</span></p>
+    </header>
+    <div class="berta-sample-set">
+      <svg class="berta-sample-library" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="berta-sample-cut" d="M-100-100H247L247 171C247 205 243 234 228 253C210 277 185 292 144 293H-100Z"/>
+          <path id="berta-sample-stitch" d="M238-8V171C238 204 234 230 220 248C203 269 181 283 143 284H-7"/>
+        <g id="berta-grain-marks" fill="none" stroke="currentColor" stroke-width=".62" stroke-linecap="round">
+          <path d="M2.6 -0.9L5.4 -0.8Q6.7 -0.8 7 -0.6L7.6 -0.2M2.6 59.1L5.4 59.2Q6.7 59.2 7 59.4L7.6 59.8M14.2 4.6L12.8 6.9Q12.3 7.8 10.9 7.6L7.9 7.2M21.3 8.3L16.2 5.2Q14.5 4.1 14.5 3.8L14.5 3M27.1 0.5L29.1 1.8Q30 2.4 30.1 3.3L30.5 6.4M30.5 5.7L30.1 3.4Q30 2.4 31.3 1.9L35 0.8M42.1 6.8L39.4 6.2Q38.3 6 37.8 4.7L36.6 1.6"/>
+          <path d="M43.5 7.5L43.2 7.1Q43.2 7 43.5 6L44.4 3.9M57.7 1.1L58 5.3Q58.1 6.9 56.6 7.1L51.8 7.8M2 7.8L0.6 8.8Q0.1 9.1 -0.9 9L-4.2 8.5M66 7.8L64.6 8.8Q64.1 9.1 63.1 9L59.8 8.5M0.6 13.7L0.3 10.6Q0.1 9.1 0.6 8.8L1.9 7.9M64.6 13.7L64.3 10.6Q64.1 9.1 64.6 8.8L65.9 7.9M4.7 7.6L5.7 7.2Q6.1 7 7.5 7.2L10.6 7.6"/>
+          <path d="M13.4 12.9L12.6 9.2Q12.3 7.8 12.8 7L14.1 4.8M27.9 9.1L28.1 12.4Q28.2 13.6 27.7 13.9L26.7 14.5M31.5 7.4L33.6 8.8Q34.4 9.4 34.4 10.3L34.4 12.1M43.2 7.1L43.4 7.4Q43.5 7.6 42.8 9.1L40.5 14.2M49.7 14.5L49.5 15.1Q49.3 15.4 48 15.7L45.5 16.2M49.7 13.2L49.2 11.3Q49 10.5 49.6 9.9L51 8.3M61.4 16.5L58.3 14.6Q56.8 13.7 57.4 12.5L58.5 10.2"/>
+          <path d="M1.3 23.2L-0.7 20.7Q-1.4 19.9 -1.3 19.4L-0.9 17.9M65.3 23.2L63.3 20.7Q62.6 19.9 62.7 19.4L63.1 17.9M9.8 15.1L12.5 14.4Q13.6 14.2 13.9 15.5L14.2 17.9M15.7 21.5L14.9 20.8Q14.6 20.4 14.4 19L13.7 14.5M22.4 14.3L25.1 14.7Q26.1 14.8 26.7 16.2L28.2 19.7M33.9 21.1L32.8 21.9Q32.4 22.2 31.6 21.9L29.7 21.2M43.1 17.2L42.3 22.1Q42.1 23.7 42 23.8L41.7 23.9"/>
+          <path d="M42.4 21.7L42.9 18.3Q43.2 16.6 44.5 16.4L46.9 15.9M49.4 15.3L49.7 14.4Q49.9 14.1 51.3 14.1L54.4 14M57.8 14.3L61.7 16.7Q63.1 17.6 63 18.1L62.8 19.1M2 23.7L5.6 23.8Q6.8 23.8 6.9 23.9L7.1 24M8.1 26.4L7.4 24.7Q7.1 24.1 8.7 23.3L13.4 21M21.5 21.2L22.6 22.4Q23 22.7 22.9 24.1L22.8 28.7M29 21L31.5 21.9Q32.4 22.2 32.3 22.5L32.2 23.2"/>
+          <path d="M33.1 24.8L36.4 28.7Q37.7 30.2 37.1 30.8L35.5 32.4M40.6 29.3L38.4 30Q37.7 30.2 36.5 28.8L33.4 25.1M41.8 23.9L42 23.8Q42.1 23.7 43.5 23.7L47.2 23.6M50.7 31.4L49.4 30.7Q49 30.5 48.9 29L48.8 25.4M57.9 29.2L57.6 29Q57.5 28.9 57 27.6L55.8 23.8M3.3 30.4L6.8 28.1Q8.4 27 9.1 27.7L11.2 29.8M7.2 38.2L6.9 37.5Q6.7 37.2 7.8 35.6L10.1 31.9"/>
+          <path d="M19.4 38L17.4 37.6Q16.7 37.5 16.1 35.9L14 30.6M28.6 30.7L27.9 36.3Q27.7 38.2 26.4 37.8L21.9 36.6M29.2 30.3L33.5 32.3Q35 32.9 35.1 33.9L35.5 36.7M37.9 30.1L40.1 29.4Q40.8 29.2 41.5 30L42.7 31.2M52.4 38.5L52.2 38.7Q52.2 38.7 50.6 38.7L46.3 38.8M54.1 38.4L52.9 38.5Q52.4 38.5 52.1 36.9L50.9 32.1M2.1 36.1L-0.3 37.4Q-1.1 37.8 -2.2 37.4L-5.1 36.2"/>
+          <path d="M66.1 36.1L63.7 37.4Q62.9 37.8 61.8 37.4L58.9 36.2M7.1 39.8L6.6 42.1Q6.3 43.1 4.7 43.5L1.2 44.3M13.6 40.3L14.4 44Q14.7 45.2 13.1 45.3L8.6 45.6M19.8 38.8L20.5 42Q20.8 43.1 20.5 43.6L19.7 44.5M19.8 37.9L21.2 36.9Q21.7 36.5 23 36.9L25.3 37.5M29.9 39.7L33.8 38.6Q35.3 38.2 36.1 39.7L38.2 43.5M35.3 38.1L35.5 37.7Q35.6 37.5 37.4 37.1L41.1 36.3"/>
+          <path d="M50.4 46.2L44.7 46Q42.7 45.9 42.7 45.8L42.6 45.7M51.4 44.3L51.9 40.4Q52.2 38.7 52.2 38.7L52.3 38.6M57.9 43.4L55.4 39.9Q54.4 38.4 55.2 37.9L57 36.7M6.6 50.7L3.3 51.3Q2.3 51.5 2 51.3L1.2 50.8M15.4 47L14.9 50.6Q14.7 52 14.3 52.1L13.7 52.4M16.3 45.9L18.4 45.3Q19.2 45.1 20.1 46.4L22.2 49.4M25.3 49.9L23.9 50.6Q23.2 50.9 22.3 49.6L20.1 46.5"/>
+          <path d="M34.6 49L34.3 52.4Q34.2 53.8 33.4 53.9L30.5 54.4M34.3 53.1L34.6 49.2Q34.7 47.9 35.7 47.3L37.2 46.3M51.3 46.4L51.6 46.7Q51.7 46.8 51.5 48.2L51.1 51.5M57.2 48.4L57.9 50.9Q58.2 52 56.6 52.3L52.6 53M-0.6 45.7L0.5 49.3Q0.9 50.6 -0.5 51L-4.5 52.2M63.4 45.7L64.5 49.3Q64.9 50.6 63.5 51L59.5 52.2M2.7 51.4L5.9 50.8Q6.9 50.6 7 50.7L7.2 50.8"/>
+          <path d="M7.9 -0.1L7 -0.6Q6.7 -0.8 6.9 -2.6L7.3 -8.4M7.9 59.9L7 59.4Q6.7 59.2 6.9 57.4L7.3 51.6M13.9 2L12.3 0.5Q11.6 -0.1 12 -1.7L12.9 -6.1M13.9 62L12.3 60.5Q11.6 59.9 12 58.3L12.9 53.9M26 -0.1L24.8 0Q24.4 0 23.8 -0.3L22.6 -1.1M26 59.9L24.8 60Q24.4 60 23.8 59.7L22.6 58.9M35.8 -4.5L36 -0.8Q36.1 0.4 36.1 0.4L36.1 0.4"/>
+          <path d="M35.8 55.5L36 59.2Q36.1 60.4 36.1 60.4L36.1 60.4M42.9 -4.8L42.3 -1.8Q41.9 -0.4 40.7 -0.2L37.7 0.2M42.9 55.2L42.3 58.2Q41.9 59.6 40.7 59.8L37.7 60.2M50.5 -1L50.4 -0.8Q50.3 -0.8 49.1 -0L46.6 1.6M50.5 59L50.4 59.2Q50.3 59.2 49.1 60L46.6 61.6M57.2 -0L52.1 -0.8Q50.5 -1.1 50.2 -1.9L49.7 -3.4M57.2 60L52.1 59.2Q50.5 58.9 50.2 58.1L49.7 56.6"/>
+          <path d="M1.1 50.8L1.9 51.3Q2.3 51.5 2 53.2L1.2 58.5"/>
+        </g>
+          <pattern id="berta-grain-lines" patternUnits="userSpaceOnUse" width="64" height="60" patternTransform="rotate(-28) skewX(-17) scale(.83 .69)">
+            <use href="#berta-grain-marks" color="#171617"/>
+            <use href="#berta-grain-marks" color="#fff3dd" opacity=".61" transform="translate(.18 .7)"/>
+          </pattern>
+          <linearGradient id="berta-sample-light" x1="0" y1="0" x2="1" y2=".8">
+            <stop stop-color="#f9f2df" stop-opacity=".055"/><stop offset=".59" stop-color="#2e2730" stop-opacity=".015"/><stop offset="1" stop-color="#2e2730" stop-opacity=".085"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <figure class="berta-sample" style="--sample-hue: #29292A">
+        <svg viewBox="0 0 260 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+          <use href="#berta-sample-cut" transform="translate(1.8 2.8)" fill="var(--sample-edge)"/>
+          <use href="#berta-sample-cut" fill="var(--sample-hue)"/>
+          <use href="#berta-sample-cut" fill="url(#berta-grain-lines)" opacity=".34"/>
+          <use href="#berta-sample-cut" fill="url(#berta-sample-light)"/>
+          <use href="#berta-sample-stitch" fill="none" stroke="var(--sample-thread)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5.1 3.2"/>
         </svg>
-      </span>
-      <figcaption class="berta-detail-caption"><span>Макро · край клапана</span><small>1:1 · 1000 × 1000 px</small></figcaption>
-    </figure>
+        <figcaption>Чёрный</figcaption>
+      </figure>
+      <figure class="berta-sample" style="--sample-hue: #EEE8DE">
+        <svg viewBox="0 0 260 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+          <use href="#berta-sample-cut" transform="translate(1.8 2.8)" fill="var(--sample-edge)"/>
+          <use href="#berta-sample-cut" fill="var(--sample-hue)"/>
+          <use href="#berta-sample-cut" fill="url(#berta-grain-lines)" opacity=".34"/>
+          <use href="#berta-sample-cut" fill="url(#berta-sample-light)"/>
+          <use href="#berta-sample-stitch" fill="none" stroke="var(--sample-thread)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5.1 3.2"/>
+        </svg>
+        <figcaption>Белый</figcaption>
+      </figure>
+      <figure class="berta-sample" style="--sample-hue: #767BC4">
+        <svg viewBox="0 0 260 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+          <use href="#berta-sample-cut" transform="translate(1.8 2.8)" fill="var(--sample-edge)"/>
+          <use href="#berta-sample-cut" fill="var(--sample-hue)"/>
+          <use href="#berta-sample-cut" fill="url(#berta-grain-lines)" opacity=".34"/>
+          <use href="#berta-sample-cut" fill="url(#berta-sample-light)"/>
+          <use href="#berta-sample-stitch" fill="none" stroke="var(--sample-thread)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5.1 3.2"/>
+        </svg>
+        <figcaption>VeryPery</figcaption>
+      </figure>
+      <div class="berta-sample-actions" role="group" aria-label="Выбрать цвет Berta по образцу кожи" data-color-picker hidden>
+        <button type="button" data-color="0" aria-pressed="true" aria-label="Чёрный"></button>
+        <button type="button" data-color="1" aria-pressed="false" aria-label="Белый"></button>
+        <button type="button" data-color="2" aria-pressed="false" aria-label="VeryPery"></button>
+      </div>
+    </div>
   </section>
+    </div>
 
+    <div class="berta-fold">
   <section class="berta-leaf story-detail story-construction berta-closeup" id="flap" aria-labelledby="flap-title">
     <div class="detail-copy">
       <h2 id="flap-title">Под клапаном</h2>
-      <p>Приподнимите закруглённый край. Под клапаном спрятана магнитная кнопка.</p>
+      <p>Тёмная нашивка лежит у самого края клапана. Под ним — магнитная кнопка. В задний карман можно заглянуть, оставив клапан закрытым.</p>
     </div>
     <figure class="story-art">
       <span class="frame-plan berta-clasp-frame" role="img" aria-label="Эскиз крупного плана. Клапан Berta поднимается, открывая круглую магнитную кнопку." style="--frame-ratio: 3 / 2">
@@ -172,7 +204,9 @@
       <figcaption class="berta-detail-caption"><span>Клапан и магнитная кнопка</span><small>3:2 · 1200 × 800 px</small></figcaption>
     </figure>
   </section>
+    </div>
 
+    <div class="berta-fold">
   <section class="berta-leaf story-fit berta-sequence" id="carry" aria-labelledby="study-title">
     <h2 id="study-title">Две посадки</h2>
     <div class="story-fit-pair berta-diptych">
@@ -208,7 +242,7 @@
             </g>
           </svg>
         </span>
-        <figcaption><h3>На поясе</h3><p>Сумка чуть сбоку, клапан под рукой.</p><small>3:4 · <span class="berta-shot-size">1200 × 1600 px</span></small></figcaption>
+        <figcaption><h3>На поясе</h3><p>Широкий ремень собирает жакет на талии. Сумку удобно сдвинуть чуть вбок.</p><small>3:4 · <span class="berta-shot-size">1200 × 1600 px</span></small></figcaption>
       </figure>
       <figure class="berta-crossbody">
         <span class="frame-plan berta-pose" role="img" aria-label="Эскиз для съёмки. Та же модель в светлом жакете. Ремень через плечо по диагонали, Berta на груди. Вертикальный кадр 3:4." style="--frame-ratio: 3 / 4">
@@ -226,11 +260,13 @@
             </g>
           </svg>
         </span>
-        <figcaption><h3>Через плечо</h3><p>Ремень по диагонали, сумка на груди.</p><small>3:4 · <span class="berta-shot-size">1200 × 1600 px</span></small></figcaption>
+        <figcaption><h3>Через плечо</h3><p>Удлинённый ремень ложится наискосок. Задний карман остаётся у тела.</p><small>3:4 · <span class="berta-shot-size">1200 × 1600 px</span></small></figcaption>
       </figure>
     </div>
   </section>
+    </div>
 
+    <div class="berta-fold">
   <section class="berta-leaf story-portrait berta-full-look" id="city" aria-labelledby="portrait-title">
     <h2 id="portrait-title">Berta в образе</h2>
     <figure>
@@ -256,16 +292,8 @@
       <figcaption><span>В полный рост · светлый жакет</span><small>16:9 · 1920 × 1080 px</small></figcaption>
     </figure>
   </section>
-
     </div>
-    <nav class="berta-book-controls" aria-label="Листать книгу">
-      <div class="berta-book-pager">
-        <button type="button" data-book-prev aria-label="Предыдущий разворот"><span aria-hidden="true">←</span></button>
-        <span class="berta-book-status" data-book-status aria-live="polite" aria-atomic="true">Обложка</span>
-        <button type="button" data-book-next aria-label="Следующий разворот"><span aria-hidden="true">→</span></button>
-      </div>
-      <a data-book-order href="#order">К заказу <span aria-hidden="true">↓</span></a>
-    </nav>
+
   </div>
 
   <section class="layout-purchase" id="order" aria-labelledby="order-title">
@@ -331,5 +359,5 @@
 </template>
 <script src="navigation.js?v=menu-2"></script>
 <script src="details.js?v=material-note-2"></script><script src="product.js?v=complete-shades"></script>
-<script src="berta-book.js?v=binding"></script>
+<script src="berta-concertina.js?v=vertical"></script>
 </body></html>

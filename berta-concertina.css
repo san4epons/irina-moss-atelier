@@ -1,0 +1,131 @@
+/* One continuous strip of paper, from the front illustration to the full look. */
+.berta-concertina, .berta-book-bar, [data-model="berta"] > .layout-purchase {
+  width: min(100%, 64rem);
+  margin-inline: auto;
+}
+.berta-book-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem 0;
+}
+.berta-book-bar .leather-choice {flex: 0 0 9.25rem; margin: 0;}
+.berta-concertina {
+  --fold-paper: #f6f0e6;
+  --fold-ink: #322c29;
+  --fold-pad: clamp(20px, 3.8vw, 52px);
+  color: var(--fold-ink);
+}
+.berta-concertina .berta-leaf {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: var(--fold-ink);
+  background-color: var(--fold-paper);
+}
+.berta-concertina .berta-fold-cover {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  padding: clamp(12px, 2.4vw, 34px) 0;
+  background: #e3d6c9;
+}
+.berta-cover-copy {padding: 0 0 0 var(--fold-pad);}
+.berta-cover-copy .product-kind {color: #564844; font-size: .82rem;}
+.berta-cover-copy h1 {
+  margin: .02em 0 .11em -.035em;
+  color: #4a3543;
+  font: italic 400 clamp(4.6rem, 9.4vw, 8.6rem)/.98 var(--serif);
+  letter-spacing: -.075em;
+}
+.berta-cover-copy .opening-lede {max-width: 31ch; font: 400 clamp(.98rem, 1.4vw, 1.2rem)/1.48 var(--sans);}
+.berta-fold-cover .opening-art {grid-area: auto; margin: 0;}
+[data-model="berta"] .berta-fold-cover .berta-object {
+  --frame-ink: #564844;
+  --frame-ground: transparent;
+  --muted: #564844;
+  padding: 8px var(--fold-pad) 0 12px;
+  column-gap: .5rem;
+}
+[data-model="berta"] .berta-fold-cover .berta-object::before,
+[data-model="berta"] .berta-fold-cover .berta-object::after {content: none;}
+.berta-fold-cover .berta-front {height: 89%; width: 96%; left: 1%; top: -1%;}
+.berta-fold-cover .berta-front-piece {animation: none;}
+.berta-fold-cover .frame-plan-label, .berta-fold-cover .frame-plan > small {
+  font: 400 .72rem/1.35 var(--sans);
+}
+.berta-concertina .story-construction {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  gap: clamp(12px, 2.5vw, 32px);
+  align-items: center;
+  padding: 0;
+  background: #e7ded2;
+}
+.berta-concertina .story-construction .detail-copy {padding: var(--fold-pad) 0 var(--fold-pad) var(--fold-pad);}
+.berta-concertina .detail-copy p {max-width: 34ch; font-size: clamp(.97rem, 1.45vw, 1.12rem); line-height: 1.48;}
+.berta-concertina .story-construction .story-art {width: 100%; margin: 0;}
+.berta-concertina .berta-closeup .berta-clasp-frame {--frame-ground: #e7ded2; aspect-ratio: 1.8;}
+.berta-concertina .berta-detail-caption {
+  padding: 0 clamp(16px, 2vw, 30px) 14px;
+  margin: 0;
+  color: #5b5149;
+}
+.berta-concertina .berta-sequence {padding: 0; background-color: #e6d9c9;}
+.berta-concertina .berta-sequence h2,
+.berta-concertina .berta-full-look h2 {margin: 0; padding: clamp(20px, 2.3vw, 34px) var(--fold-pad) clamp(13px, 1.7vw, 24px);}
+.berta-concertina .berta-diptych {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;}
+.berta-concertina .berta-diptych figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  align-self: stretch;
+  gap: 0;
+  margin: 0;
+}
+.berta-concertina .berta-diptych .berta-waist {background-color: #e6d9c9;}
+.berta-concertina .berta-diptych .berta-crossbody {background-color: #e0dbe1;}
+.berta-concertina .berta-diptych .berta-pose {grid-area: 1 / 1; aspect-ratio: 1.34;}
+.berta-concertina .berta-pose::before, .berta-concertina .berta-pose::after,
+.berta-concertina .berta-full-look .frame-plan::before, .berta-concertina .berta-full-look .frame-plan::after {content: none;}
+.berta-concertina .berta-diptych figcaption {
+  grid-area: 2 / 1;
+  margin: 0;
+  max-width: none;
+  padding: clamp(15px, 2vw, 27px) clamp(18px, 3vw, 42px) clamp(16px, 2.4vw, 32px);
+}
+.berta-concertina .berta-diptych figcaption p {max-width: 37ch; line-height: 1.42;}
+.berta-concertina .berta-diptych figcaption small, .berta-concertina .berta-full-look figcaption {color: #5b5149;}
+.berta-concertina .berta-full-look {padding: 0; background: #e6d9c8;}
+.berta-concertina .berta-full-look h2 {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  max-width: 48%;
+  pointer-events: none;
+}
+.berta-concertina .berta-full-look figcaption {margin: 0; padding: .65rem var(--fold-pad);}
+.berta-concertina .berta-full-look .frame-plan {aspect-ratio: 16 / 9;}
+@media (max-width: 650px) {
+  .berta-concertina {--fold-pad: clamp(16px, 5vw, 25px);}
+  .berta-concertina .berta-fold-cover {grid-template-columns: 1fr; gap: .25rem; padding: 0;}
+  .berta-cover-copy {padding: 1.15rem var(--fold-pad) 0;}
+  .berta-cover-copy h1 {font-size: clamp(4.4rem, 15vw, 6.6rem); margin-block: .02em .08em;}
+  .berta-cover-copy .opening-lede {max-width: 40ch; line-height: 1.4;}
+  .berta-concertina .berta-fold-cover .berta-object {padding: 0 var(--fold-pad) .75rem;}
+  .berta-concertina .story-construction {grid-template-columns: 1fr; gap: 0;}
+  .berta-concertina .story-construction .detail-copy {padding: 1.25rem var(--fold-pad) .4rem;}
+  .berta-concertina .detail-copy p {margin-block-start: .55rem;}
+  .berta-concertina .berta-closeup .berta-clasp-frame {aspect-ratio: 1.65;}
+  .berta-concertina .berta-diptych .berta-pose {aspect-ratio: .69;}
+  .berta-concertina .berta-diptych figcaption {padding: .8rem clamp(.62rem, 3vw, 1.1rem) 1rem;}
+  .berta-concertina .berta-diptych figcaption p {font-size: .91rem; line-height: 1.4;}
+  .berta-concertina .berta-diptych figcaption h3 {font-size: clamp(1.23rem, 4.7vw, 1.7rem);}
+  .berta-concertina .berta-diptych figcaption small {font-size: .68rem;}
+  .berta-concertina .berta-full-look .frame-plan {aspect-ratio: 1.2;}
+  .berta-concertina .berta-full-look h2 {max-width: 48%; font-size: clamp(1.65rem, 6vw, 2.3rem);}
+}
