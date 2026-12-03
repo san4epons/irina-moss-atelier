@@ -9,6 +9,7 @@
   }
   register('[data-relief-scene]', '--light-pass', .87, .4);
   register('[data-flap-scene]', '--flap-open', .87, .4);
+  register('[data-outfit-scene]', '--outfit-turn', 1.02, .25);
   register('[data-bg-contour]', '--contour-progress', .93, .31);
   const grain = document.querySelector('.bg-grain-camera');
   if (grain) {

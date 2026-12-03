@@ -1,0 +1,22 @@
+/* The two portraits occupy the same 4:5 aperture as the final shoot. */
+[data-model="robbie"] .rc-sheet {
+  --frame-ink: #343e41;
+  --muted: #536061;
+  --frame-ground: #e3e5df;
+  overflow: hidden;
+  align-content: end;
+  row-gap: .17em;
+  padding: 1em 7.5% max(.65rem, 5%);
+  background-image: linear-gradient(112deg, rgb(255 254 246 / 28%), transparent 57%);
+}
+[data-model="robbie"] .rc-sheet-front {--frame-ground: #d7dfe1;}
+.rc-sheet .rc-study {
+  position: absolute;
+  inset: 3.25% 7% auto;
+  display: block;
+  width: 86%;
+  height: 71%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rc-sheet .frame-plan-label {font-size: clamp(.8rem, 4.1cqi, 1.24rem);}

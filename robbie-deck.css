@@ -1,0 +1,64 @@
+/* Both prints stay in reading order in the static version. */
+#carry[data-deck-motion] .story-fit-pair {isolation: isolate;}
+#carry[data-deck-motion] .story-fit-pair figure {position: relative;}
+#carry[data-deck-motion] .frame-plan {
+  transform-origin: 50% 40%;
+  box-shadow: 0 1px 2px rgb(27 37 40 / .11), 0 7px 17px -9px rgb(27 37 40 / .23);
+}
+#carry[data-deck-motion] .robbie-deck-stage {
+  position: sticky;
+  top: var(--deck-pin, var(--mast-height));
+  padding-block: .85rem 1rem;
+}
+#carry[data-deck-motion]::after {content: ""; display: block;}
+#carry[data-deck-motion="spread"]::after {height: clamp(16rem, 50svh, 29rem);}
+#carry[data-deck-motion="spread"] .story-fit-pair figure {
+  width: min(100%, 44svh, 26.5rem);
+  justify-self: center;
+}
+#carry[data-deck-motion="spread"] .story-fit-pair figure + figure {
+  margin-block-start: clamp(4.5rem, 9.5vw, 8.5rem);
+}
+
+/* The extra travel belongs to the page. The stage pins without capturing touch. */
+#carry[data-deck-motion="exchange"]::after {
+  height: clamp(27rem, 82svh, 47rem);
+}
+#carry[data-deck-motion="exchange"] h2 {margin-block: 0;}
+#carry[data-deck-motion="exchange"] .story-fit-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-block-start: clamp(2.4rem, 7.8svh, 4.25rem);
+}
+#carry[data-deck-motion="exchange"] figure {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  margin: 0;
+}
+#carry[data-deck-motion="exchange"] .frame-plan {width: min(74%, 44svh, 20rem);}
+#carry[data-deck-motion="exchange"] figcaption {
+  align-self: start;
+  width: min(86%, 23rem);
+  margin-block-start: clamp(1.3rem, 3.2svh, 2rem);
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #carry[data-deck-motion="exchange"] .story-fit-pair {padding-block-start: .4rem;}
+  #carry[data-deck-motion="exchange"] figure {
+    grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    grid-template-rows: auto;
+    grid-template-areas: "caption plate";
+    align-items: center;
+  }
+  #carry[data-deck-motion="exchange"] figcaption {grid-area: caption; justify-self: start; align-self: center; margin: 0; width: min(100%, 30ch);}
+  #carry[data-deck-motion="exchange"] .frame-plan {grid-area: plate; width: min(64%, 40svh, 15rem);}
+}
+@media print {
+  #carry[data-deck-motion]::after {display: none;}
+  #carry[data-deck-motion] .robbie-deck-stage {position: static;}
+  #carry[data-deck-motion] .story-fit-pair {display: flex; align-items: flex-start; gap: 1rem;}
+  #carry[data-deck-motion] .story-fit-pair figure {display: block; width: 48%; margin: 0;}
+  #carry[data-deck-motion] .story-fit-pair :is(.frame-plan,figcaption) {width: 100%; transform: none !important; opacity: 1 !important;}
+}
