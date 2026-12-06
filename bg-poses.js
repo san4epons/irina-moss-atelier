@@ -1,210 +1,152 @@
-'use strict';
-
 (() => {
-  const chapter = document.getElementById('carry');
-  const stage = chapter.querySelector('.bg-stage');
-  const viewport = stage.querySelector('.bg-window');
-  const track = stage.querySelector('.bg-track');
-  const scenes = [...track.querySelectorAll('[data-scene]')];
-  const links = [...stage.querySelectorAll('[data-scene-link]')];
-  const thread = stage.querySelector('.bg-thread-fill');
-  const profile = track.querySelector('.bg-profile-note');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = n => Math.max(0, Math.min(1, n));
-  let start = 0, travel = 0, range = 0;
-  let shown = 0, active = -1, drawn = -1;
-  let frame = 0, lastTime = 0, sideways = null, settleTimer = 0;
+  const section = document.querySelector('#carry.bg-poses');
+  if (!section || typeof window.createBGFixedArt !== 'function') return;
+  const pin = section.querySelector('.bg-fixed-pin');
+  const svg = pin.querySelector('.bg-fixed-art');
+  const stops = [...pin.querySelectorAll('[data-pose-stop]')];
+  const meter = pin.querySelector('.bg-fixed-meter');
+  const notes = [...pin.querySelectorAll('.bg-fixed-notes p')];
+  const draw = window.createBGFixedArt(svg);
+  if (typeof draw !== 'function') return;
 
-  function mark(position) {
-    if (position === drawn) return;
-    drawn = position;
-    thread.style.strokeDashoffset = String(1 - position);
-    profile.style.setProperty('--leader', clamp((position - .24) * 4.5));
-    const nearest = Math.round(position * (scenes.length - 1));
-    if (active === nearest) return;
-    active = nearest;
-    links.forEach((link, index) => {
-      if (index === nearest) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
+  const canPin = matchMedia('screen and (prefers-reduced-motion: no-preference) and (min-height: 330px)');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const oldStops = {'#bg-duga': 0, '#study-frame': 0, '#bg-turn': .5, '#portrait': 1};
+  let start = 0;
+  let travel = 0;
+  let pinHeight = 0;
+  let position = NaN;
+  let velocity = 0;
+  let active = -1;
+  let frame = 0;
+  let lastTime = 0;
+
+  function paint(value) {
+    if (value === position) return;
+    position = value;
+    draw(value);
+    meter.style.setProperty('--position', value.toFixed(5));
+    const next = value < .5 ? 0 : 1;
+    if (next === active) return;
+    active = next;
+    stops.forEach((stop, i) => {
+      if (i === next) stop.setAttribute('aria-current', 'step');
+      else stop.removeAttribute('aria-current');
     });
+    notes.forEach((note, i) => note.setAttribute('aria-hidden', String(i !== next)));
   }
 
-  function paint(x) {
-    shown = x;
-    track.style.transform = 'translate3d(' + -x + 'px, 0, 0)';
-    mark(x / range);
+  function target() {
+    // Leave a short hold at each endpoint within the same native scroll span.
+    return clamp(((window.scrollY - start) / travel - .045) / .91);
   }
 
-  function render(time) {
+  function stopFrame() {
+    cancelAnimationFrame(frame);
+    frame = lastTime = velocity = 0;
+  }
+
+  function tick(now) {
     frame = 0;
-    if (!travel || sideways) return;
-    const target = clamp((window.scrollY - start) / travel) * range;
-    const distance = target - shown;
-    // A short time-based settle bridges uneven input events at any refresh rate.
-    const delta = lastTime ? Math.min(64, time - lastTime) : 16;
-    lastTime = time;
-    if (Math.abs(distance) < .15 || window.scrollY < start || window.scrollY > start + travel) {
-      paint(target);
-      lastTime = 0;
+    if (!travel || document.hidden) return;
+    const goal = target();
+    const difference = goal - position;
+    const offscreen = window.scrollY > start + travel + pinHeight ||
+      window.scrollY + window.innerHeight < start;
+    if (offscreen || Math.abs(difference) < .0008) {
+      paint(goal);
+      lastTime = velocity = 0;
       return;
     }
-    paint(shown + distance * (1 - Math.exp(-delta / 29)));
-    frame = requestAnimationFrame(render);
+
+    // Follow a slow drag closely. A fling still gives the arm and bag time
+    // to change pose, while the page itself stays under the visitor's control.
+    const dt = (lastTime ? Math.min(32, now - lastTime) : 16) / 1000;
+    lastTime = now;
+    const wanted = Math.sign(difference) * Math.min(1.12, Math.abs(difference) * 12);
+    const acceleration = velocity * difference < 0 ? 14 : 8;
+    const change = acceleration * dt;
+    velocity += Math.max(-change, Math.min(change, wanted - velocity));
+    const step = velocity * dt;
+    paint(step * difference >= 0 && Math.abs(step) >= Math.abs(difference)
+      ? goal : clamp(position + step));
+    frame = requestAnimationFrame(tick);
   }
 
   function schedule() {
-    if (!travel || sideways || frame) return;
-    const y = window.scrollY;
-    if ((y <= start && shown === 0) || (y >= start + travel && shown === range)) return;
-    frame = requestAnimationFrame(render);
+    if (!travel || document.hidden || frame || target() === position && !velocity) return;
+    frame = requestAnimationFrame(tick);
   }
-
-  // A sideways gesture belongs to the native horizontal scroller, including
-  // its inertia. Hand the result back to the page once, at the end of the swipe.
-  function beginSideways() {
-    if (!travel || sideways) return;
-    sideways = {x: shown, y: window.scrollY};
-    // Interrupt a link's smooth vertical navigation when a new gesture starts.
-    window.scrollTo({top: sideways.y, behavior: 'instant'});
-    cancelAnimationFrame(frame);
-    frame = lastTime = 0;
-    track.style.transform = 'none';
-    viewport.scrollLeft = shown;
-  }
-
-  function finishSideways() {
-    clearTimeout(settleTimer);
-    if (!sideways) return;
-    const x = clamp(viewport.scrollLeft / range) * range;
-    const initial = sideways;
-    sideways = null;
-    viewport.scrollLeft = 0;
-    paint(x);
-    if (Math.abs(x - initial.x) > 1) {
-      const verticalDelta = window.scrollY - initial.y;
-      window.scrollTo({top: start + x / range * travel + verticalDelta, behavior: 'instant'});
-    }
-    schedule();
-  }
-
-  function settleSoon() {
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(finishSideways, 135);
-  }
-
-  let touching = false;
-  viewport.addEventListener('touchstart', event => {
-    if (event.touches.length !== 1) return;
-    touching = true;
-    clearTimeout(settleTimer);
-    beginSideways();
-  }, {passive: true});
-
-  function releaseTouch(event) {
-    touching = event.touches.length > 0;
-    if (!touching && sideways) settleSoon();
-  }
-  viewport.addEventListener('touchend', releaseTouch, {passive: true});
-  viewport.addEventListener('touchcancel', releaseTouch, {passive: true});
-  viewport.addEventListener('wheel', event => {
-    if (event.ctrlKey) return;
-    if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-      beginSideways();
-      if (sideways) settleSoon();
-    } else {
-      finishSideways();
-    }
-  }, {passive: false});
-  viewport.addEventListener('scroll', () => {
-    if (!sideways) return;
-    mark(clamp(viewport.scrollLeft / range));
-    if (!touching) settleSoon();
-  }, {passive: true});
-  viewport.addEventListener('scrollend', () => {
-    if (!touching) finishSideways();
-  }, {passive: true});
-  window.addEventListener('scroll', () => {
-    if (sideways && Math.abs(window.scrollY - sideways.y) > 1) finishSideways();
-    schedule();
-  }, {passive: true});
 
   function measure() {
-    const canPin = !reduced.matches && window.innerHeight >= 520;
-    chapter.classList.toggle('is-pinned', canPin);
-    if (canPin) {
-      const inset = parseFloat(getComputedStyle(stage).top);
-      const height = stage.getBoundingClientRect().height;
-      if (height + inset + 8 <= window.innerHeight) {
-        chapter.style.setProperty('--stage-height', height + 'px');
-        const rect = chapter.getBoundingClientRect();
-        const nextTravel = rect.height - height;
-        const nextRange = viewport.clientWidth * (scenes.length - 1);
-        const nextStart = window.scrollY + rect.top - inset;
-        // Safari's address bar can resize the visual viewport during a swipe
-        // without changing the layout or the stable-height chapter.
-        if (nextRange === range && nextTravel === travel && Math.abs(nextStart - start) < .5) return;
-        travel = nextTravel;
-        range = nextRange;
-        start = nextStart;
-        if (!sideways && travel && range) {
-          viewport.scrollLeft = 0;
-          paint(clamp((window.scrollY - start) / travel) * range);
-        }
-        return;
-      }
+    section.toggleAttribute('data-fixed-motion', canPin.matches);
+    if (!canPin.matches) {
+      stopFrame();
+      travel = 0;
+      position = NaN;
+      return;
     }
-    clearTimeout(settleTimer);
-    cancelAnimationFrame(frame);
-    frame = lastTime = travel = 0;
-    active = drawn = -1;
-    sideways = null;
-    chapter.classList.remove('is-pinned');
-    track.style.removeProperty('transform');
-    viewport.scrollLeft = 0;
-    thread.style.removeProperty('stroke-dashoffset');
-    profile.style.removeProperty('--leader');
-    links.forEach(link => link.removeAttribute('aria-current'));
+    const rect = section.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(pin).top);
+    pinHeight = pin.getBoundingClientRect().height;
+    start = window.scrollY + rect.top - inset;
+    travel = rect.height - pinHeight;
+    if (travel <= 0) return;
+    // A mobile browser toolbar can change height in the middle of a swipe.
+    // Re-measure the stationary camera without snapping the pose to its target.
+    if (!Number.isFinite(position)) paint(target());
+    schedule();
   }
 
-  function goTo(index, behavior) {
-    finishSideways();
-    viewport.scrollLeft = 0;
-    window.scrollTo({top: start + index / (scenes.length - 1) * travel, behavior});
-    if (behavior === 'instant') paint(clamp((window.scrollY - start) / travel) * range);
+  function goTo(value, instant) {
+    const top = start + travel * value;
+    window.scrollTo({top, behavior: instant ? 'instant' : 'smooth'});
+    if (instant) {
+      stopFrame();
+      paint(target());
+    } else schedule();
   }
+
   function alignFragment() {
-    const index = scenes.findIndex(scene => '#' + scene.id === location.hash);
-    if (travel && index !== -1) goTo(index, 'instant');
+    const hash = location.hash;
+    const link = stops.find(stop => stop.hash === hash);
+    const value = link ? Number(link.dataset.poseStop) : oldStops[hash];
+    if (typeof value !== 'number') return;
+    if (travel) goTo(value, true);
+    else if (!link) document.querySelector(stops[value < .5 ? 0 : 1].hash)?.scrollIntoView();
   }
 
-  links.forEach((link, index) => {
-    link.addEventListener('click', event => {
-      if (!travel || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  stops.forEach((stop, i) => {
+    stop.addEventListener('click', event => {
+      if (!travel || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      history.replaceState(history.state, '', link.hash);
-      goTo(index, 'smooth');
+      history.replaceState(history.state, '', stop.hash);
+      goTo(Number(stop.dataset.poseStop), false);
     });
-    link.addEventListener('keydown', event => {
-      const direction = {ArrowLeft: -1, ArrowRight: 1}[event.key];
-      if (!direction) return;
+    stop.addEventListener('keydown', event => {
+      const index = {ArrowLeft: 0, ArrowRight: stops.length - 1}[event.key];
+      if (!travel || index === undefined || index === i) return;
       event.preventDefault();
-      const next = links[Math.min(links.length - 1, Math.max(0, index + direction))];
-      next.focus({preventScroll: true});
-      next.click();
+      stops[index].focus({preventScroll: true});
+      stops[index].click();
     });
   });
-
+  canPin.addEventListener('change', measure);
+  window.addEventListener('scroll', schedule, {passive: true});
   window.addEventListener('resize', measure);
   window.addEventListener('hashchange', alignFragment);
   window.addEventListener('pageshow', event => {
     measure();
     if (!event.persisted) alignFragment();
   });
-  reduced.addEventListener('change', measure);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopFrame();
+    else schedule();
+  });
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(measure);
-    observer.observe(stage);
-    observer.observe(chapter.closest('article'));
+    observer.observe(pin);
+    observer.observe(section.closest('article'));
   }
   measure();
   alignFragment();
