@@ -1,21 +1,17 @@
 (() => {
   'use strict';
 
-  // Each line follows a continuous section of the matching drawing in assets/covers.
+  // Coordinates use the uncropped 5:6 portrait of each photographed piece.
   const seams = {
-    maru: ['translate(52 73) scale(1.09)', 'M182 135q11 6 13 19l11 76q1 8 6 10', '#c4b8a5'],
-    bg: ['translate(25 124) scale(1.43)', 'M48 132Q60 134 70 148C103 187 169 161 236 103', '#a28f78'],
-    kelly: ['translate(7 80) scale(1.23)', 'M103 182q12 91 47 128 21 24 49 25', '#f2dfc5'],
-    robbie: ['translate(-44 28) scale(1.82)', 'M88 190q1 14 13 16l118-6', '#bab9ac'],
-    berta: [
-      'translate(-18 143) scale(.86) matrix(1.061 .197 0 1.23 253.801 213.115)',
-      'M-79-65q-2 42 1 69 2 15 16 18l97 2q20 0 33-6 12-6 12-24l1-57',
-      '#cdbfb1'
-    ],
-    malika: ['translate(-22 100) scale(1.31)', 'M86 147q0 30 18 35l155 39q13 4 17-7', '#b6bdc9'],
-    belt: ['translate(32 123) scale(1.08)', 'M75 171q41-12 112-18', '#c3b9a5'],
-    case: ['translate(31 91) scale(1.08)', 'M238 309q-7-49-2-111 2-40 12-49', '#c5b7a7'],
-    ami: ['translate(60 130) scale(.96)', 'M61 194q-1 9 8 20l85 87', '#c2b5a2']
+    bg: ['M83 158 C93 109 123 71 157 68 C194 63 217 109 228 158', '#dfd1bd'],
+    berta: ['M62 243 Q65 247 73 248 L170 267', '#d2bd9f'],
+    robbie: ['M231 134 L229 182 Q228 202 211 207 L201 209', '#c4b8a8'],
+    maru: ['M105 162 L106 210 Q106 229 123 232 L143 232', '#b7aa96'],
+    kelly: ['M90 123 Q122 119 156 116 L208 114', '#e1cbb0'],
+    malika: ['M222 151 Q214 162 216 185 L216 259 Q216 276 204 275 L171 267', '#9cafd3'],
+    belt: ['M45 191 C92 180 145 179 198 180', '#b9aa96'],
+    case: ['M77 106 C112 100 158 115 194 129 Q222 139 228 159', '#c7b9a7'],
+    ami: ['M52 204 L207 73 Q217 63 224 66', '#bbad99']
   };
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
@@ -32,12 +28,9 @@
     overlay.setAttribute('class', 'cover-stitch');
     overlay.setAttribute('aria-hidden', 'true');
     overlay.setAttribute('focusable', 'false');
-    overlay.setAttribute('viewBox', '0 0 500 600');
-    const cover = plate.querySelector('.catalog-cover');
-    if (getComputedStyle(cover).objectFit === 'cover') overlay.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    overlay.setAttribute('viewBox', '0 0 320 384');
     const path = document.createElementNS(ns, 'path');
-    path.setAttribute('transform', seam[0]);
-    path.setAttribute('d', seam[1]);
+    path.setAttribute('d', seam[0]);
     path.setAttribute('fill', 'none');
     path.setAttribute('stroke-linecap', 'round');
     path.setAttribute('pathLength', '100');
@@ -48,19 +41,19 @@
     mask.setAttribute('maskUnits', 'userSpaceOnUse');
     mask.setAttribute('x', '0');
     mask.setAttribute('y', '0');
-    mask.setAttribute('width', '500');
-    mask.setAttribute('height', '600');
+    mask.setAttribute('width', '320');
+    mask.setAttribute('height', '384');
     const sweep = path.cloneNode();
     sweep.setAttribute('stroke', 'white');
-    sweep.setAttribute('stroke-width', '4.4');
+    sweep.setAttribute('stroke-width', '3.2');
     sweep.setAttribute('stroke-dasharray', '29 135');
     sweep.setAttribute('stroke-dashoffset', '32');
     mask.append(sweep);
 
     const thread = document.createElementNS(ns, 'g');
     thread.setAttribute('mask', 'url(#' + mask.id + ')');
-    path.setAttribute('stroke', seam[2]);
-    path.setAttribute('stroke-width', '1.9');
+    path.setAttribute('stroke', seam[1]);
+    path.setAttribute('stroke-width', '1.25');
     path.setAttribute('stroke-dasharray', '1.7 1.6');
     thread.append(path);
     overlay.append(mask, thread);

@@ -33,7 +33,13 @@
   height: 100%;
   object-fit: cover;
 }
-.tracing-result, .tracing-motion {visibility: hidden}
+.tracing-frames {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 600% 600%;
+}
+.tracing-result, .tracing-motion, .tracing-frames {visibility: hidden}
 .tracing-scroll[data-reveal="ready"] .tracing-pin {
   position: sticky;
   top: var(--mast-height);
@@ -43,22 +49,9 @@
 .tracing-anchor {position: absolute; top: var(--collection-offset); pointer-events: none}
 .tracing-scroll[data-surface="canvas"] .tracing-motion,
 .tracing-scroll[data-surface="still"] .tracing-result,
-.tracing-scroll[data-surface="wipe"] .tracing-result {visibility: visible}
-.tracing-scroll[data-surface="wipe"] .tracing-result {clip-path: var(--tracing-edge)}
-.campaign-caption {
-  position: absolute;
-  top: clamp(16px, 2.2vw, 36px);
-  left: var(--space);
-  display: inline-flex;
-  align-items: center;
-  gap: .55em;
-  font: 500 .875rem/1.35 var(--sans);
-  color: #282724;
-}
-.campaign-caption svg {width: .85em; height: .85em}
+.tracing-scroll[data-surface="frames"] .tracing-frames {visibility: visible}
 @media (max-width: 700px) and (orientation: portrait) {
   .forest-campaign {aspect-ratio: 4 / 5}
-  .campaign-caption {top: 22px; font-size: .82rem}
 }
 .forest-snow {position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .68}
 .forest-controls button[hidden] {display: none}

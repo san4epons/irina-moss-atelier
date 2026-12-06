@@ -6,6 +6,7 @@
   const sketch = scene.querySelector('.campaign-sketch img');
   const result = scene.querySelector('.tracing-result img');
   const canvas = scene.querySelector('.tracing-motion');
+  const film = scene.querySelector('.tracing-frames');
   const collection = track.querySelector('.home-selection');
   const mast = document.querySelector('.mast');
   const portrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
@@ -22,8 +23,11 @@
   let consumedOnPause = 0;
   let frame = 0;
   let previousTime = 0;
+  let velocity = 0;
   let pair = '';
   let renderer = null;
+  let atlas = null;
+  let lastCell = -1;
   let contextLost = false;
 
   function setSurface(name) {
@@ -38,28 +42,44 @@
       setSurface('still');
     } else if (renderer && !contextLost && renderer.draw(value)) {
       setSurface('canvas');
+    } else if (atlas?.complete && atlas.naturalWidth) {
+      // The 6 × 6 contact sheet is a prerender of the same hand and paper.
+      const cell = Math.round(progress * 35);
+      if (cell !== lastCell) {
+        film.style.backgroundPosition = (cell % 6) * 20 + '% ' + Math.floor(cell / 6) * 20 + '%';
+        lastCell = cell;
+      }
+      setSurface('frames');
     } else {
-      // The paper edge still follows the scroll on browsers without WebGL.
-      const edge = -30 + value * 160;
-      track.style.setProperty('--tracing-edge', 'polygon(0 0,' + (edge - 15) + '% 0,' + (edge + 15) + '% 100%,0 100%)');
-      setSurface('wipe');
+      setSurface(value >= .5 ? 'still' : 'sketch');
     }
   }
 
   function tick(now) {
     frame = 0;
     if (paused || !distance || document.hidden) return;
-    const target = Math.max(0, Math.min(1, (window.scrollY - start) / (distance * .87)));
-    // A short time-based ease softens touch momentum without taking over the scroll.
-    const dt = previousTime ? Math.min(64, now - previousTime) : 16;
-    const difference = target - progress;
-    if (Math.abs(difference) < .001 || window.scrollY > start + distance + scene.offsetHeight) {
+    const target = Math.max(0, Math.min(1, (window.scrollY - start) / (distance * .94)));
+    const remaining = target - progress;
+    const pastScene = window.scrollY >= start + distance + scene.offsetHeight;
+    if (Math.abs(remaining) < .0008 || pastScene) {
       if (progress !== target) paint(target);
       previousTime = 0;
+      velocity = 0;
       return;
     }
+
+    // Follow a slow drag closely. A flick may move the page immediately, but the
+    // pictured hand always needs time to grip, lift and leave the bag in view.
+    const dt = Math.min(32, previousTime ? now - previousTime : 16) / 1000;
     previousTime = now;
-    paint(progress + difference * (1 - Math.exp(-dt / 48)));
+    const desired = Math.sign(remaining) * Math.min(1.12, Math.abs(remaining) * 11);
+    const acceleration = velocity * remaining < 0 ? 13 : 7;
+    const maxChange = acceleration * dt;
+    velocity += Math.max(-maxChange, Math.min(maxChange, desired - velocity));
+    const step = velocity * dt;
+    const next = step * remaining >= 0 && Math.abs(step) >= Math.abs(remaining)
+      ? target : Math.max(0, Math.min(1, progress + step));
+    paint(next);
     frame = requestAnimationFrame(tick);
   }
 
@@ -76,7 +96,7 @@
   }
 
   function travel() {
-    return Math.round(Math.max(290, Math.min(660, scene.offsetHeight * .96)));
+    return Math.round(Math.max(340, Math.min(760, scene.offsetHeight * 1.17)));
   }
 
   function setDistance(next) {
@@ -116,9 +136,10 @@
     cancelAnimationFrame(frame);
     frame = 0;
     previousTime = 0;
+    velocity = 0;
     if (pair) {
       if (!paused) prepareRenderer();
-      setDistance(paused ? 0 : travel());
+      setDistance(!paused && canAnimate() ? travel() : 0);
     }
     if (paused && reduced.matches) paint(1);
     else requestPaint();
@@ -129,10 +150,34 @@
     renderer = null;
   }
 
+  function loadFilmstrip() {
+    if (atlas) return;
+    const image = new Image();
+    atlas = image;
+    image.onload = () => {
+      if (image !== atlas) return;
+      film.style.backgroundImage = 'url("' + image.src + '")';
+      lastCell = -1;
+      paint(progress);
+      if (!paused) setDistance(travel());
+    };
+    image.onerror = () => {
+      if (image !== atlas) return;
+      setDistance(0);
+      paint(1);
+    };
+    image.src = 'assets/maru-lift-frames-' + (portrait.matches ? 'phone' : 'wide') + '.jpg';
+  }
+
   function prepareRenderer() {
     if (!renderer && !contextLost && window.createTracingRenderer) {
       renderer = window.createTracingRenderer(canvas, sketch, result, portrait.matches);
     }
+    if (!renderer || contextLost) loadFilmstrip();
+  }
+
+  function canAnimate() {
+    return (renderer && !contextLost) || (atlas?.complete && atlas.naturalWidth);
   }
 
   function syncImages() {
@@ -143,11 +188,13 @@
     const sources = sketch.currentSrc + ' ' + result.currentSrc;
     if (pair === sources) return;
     pair = sources;
+    atlas = null;
+    film.style.removeProperty('background-image');
     releaseRenderer();
     if (!paused) prepareRenderer();
     paint(progress);
-    if (!paused) setDistance(travel());
-    else track.dataset.reveal = 'static';
+    if (!paused && canAnimate()) setDistance(travel());
+    else if (!distance) track.dataset.reveal = 'static';
     requestPaint();
   }
 
@@ -168,6 +215,8 @@
   for (const img of [sketch, result]) img.addEventListener('load', syncImages);
   result.addEventListener('error', () => {
     pair = '';
+    atlas = null;
+    film.style.removeProperty('background-image');
     releaseRenderer();
     setDistance(0);
     setSurface('sketch');
@@ -175,6 +224,7 @@
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     contextLost = true;
+    if (!paused && pair) loadFilmstrip();
     paint(progress);
   });
   canvas.addEventListener('webglcontextrestored', () => {

@@ -41,7 +41,7 @@ function itemCard(item) {
   cover.alt = 'Цвет кожи — ' + v.color.toLocaleLowerCase('ru');
   cover.loading = 'lazy';
   cover.decoding = 'async';
-  cover.src = 'assets/covers/' + item.id + '.svg';
+  cover.src = 'assets/covers/' + item.id + '-atelier.jpg';
   plate.append(cover);
   const label = el('div', 'label');
   label.append(el('h3', '', item.name), el('small', '', v.price));
