@@ -166,7 +166,7 @@
       setDistance(0);
       paint(1);
     };
-    image.src = 'assets/maru-lift-frames-' + (portrait.matches ? 'phone' : 'wide') + '.jpg';
+    image.src = 'assets/maru-lift-frames-' + (portrait.matches ? 'phone' : 'wide') + '.jpg?v=436fd015';
   }
 
   function prepareRenderer() {
