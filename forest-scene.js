@@ -119,6 +119,7 @@
     toggle.setAttribute('aria-pressed', String(paused));
     label.textContent = paused ? 'Продолжить' : 'Пауза';
     toggle.setAttribute('aria-label', paused ? 'Продолжить движение сцены' : 'Пауза — остановить движение сцены');
+    scene.dispatchEvent(new CustomEvent('forestmotion', {detail: {paused}}));
     runTilt(!paused && visible && !document.hidden);
     if (!visible || document.hidden) return;
     paint(0);
@@ -137,7 +138,7 @@
   });
   stage.addEventListener('keydown', event => {
     if (paused || event.target !== stage) return;
-    const offsets = {ArrowLeft:[-.4,0], ArrowRight:[.4,0], ArrowUp:[0,-.4], ArrowDown:[0,.4]};
+    const offsets = {ArrowLeft:[-.4,0], ArrowRight:[.4,0]};
     const offset = offsets[event.key];
     if (!offset) return;
     event.preventDefault();

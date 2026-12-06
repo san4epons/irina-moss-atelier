@@ -17,12 +17,34 @@
   text-decoration: none;
 }
 .forest-stage:focus-visible {outline: 2px solid #302f2c; outline-offset: -5px; z-index: 1}
-.campaign-sketch, .campaign-sketch img {display: block; width: 100%; height: 100%}
-.campaign-sketch img {
-  object-fit: cover;
-  object-position: center;
+.tracing-scroll {position: relative}
+.tracing-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
   transform: translate3d(calc(var(--forest-x) * .25), calc(var(--forest-y) * .25), 0) rotate(var(--forest-roll)) scale(1.018);
 }
+.tracing-art picture, .tracing-art img, .tracing-motion {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tracing-result, .tracing-motion {visibility: hidden}
+.tracing-scroll[data-reveal="ready"] .tracing-pin {
+  position: sticky;
+  top: var(--mast-height);
+}
+/* Pin the following collection with the image so it stays directly below it. */
+.tracing-scroll[data-reveal="ready"]::after {content: ""; display: block; height: var(--reveal-distance)}
+.tracing-anchor {position: absolute; top: var(--collection-offset); pointer-events: none}
+.tracing-scroll[data-surface="canvas"] .tracing-motion,
+.tracing-scroll[data-surface="still"] .tracing-result,
+.tracing-scroll[data-surface="wipe"] .tracing-result {visibility: visible}
+.tracing-scroll[data-surface="wipe"] .tracing-result {clip-path: var(--tracing-edge)}
 .campaign-caption {
   position: absolute;
   top: clamp(16px, 2.2vw, 36px);

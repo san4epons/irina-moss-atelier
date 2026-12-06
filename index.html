@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=footer-icons"><link rel="stylesheet" href="workshop.css?v=menu-lines">
 <link rel="stylesheet" href="catalog-covers.css?v=stitch-2">
 <link rel="stylesheet" href="selection.css?v=sliding-covers-1">
-<link rel="stylesheet" href="forest.css?v=pattern-composition">
+<link rel="stylesheet" href="forest.css?v=tracing-scroll-1">
 </head><body data-page="home" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -32,17 +32,27 @@
   <a href="shooting.html">Съёмка</a>
   <a href="#contacts">Контакты</a>
 </nav>
-<main id="main"><section class="forest-campaign" aria-labelledby="model-title">
+<main id="main">
+<div class="tracing-scroll">
+<div class="tracing-pin">
+<section class="forest-campaign" aria-labelledby="model-title">
   <h1 class="forest-sr" id="model-title">IRINA MOSS — сумка MARÙ</h1>
   <a class="forest-stage" href="model-maru.html" aria-label="От эскиза к сумке — открыть презентацию MARÙ" aria-describedby="forest-key-help">
+    <span class="tracing-art">
     <picture class="campaign-sketch">
       <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/maru-tracing-phone.jpg" width="960" height="1200">
       <img src="assets/maru-tracing-wide.jpg" srcset="assets/maru-tracing-medium.jpg 1200w, assets/maru-tracing-wide.jpg 1920w" sizes="100vw" width="1920" height="800" fetchpriority="high" alt="Рука приподнимает лист кальки. Под ним видны эскиз MARÙ и образец чёрной кожи.">
     </picture>
+    <picture class="tracing-result" aria-hidden="true">
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/maru-reveal-phone.jpg" width="960" height="1200">
+      <img src="assets/maru-reveal-wide.jpg" srcset="assets/maru-reveal-medium.jpg 1200w, assets/maru-reveal-wide.jpg 1920w" sizes="100vw" width="1920" height="800" alt="" decoding="async">
+    </picture>
+    <canvas class="tracing-motion" aria-hidden="true"></canvas>
+    </span>
     <span class="campaign-caption" aria-hidden="true">От эскиза к сумке <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span>
     <canvas class="forest-snow" aria-hidden="true"></canvas>
   </a>
-  <span class="forest-sr" id="forest-key-help">Меняйте ракурс стрелками на клавиатуре. Анимацию можно приостановить.</span>
+  <span class="forest-sr" id="forest-key-help">При прокрутке рука поднимает кальку, и на месте эскиза появляется готовая MARÙ. Движение можно приостановить.</span>
   <div class="forest-controls">
     <button class="forest-tilt" type="button" hidden>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(18 12 12)"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18.5h2"/></g><path d="M3 9a9.5 9.5 0 0 1 4-5M21 15a9.5 9.5 0 0 1-4 5"/></svg>
@@ -75,6 +85,8 @@
     </ul>
   </div>
 </section>
+</div>
+</div>
 </main>
 <footer id="contacts" class="site-footer">
   <div class="footer-columns">
@@ -119,5 +131,7 @@
 <script src="products.js?v=studio-photos"></script><script src="shop.js?v=stitch-1"></script>
 <script defer src="cover-stitch.js?v=stitch-2"></script>
 <script defer src="collection-preview.js?v=sliding-covers-1"></script>
-<script src="forest-tilt.js?v=winter-focus"></script><script src="forest-scene.js"></script>
+<script src="forest-tilt.js?v=winter-focus"></script><script src="forest-scene.js?v=tracing-scroll-1"></script>
+<script defer src="tracing-renderer.js?v=1"></script>
+<script defer src="tracing-scroll.js?v=1"></script>
 </body></html>
