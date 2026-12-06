@@ -33,6 +33,8 @@ function itemCard(item) {
   const v = item.variants[color];
   const a = el('a', 'card');
   a.href = modelDestination(item.id);
+  const plate = el('span', 'cover-plate');
+  plate.dataset.stitchCover = item.id;
   const cover = el('img', 'catalog-cover');
   cover.width = 500;
   cover.height = 600;
@@ -40,12 +42,13 @@ function itemCard(item) {
   cover.loading = 'lazy';
   cover.decoding = 'async';
   cover.src = 'assets/covers/' + item.id + '.svg';
+  plate.append(cover);
   const label = el('div', 'label');
   label.append(el('h3', '', item.name), el('small', '', v.price));
   const colors = el('div', 'shade');
   colors.setAttribute('aria-label', item.variants.map(x => x.color).join(', '));
   for (const variant of item.variants) colors.append(swatch(variant.hue));
-  a.append(cover, label, el('p', '', item.kind), colors);
+  a.append(plate, label, el('p', '', item.kind), colors);
   return a;
 }
 

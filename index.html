@@ -10,15 +10,14 @@
 <meta property="og:title" content="Irina Moss — петербургская мастерская кожаных сумок">
 <meta property="og:description" content="Петербургская мастерская Ирины Мосс и коллекция кожаных сумок.">
 <meta property="og:url" content="https://san4epons.github.io/irina-moss-atelier/">
-<meta property="og:image" content="https://san4epons.github.io/irina-moss-atelier/assets/maru-studio-share.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
-<meta property="og:image:alt" content="Чёрная сумка MARÙ на светлом подиуме">
+<meta property="og:image" content="https://san4epons.github.io/irina-moss-atelier/assets/maru-pattern-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Эскиз MARÙ на кальке с образцом чёрной кожи">
 <script src="palettes.js"></script>
 <link rel="stylesheet" href="frame-plan.css">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=compact-footer"><link rel="stylesheet" href="workshop.css?v=menu-lines">
-<link rel="stylesheet" href="catalog-covers.css?v=edition-1">
-<link rel="stylesheet" href="forest.css?v=studio-diptych-2">
-<noscript><style>#catalog .controls {display:none}</style></noscript>
+<link rel="stylesheet" href="catalog-covers.css?v=stitch-1">
+<link rel="stylesheet" href="forest.css?v=three-models">
 </head><body data-page="home" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -26,7 +25,7 @@
   <div class="mast-actions"><span data-palette-slot="site"></span></div>
 </header>
 <nav id="mobile-menu" class="mobile-menu" hidden aria-label="Основное меню">
-  <a href="#catalog">Коллекция</a>
+  <a href="#kollektsiya">Коллекция</a>
   <a href="atelier.html">Мастерская</a>
   <a href="buyers.html">Покупателям</a>
   <a href="shooting.html">Съёмка</a>
@@ -35,10 +34,10 @@
 <main id="main"><section class="forest-campaign" aria-labelledby="model-title">
   <h1 class="forest-sr" id="model-title">IRINA MOSS — сумка MARÙ</h1>
   <a class="forest-stage" href="model-maru.html" aria-label="Открыть презентацию сумки MARÙ" aria-describedby="forest-key-help">
-    <span class="campaign-sketch" aria-hidden="true"></span>
-    <span class="campaign-product">
-      <img src="assets/maru-studio.webp" width="1800" height="1200" fetchpriority="high" alt="Чёрная MARÙ на светлом подиуме. Видны фактура клапана, короткая ручка и петля длинного ремня.">
-    </span>
+    <picture class="campaign-sketch">
+      <source media="(max-width: 680px) and (orientation: portrait)" srcset="assets/maru-pattern-phone.webp" width="800" height="1000">
+      <img src="assets/maru-pattern-wide.webp" srcset="assets/maru-pattern-medium.webp 1000w, assets/maru-pattern-wide.webp 1680w" sizes="100vw" width="1680" height="946" fetchpriority="high" alt="Рука приподнимает лист кальки. Под ним видны эскиз MARÙ и образец чёрной кожи.">
+    </picture>
     <span class="campaign-caption" aria-hidden="true">MARÙ <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span>
     <canvas class="forest-snow" aria-hidden="true"></canvas>
   </a>
@@ -51,35 +50,35 @@
     <button class="forest-toggle" type="button" aria-pressed="false" hidden><span class="forest-sr forest-toggle-label">Пауза</span></button>
   </div>
 </section>
-<div id="kollektsiya">
-  <section class="catalog section" id="catalog" aria-labelledby="catalog-title">
-    <div class="catalog-head"><h2 id="catalog-title">Коллекция</h2><p aria-live="polite" id="count"></p></div>
-    <div class="controls">
-      <div aria-label="Раздел каталога" class="categories" role="group">
-        <button aria-pressed="true" data-category="Сумки">Сумки</button>
-        <button aria-pressed="false" data-category="Аксессуары">Аксессуары</button>
-      </div>
-      <label class="filter-label">Форма <select aria-label="Форма изделия" id="shape"></select></label>
-    </div>
-    <div class="grid" id="grid"></div>
-    <noscript>
-      <ul class="catalog-links">
-        <li><a href="model-bg.html">BG</a></li><li><a href="model-berta.html">Berta</a></li>
-        <li><a href="model-robbie.html">Robbie</a></li><li><a href="model-maru.html">MARÙ</a></li>
-        <li><a href="model-malika.html">Malika L</a></li><li><a href="model-kelly.html">KELLY</a></li>
-        <li><a href="model-ami.html">AMI</a></li><li><a href="model-belt.html">Ремень</a></li>
-        <li><a href="model-case.html">Косметичка</a></li>
-      </ul>
-    </noscript>
-  </section>
-</div>
+<section class="home-selection" id="kollektsiya" aria-labelledby="selection-title">
+  <div class="selection-inner">
+    <h2 id="selection-title">Коллекция</h2>
+    <ul class="selection-models">
+      <li><a class="selection-card" href="model-bg.html">
+        <span class="cover-plate" data-stitch-cover="bg"><img class="catalog-cover" src="assets/covers/bg.svg" width="500" height="600" alt=""></span>
+        <span class="selection-caption"><span class="selection-name">BG</span><span class="selection-kind">Сумка-багет</span></span>
+      </a></li>
+      <li><a class="selection-card" href="model-berta.html">
+        <span class="cover-plate" data-stitch-cover="berta"><img class="catalog-cover" src="assets/covers/berta.svg" width="500" height="600" loading="lazy" alt=""></span>
+        <span class="selection-caption"><span class="selection-name">Berta</span><span class="selection-kind">Поясная сумка</span></span>
+      </a></li>
+      <li><a class="selection-card" href="model-robbie.html">
+        <span class="cover-plate" data-stitch-cover="robbie"><img class="catalog-cover" src="assets/covers/robbie.svg" width="500" height="600" loading="lazy" alt=""></span>
+        <span class="selection-caption"><span class="selection-name">Robbie</span><span class="selection-kind">Сумка-планшет</span></span>
+      </a></li>
+    </ul>
+    <a class="selection-all" href="collection.html">Весь каталог
+      <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false"><path d="M1 8h20m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
+    </a>
+  </div>
+</section>
 </main>
 <footer id="contacts" class="site-footer">
   <div class="footer-columns">
     <nav class="footer-section" aria-labelledby="footer-brand-title">
       <h2 id="footer-brand-title">Мастерская</h2>
       <a href="./">Главная</a>
-      <a href="#catalog">Коллекция</a>
+      <a href="#kollektsiya">Коллекция</a>
       <a href="atelier.html#about">История марки</a>
       <a href="shooting.html">Съёмка</a>
     </nav>
@@ -110,7 +109,8 @@
     <fieldset class="palette-panel" aria-label="Цветовая схема сайта"></fieldset>
   </details>
 </template>
-<script src="navigation.js?v=home-catalog"></script>
-<script src="products.js?v=studio-photos"></script><script src="shop.js?v=edition-1"></script>
+<script src="navigation.js?v=selection-links"></script>
+<script src="products.js?v=studio-photos"></script><script src="shop.js?v=stitch-1"></script>
+<script defer src="cover-stitch.js?v=stitch-1"></script>
 <script src="forest-tilt.js?v=winter-focus"></script><script src="forest-scene.js"></script>
 </body></html>

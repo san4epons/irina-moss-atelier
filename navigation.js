@@ -38,7 +38,7 @@ function followLegacyLink() {
   const hash = location.hash;
   const routes = {
     '#about': 'atelier.html', '#studio': 'atelier.html', '#berta-details': 'atelier.html',
-    '#service': 'buyers.html'
+    '#service': 'buyers.html', '#accessories': 'collection.html', '#catalog': 'collection.html'
   };
   if (hash === '#masterskaya') {
     location.replace('atelier.html' + location.search + '#irina');
