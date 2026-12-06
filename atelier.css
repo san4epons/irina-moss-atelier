@@ -60,18 +60,44 @@
   padding-block: 4px;
   text-decoration: none;
 }
-.footer-section a span[aria-hidden] {margin-inline-start: .2em;}
+.site-footer :where(.footer-section, a, address, .footer-row, .footer-icon) {background: transparent;}
+.footer-section a {-webkit-tap-highlight-color: transparent;}
+.footer-section .footer-row {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: .42rem;
+  align-items: start;
+}
+.footer-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-top: .09rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.footer-hours {white-space: nowrap;}
 .footer-email {overflow-wrap: anywhere;}
 .footer-email-label {display: none;}
-.footer-section address {padding-block: 3px;}
+.footer-section address {display: grid; gap: .24rem; padding-block: 3px;}
 .footer-top {margin-top: 4px;}
-.footer-section a:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .26em;}
+.footer-section a:is(:hover, :active, :focus-visible) {text-decoration: underline; text-underline-offset: .26em;}
 .site-footer a:focus-visible {outline-color: currentColor;}
 @media (max-width: 680px) {
   .footer-columns {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px;}
   .footer-section {padding-top: 8px;}
   .footer-email-address {display: none;}
   .footer-email-label {display: inline;}
+}
+@media (max-width: 360px) {
+  .site-footer {padding-inline: 16px;}
+  .footer-columns {column-gap: 10px;}
+  .footer-section a, .footer-section address {font-size: .82rem;}
+  .footer-section .footer-row {grid-template-columns: .9rem minmax(0, 1fr); column-gap: .3rem;}
+  .footer-icon {width: .9rem; height: .9rem;}
 }
 .product-copy .service-info {display:block;width:fit-content;margin:6px 0}
 .catalog-head h1,.buyers-intro h1 {

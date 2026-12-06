@@ -10,14 +10,15 @@
 <meta property="og:title" content="Irina Moss — петербургская мастерская кожаных сумок">
 <meta property="og:description" content="Петербургская мастерская Ирины Мосс и коллекция кожаных сумок.">
 <meta property="og:url" content="https://san4epons.github.io/irina-moss-atelier/">
-<meta property="og:image" content="https://san4epons.github.io/irina-moss-atelier/assets/maru-pattern-share.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta property="og:image" content="https://san4epons.github.io/irina-moss-atelier/assets/maru-tracing-medium.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="Эскиз MARÙ на кальке с образцом чёрной кожи">
 <script src="palettes.js"></script>
 <link rel="stylesheet" href="frame-plan.css">
-<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=compact-footer"><link rel="stylesheet" href="workshop.css?v=menu-lines">
-<link rel="stylesheet" href="catalog-covers.css?v=stitch-1">
-<link rel="stylesheet" href="forest.css?v=three-models">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=footer-icons"><link rel="stylesheet" href="workshop.css?v=menu-lines">
+<link rel="stylesheet" href="catalog-covers.css?v=stitch-2">
+<link rel="stylesheet" href="selection.css?v=sliding-covers-1">
+<link rel="stylesheet" href="forest.css?v=pattern-composition">
 </head><body data-page="home" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -33,12 +34,12 @@
 </nav>
 <main id="main"><section class="forest-campaign" aria-labelledby="model-title">
   <h1 class="forest-sr" id="model-title">IRINA MOSS — сумка MARÙ</h1>
-  <a class="forest-stage" href="model-maru.html" aria-label="Открыть презентацию сумки MARÙ" aria-describedby="forest-key-help">
+  <a class="forest-stage" href="model-maru.html" aria-label="От эскиза к сумке — открыть презентацию MARÙ" aria-describedby="forest-key-help">
     <picture class="campaign-sketch">
-      <source media="(max-width: 680px) and (orientation: portrait)" srcset="assets/maru-pattern-phone.webp" width="800" height="1000">
-      <img src="assets/maru-pattern-wide.webp" srcset="assets/maru-pattern-medium.webp 1000w, assets/maru-pattern-wide.webp 1680w" sizes="100vw" width="1680" height="946" fetchpriority="high" alt="Рука приподнимает лист кальки. Под ним видны эскиз MARÙ и образец чёрной кожи.">
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/maru-tracing-phone.jpg" width="960" height="1200">
+      <img src="assets/maru-tracing-wide.jpg" srcset="assets/maru-tracing-medium.jpg 1200w, assets/maru-tracing-wide.jpg 1920w" sizes="100vw" width="1920" height="800" fetchpriority="high" alt="Рука приподнимает лист кальки. Под ним видны эскиз MARÙ и образец чёрной кожи.">
     </picture>
-    <span class="campaign-caption" aria-hidden="true">MARÙ <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span>
+    <span class="campaign-caption" aria-hidden="true">От эскиза к сумке <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span>
     <canvas class="forest-snow" aria-hidden="true"></canvas>
   </a>
   <span class="forest-sr" id="forest-key-help">Меняйте ракурс стрелками на клавиатуре. Анимацию можно приостановить.</span>
@@ -52,24 +53,26 @@
 </section>
 <section class="home-selection" id="kollektsiya" aria-labelledby="selection-title">
   <div class="selection-inner">
-    <h2 id="selection-title">Коллекция</h2>
-    <ul class="selection-models">
-      <li><a class="selection-card" href="model-bg.html">
+    <div class="selection-heading">
+      <h2 id="selection-title">Коллекция</h2>
+      <a class="selection-all" href="collection.html">Весь каталог
+        <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false"><path d="M1 8h20m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
+      </a>
+    </div>
+    <ul class="selection-models" data-featured="bg">
+      <li data-model="bg"><a class="selection-card" href="model-bg.html">
         <span class="cover-plate" data-stitch-cover="bg"><img class="catalog-cover" src="assets/covers/bg.svg" width="500" height="600" alt=""></span>
         <span class="selection-caption"><span class="selection-name">BG</span><span class="selection-kind">Сумка-багет</span></span>
       </a></li>
-      <li><a class="selection-card" href="model-berta.html">
+      <li data-model="berta"><a class="selection-card" href="model-berta.html">
         <span class="cover-plate" data-stitch-cover="berta"><img class="catalog-cover" src="assets/covers/berta.svg" width="500" height="600" loading="lazy" alt=""></span>
         <span class="selection-caption"><span class="selection-name">Berta</span><span class="selection-kind">Поясная сумка</span></span>
       </a></li>
-      <li><a class="selection-card" href="model-robbie.html">
+      <li data-model="robbie"><a class="selection-card" href="model-robbie.html">
         <span class="cover-plate" data-stitch-cover="robbie"><img class="catalog-cover" src="assets/covers/robbie.svg" width="500" height="600" loading="lazy" alt=""></span>
         <span class="selection-caption"><span class="selection-name">Robbie</span><span class="selection-kind">Сумка-планшет</span></span>
       </a></li>
     </ul>
-    <a class="selection-all" href="collection.html">Весь каталог
-      <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false"><path d="M1 8h20m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
-    </a>
   </div>
 </section>
 </main>
@@ -91,14 +94,17 @@
     </nav>
     <section class="footer-section" aria-labelledby="footer-contact-title">
       <h2 id="footer-contact-title">Контакты</h2>
-      <a href="https://t.me/irina_moss_13" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
-      <a href="tel:+79213830001">+7 921 383-00-01</a>
-      <a class="footer-email" href="mailto:irina.moss.design@yandex.ru"><span class="footer-email-address">irina.moss.design@<wbr>yandex.ru</span><span class="footer-email-label">Электронная почта</span></a>
+      <a class="footer-row" href="https://t.me/irina_moss_13" target="_blank" rel="noopener"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#telegram"></use></svg><span>Telegram</span></a>
+      <a class="footer-row" href="tel:+79213830001"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#phone"></use></svg><span>+7 921 383-00-01</span></a>
+      <a class="footer-row footer-email" href="mailto:irina.moss.design@yandex.ru"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#mail"></use></svg><span class="footer-email-address">irina.moss.design@<wbr>yandex.ru</span><span class="footer-email-label">Электронная почта</span></a>
     </section>
     <section class="footer-section" aria-labelledby="footer-visit-title">
       <h2 id="footer-visit-title">Где нас найти</h2>
-      <address>Санкт-Петербург,<br>ул. Розенштейна<br>Пн–Пт, 12:00–18:00</address>
-      <a class="footer-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+      <address>
+        <span class="footer-row"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#pin"></use></svg><span>Санкт-Петербург,<br>ул. Розенштейна</span></span>
+        <span class="footer-row"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#clock"></use></svg><span>Пн–Пт, <span class="footer-hours">12:00–18:00</span></span></span>
+      </address>
+      <a class="footer-row footer-top" href="#top"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#up"></use></svg><span>Наверх</span></a>
     </section>
   </div>
 </footer>
@@ -111,6 +117,7 @@
 </template>
 <script src="navigation.js?v=selection-links"></script>
 <script src="products.js?v=studio-photos"></script><script src="shop.js?v=stitch-1"></script>
-<script defer src="cover-stitch.js?v=stitch-1"></script>
+<script defer src="cover-stitch.js?v=stitch-2"></script>
+<script defer src="collection-preview.js?v=sliding-covers-1"></script>
 <script src="forest-tilt.js?v=winter-focus"></script><script src="forest-scene.js"></script>
 </body></html>

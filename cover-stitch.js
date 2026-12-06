@@ -20,6 +20,7 @@
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const ns = 'http://www.w3.org/2000/svg';
+  let maskId = 0;
 
   function stitch(link) {
     if (!motion.matches || !hover.matches) return;
@@ -32,27 +33,47 @@
     overlay.setAttribute('aria-hidden', 'true');
     overlay.setAttribute('focusable', 'false');
     overlay.setAttribute('viewBox', '0 0 500 600');
+    const cover = plate.querySelector('.catalog-cover');
+    if (getComputedStyle(cover).objectFit === 'cover') overlay.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     const path = document.createElementNS(ns, 'path');
     path.setAttribute('transform', seam[0]);
     path.setAttribute('d', seam[1]);
     path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', seam[2]);
-    path.setAttribute('stroke-width', '1.15');
     path.setAttribute('stroke-linecap', 'round');
     path.setAttribute('pathLength', '100');
-    path.setAttribute('stroke-dasharray', '1.2 1.3 1.2 1.3 1.2 108');
-    path.setAttribute('opacity', '0');
-    overlay.append(path);
+
+    // The light travels along the seam, while every individual stitch stays sewn in place.
+    const mask = document.createElementNS(ns, 'mask');
+    mask.id = 'cover-seam-pass-' + (++maskId);
+    mask.setAttribute('maskUnits', 'userSpaceOnUse');
+    mask.setAttribute('x', '0');
+    mask.setAttribute('y', '0');
+    mask.setAttribute('width', '500');
+    mask.setAttribute('height', '600');
+    const sweep = path.cloneNode();
+    sweep.setAttribute('stroke', 'white');
+    sweep.setAttribute('stroke-width', '4.4');
+    sweep.setAttribute('stroke-dasharray', '29 135');
+    sweep.setAttribute('stroke-dashoffset', '32');
+    mask.append(sweep);
+
+    const thread = document.createElementNS(ns, 'g');
+    thread.setAttribute('mask', 'url(#' + mask.id + ')');
+    path.setAttribute('stroke', seam[2]);
+    path.setAttribute('stroke-width', '1.9');
+    path.setAttribute('stroke-dasharray', '1.7 1.6');
+    thread.append(path);
+    overlay.append(mask, thread);
     plate.append(overlay);
 
     // Let the current pass finish, even if the pointer briefly leaves and returns.
-    const threadOpacity = plate.dataset.stitchCover === 'bg' ? .64 : .55;
-    const pass = path.animate([
-      {strokeDashoffset: '7px', opacity: 0},
-      {strokeDashoffset: '-7px', opacity: threadOpacity, offset: .16},
-      {strokeDashoffset: '-87px', opacity: threadOpacity, offset: .84},
+    const threadOpacity = plate.dataset.stitchCover === 'bg' ? .89 : .84;
+    const pass = sweep.animate([
+      {strokeDashoffset: '32px', opacity: 0},
+      {strokeDashoffset: '9px', opacity: threadOpacity, offset: .16},
+      {strokeDashoffset: '-78px', opacity: threadOpacity, offset: .84},
       {strokeDashoffset: '-100px', opacity: 0}
-    ], {duration: 1050, easing: 'ease-in-out'});
+    ], {duration: 1120, easing: 'ease-in-out'});
     pass.finished.then(() => overlay.remove(), () => overlay.remove());
   }
 

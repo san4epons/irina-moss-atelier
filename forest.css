@@ -5,7 +5,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: min(41vw, 61svh);
+  aspect-ratio: 12 / 5;
   background: #d7d2ca;
 }
 .forest-stage {
@@ -20,20 +20,24 @@
 .campaign-sketch, .campaign-sketch img {display: block; width: 100%; height: 100%}
 .campaign-sketch img {
   object-fit: cover;
-  object-position: 50% 7%;
-  transform: translate3d(calc(var(--forest-x) * .54), calc(var(--forest-y) * .54), 0) rotate(var(--forest-roll)) scale(1.035);
+  object-position: center;
+  transform: translate3d(calc(var(--forest-x) * .25), calc(var(--forest-y) * .25), 0) rotate(var(--forest-roll)) scale(1.018);
 }
 .campaign-caption {
   position: absolute;
+  top: clamp(16px, 2.2vw, 36px);
   left: var(--space);
-  bottom: clamp(18px, 2.4vw, 42px);
-  display: flex;
-  align-items: baseline;
-  gap: .45em;
-  font: 400 clamp(2.4rem, 3.9vw, 4.5rem)/1 var(--serif);
-  letter-spacing: -.055em;
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  font: 500 .875rem/1.35 var(--sans);
+  color: #282724;
 }
-.campaign-caption svg {width: .4em; height: .4em; align-self: flex-start; margin-top: .12em}
+.campaign-caption svg {width: .85em; height: .85em}
+@media (max-width: 700px) and (orientation: portrait) {
+  .forest-campaign {aspect-ratio: 4 / 5}
+  .campaign-caption {top: 22px; font-size: .82rem}
+}
 .forest-snow {position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .68}
 .forest-controls button[hidden] {display: none}
 .forest-controls {
@@ -79,52 +83,4 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.home-selection {padding: clamp(32px, 4vw, 64px) var(--space) clamp(36px, 5vw, 80px)}
-.selection-inner {max-width: 64rem; margin-inline: auto}
-.selection-models {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: clamp(14px, 1.7vw, 28px);
-  margin: clamp(18px, 2.4vw, 32px) 0;
-  padding: 0;
-  list-style: none;
-}
-.selection-card {display: block; color: var(--ink); text-decoration: none}
-.selection-card .cover-plate {display: block; position: relative; aspect-ratio: 5 / 6}
-.selection-card .catalog-cover {display: block; width: 100%; height: 100%; object-fit: contain}
-.selection-caption {display: grid; gap: .15rem; padding-top: .6rem}
-.selection-name {font: 400 clamp(1.6rem, 2.4vw, 2.65rem)/1.1 var(--serif); letter-spacing: -.035em}
-.selection-kind {font-size: .88rem; color: var(--muted)}
-.selection-all {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-  padding-block: .8rem;
-  color: var(--ink);
-  border-block: 1px solid var(--line);
-  font-size: .97rem;
-  text-decoration: none;
-}
-.selection-all:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .3em}
-@media (max-width: 680px) and (orientation: portrait) {
-  .forest-campaign {height: min(83vw, 51svh)}
-  .campaign-sketch img {object-position: center 45%}
-  .campaign-caption {top: 16px; bottom: auto; font-size: clamp(1.8rem, 6.5vw, 2.6rem)}
-}
-@media (max-width: 600px) {
-  .selection-models {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px}
-  .selection-models li:first-child {grid-column: 1 / -1}
-  .selection-models li:first-child .selection-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
-    gap: clamp(16px, 4vw, 24px);
-    align-items: center;
-  }
-  .selection-models li:first-child .selection-caption {padding-top: 0}
-  .selection-models li:first-child .selection-name {font-size: clamp(2.2rem, 8.4vw, 3rem)}
-  .selection-kind {font-size: .8rem}
 }
