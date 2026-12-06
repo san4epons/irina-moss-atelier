@@ -4,14 +4,18 @@
   const pin = section.querySelector('.bg-fixed-pin');
   const svg = pin.querySelector('.bg-fixed-art');
   const stops = [...pin.querySelectorAll('[data-pose-stop]')];
-  const meter = pin.querySelector('.bg-fixed-meter');
+  const positions = stops.map(stop => Number(stop.dataset.poseStop));
+  const meters = [...pin.querySelectorAll('.bg-fixed-meter')];
   const notes = [...pin.querySelectorAll('.bg-fixed-notes p')];
   const draw = window.createBGFixedArt(svg);
   if (typeof draw !== 'function') return;
 
   const canPin = matchMedia('screen and (prefers-reduced-motion: no-preference) and (min-height: 330px)');
   const clamp = value => Math.max(0, Math.min(1, value));
-  const oldStops = {'#bg-duga': 0, '#study-frame': 0, '#bg-turn': .5, '#portrait': 1};
+  const oldStops = {'#bg-duga': 0, '#study-frame': 0, '#portrait': 1};
+  const turn = positions[1];
+  const endHold = .045;
+  const motionSpan = 1 - 2 * endHold;
   let start = 0;
   let travel = 0;
   let pinHeight = 0;
@@ -25,8 +29,12 @@
     if (value === position) return;
     position = value;
     draw(value);
-    meter.style.setProperty('--position', value.toFixed(5));
-    const next = value < .5 ? 0 : 1;
+    meters.forEach((meter, i) => {
+      const along = clamp((value - positions[i]) / (positions[i + 1] - positions[i]));
+      meter.style.setProperty('--position', along.toFixed(4));
+    });
+    const next = positions.reduce((nearest, stop, i) =>
+      Math.abs(value - stop) < Math.abs(value - positions[nearest]) ? i : nearest, 0);
     if (next === active) return;
     active = next;
     stops.forEach((stop, i) => {
@@ -38,7 +46,9 @@
 
   function target() {
     // Leave a short hold at each endpoint within the same native scroll span.
-    return clamp(((window.scrollY - start) / travel - .045) / .91);
+    const value = clamp(((window.scrollY - start) / travel - endHold) / motionSpan);
+    // Browsers round anchor scroll positions to the nearest CSS pixel.
+    return positions.find(stop => Math.abs(stop - value) * travel * motionSpan <= .75) ?? value;
   }
 
   function stopFrame() {
@@ -63,7 +73,11 @@
     // to change pose, while the page itself stays under the visitor's control.
     const dt = (lastTime ? Math.min(32, now - lastTime) : 16) / 1000;
     lastTime = now;
-    const wanted = Math.sign(difference) * Math.min(1.12, Math.abs(difference) * 12);
+    // Slow the gesture while the side panel is visible. The final movement
+    // to the hip can then regain speed, in either scroll direction.
+    const blend = clamp((Math.abs(position - turn) - .07) / .14);
+    const speedLimit = .34 + .8 * blend * blend * (3 - 2 * blend);
+    const wanted = Math.sign(difference) * Math.min(speedLimit, Math.abs(difference) * 12);
     const acceleration = velocity * difference < 0 ? 14 : 8;
     const change = acceleration * dt;
     velocity += Math.max(-change, Math.min(change, wanted - velocity));
@@ -99,7 +113,8 @@
   }
 
   function goTo(value, instant) {
-    const top = start + travel * value;
+    const fraction = value > 0 && value < 1 ? endHold + motionSpan * value : value;
+    const top = start + travel * fraction;
     window.scrollTo({top, behavior: instant ? 'instant' : 'smooth'});
     if (instant) {
       stopFrame();
@@ -109,11 +124,15 @@
 
   function alignFragment() {
     const hash = location.hash;
+    if (hash === '#carry') {
+      if (travel) goTo(0, true);
+      return;
+    }
     const link = stops.find(stop => stop.hash === hash);
     const value = link ? Number(link.dataset.poseStop) : oldStops[hash];
     if (typeof value !== 'number') return;
     if (travel) goTo(value, true);
-    else if (!link) document.querySelector(stops[value < .5 ? 0 : 1].hash)?.scrollIntoView();
+    else if (!link) document.querySelector(stops[positions.indexOf(value)].hash)?.scrollIntoView();
   }
 
   stops.forEach((stop, i) => {
@@ -124,8 +143,9 @@
       goTo(Number(stop.dataset.poseStop), false);
     });
     stop.addEventListener('keydown', event => {
-      const index = {ArrowLeft: 0, ArrowRight: stops.length - 1}[event.key];
-      if (!travel || index === undefined || index === i) return;
+      const last = stops.length - 1;
+      const index = {ArrowLeft: Math.max(0, i - 1), ArrowRight: Math.min(last, i + 1), Home: 0, End: last}[event.key];
+      if (!travel || index === undefined) return;
       event.preventDefault();
       stops[index].focus({preventScroll: true});
       stops[index].click();
