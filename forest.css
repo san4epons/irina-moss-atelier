@@ -47,7 +47,7 @@
   font: 400 clamp(2.4rem, 3.9vw, 4.5rem)/1 var(--serif);
   letter-spacing: -.055em;
 }
-.campaign-caption span {font: 400 .4em/1 var(--sans); align-self: flex-start; margin-top: .2em}
+.campaign-caption svg {width: .4em; height: .4em; align-self: flex-start; margin-top: .12em}
 .forest-snow {position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .68}
 .forest-controls button[hidden] {display: none}
 .forest-controls {
