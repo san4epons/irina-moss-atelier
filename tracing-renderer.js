@@ -58,6 +58,16 @@
     return canvas;
   }
 
+  // Along this diagonal the image of the flat sheet stays precisely registered.
+  // Distances on the turned side are measured along the arc of a cylinder.
+  const foldGeometry = `
+    float foldDistance(vec2 p) {
+      bool phone = grip.y > .44;
+      float amount = mix(t, smoothstep(0.,1.,t), .49);
+      float line = mix(phone ? .87 : .92, phone ? -.40 : -.53, amount);
+      return p.y + (phone ? .79 : 1.20)*(p.x-grip.x) - line;
+    }`;
+
   const vertex = `
     precision mediump float;
     precision mediump int;
@@ -68,30 +78,35 @@
     uniform int layer;
     uniform bool shadow;
     varying vec2 uv;
-    varying float curvature;
+    varying float turn;
+    varying float height;
+    ${foldGeometry}
+    vec2 fold(vec2 p, out float a, out float h) {
+      bool phone = grip.y > .44;
+      float s = max(0.,foldDistance(p));
+      float radius = phone ? .077 : .096;
+      float bentArc = min(s/radius, 2.51);
+      float tail = s-radius*bentArc;
+      float along = radius*sin(bentArc) + tail*cos(bentArc);
+      float raised = radius*(1.-cos(bentArc)) + tail*sin(bentArc);
+      // The photograph already has a pinched corner. First lift that corner,
+      // then let the rolling crease take its weight. The rest stays anchored.
+      float local = smoothstep(grip.x-(phone ? .24 : .13), grip.x, p.x);
+      local *= 1.-smoothstep(.075,.43,abs(p.y-grip.y));
+      float pickup = .097*smoothstep(0.,.35,t)*local;
+      float start = smoothstep(0.,.10,t);
+      a = bentArc*start;
+      h = raised*start + pickup;
+      vec2 direction = phone ? vec2(.060,.953) : vec2(.031,.963);
+      return direction*((along-s)*start) + vec2(.012,-.69)*h;
+    }
     void main() {
       uv = mix(region.xy, region.zw, point);
       vec2 pos = uv;
-      float lift = smoothstep(0., .35, t);
-      float drawAcross = smoothstep(.18, .98, t);
-      vec2 pickup = vec2(.020,-.100) * lift;
-      vec2 carry = vec2(.84,-.16) * drawAcross;
-      curvature = 0.;
-      if (layer == 1) {
-        // Only the pinched corner lifts at first. The body of this one sheet
-        // follows later and stays stiff enough for its drawn lines to read.
-        float nearPinch = smoothstep(grip.x-.19, grip.x, uv.x);
-        float takeUp = smoothstep(.26, .63, t);
-        float bend = mix(nearPinch, 1., takeUp);
-        pos += pickup * bend + carry;
-        curvature = sin(3.14159 * nearPinch) * lift * (1.-.7*takeUp);
-        pos.y -= .017 * curvature;
-        pos.y -= (uv.y-grip.y) * nearPinch * .11 * lift;
-      } else if (layer == 2) {
-        // One rigid translation preserves joints and fingertip contact.
-        pos += pickup + carry;
-      }
-      if (shadow) pos += (layer == 1 ? vec2(-.002,.013) : vec2(.009,.058)) * lift;
+      turn = 0.; height = 0.;
+      if (layer == 1) pos += fold(uv,turn,height);
+      if (layer == 2) pos += fold(grip,turn,height);
+      if (shadow) pos += vec2(.022,.20)*height;
       gl_Position = vec4(pos.x * 2. - 1., 1. - pos.y * 2., 0., 1.);
     }`;
 
@@ -106,7 +121,9 @@
     uniform int layer;
     uniform bool shadow;
     varying vec2 uv;
-    varying float curvature;
+    varying float turn;
+    varying float height;
+    ${foldGeometry}
     void main() {
       vec3 source = texture2D(sketch, uv).rgb;
       if (layer == 0 && t <= 0.) {gl_FragColor = vec4(source, 1.); return;}
@@ -115,71 +132,61 @@
       float topLeaf = smoothstep(.38, 1., mask.r);
       float stack = smoothstep(0., .37, mask.r);
       bool phone = grip.y > .44;
-      vec3 productPlate = texture2D(finished, uv).rgb;
-      float lift = smoothstep(0., .35, t);
-      // Blank fibres from the same sheet replace areas hidden by the hand or
-      // the sample. The deeper sheets and their individual edges stay put.
       vec2 fibreAt = (phone ? vec2(.245,.286) : vec2(.437,.175))
-                   + vec2(.038,.037) * (uv - grip);
-      vec3 fibre = texture2D(sketch, fibreAt).rgb;
+                   + vec2(.044,.045) * (uv - grip);
+      vec3 fibre = texture2D(sketch,fibreAt).rgb;
       if (layer == 0) {
-        // A single replacement plate comes in beneath the turning sheet.
-        // Pull the rigid hand away over bare stone, rather than borrowing a
-        // patch of finished bag from the position of its old cast shadow.
-        float change = smoothstep(.20,.43,t);
+        vec3 productPlate = texture2D(finished, uv).rgb;
+        // Clear only the old hand and its shadow. The photographed light on the
+        // table around it remains until the same moving crease crosses it.
         float clearArm = smoothstep(grip.x-.035,grip.x+.055,uv.x)
                        * smoothstep(grip.y-.13,grip.y+.025,uv.y)
                        * (1.-smoothstep(grip.y+.25,grip.y+.38,uv.y));
         float clearDeskX = phone ? .86 : .715;
         float safeWidth = 1.-clearDeskX;
         float reflected = safeWidth - abs(mod(abs(uv.x-clearDeskX), 2.*safeWidth)-safeWidth);
-        vec2 tableUV = vec2(clearDeskX+reflected, uv.y);
-        vec3 bareDesk = texture2D(finished, tableUV).rgb;
-        float clearing = max(mask.g,clearArm*smoothstep(0.,.16,t));
+        vec3 bareDesk = texture2D(finished,vec2(clearDeskX+reflected,uv.y)).rgb;
+        float clearing = max(mask.g,clearArm*smoothstep(0.,.19,t));
         vec3 base = mix(source,bareDesk,clearing);
-        // Keep all the lower sheets registered as a single piece, including
-        // the photographed thickness at the edge. Their faces and edges yield
-        // together to the clean desk; no detached strips can remain.
-        vec3 support = mix(source, fibre, topLeaf);
-        base = mix(base, support, stack);
-        base = mix(base, productPlate, change);
-        base = mix(base, source, mask.b*(1.-smoothstep(.24,.43,t)));
+        base = mix(base,mix(source,fibre,topLeaf),stack);
+        base = mix(base,source,mask.b);
+        // The real product is revealed in spatial order, following the fold.
+        // A softer edge outside the sheet preserves the gradation on the stone.
+        float d = foldDistance(uv);
+        float feather = mix(.13,.036,stack);
+        float show = smoothstep(-feather,feather,d)*smoothstep(.035,.22,t);
+        show = max(show,smoothstep(.70,.96,t));
+        base = mix(base,productPlate,show);
         gl_FragColor = vec4(base, 1.); return;
       }
       float coverage = layer == 1 ? topLeaf : mask.g;
       if (shadow) {
-        float blur = layer == 1 ? .003 : .012;
-        float spread = layer == 1 ? .16 : .11;
-        // A feathered cast shadow keeps the moving layers in contact with the desk.
+        float blur = layer == 1 ? .006 : .012;
         vec2 stepUV = blur * vec2(phone ? 1. : .45, phone ? .80 : 1.);
         vec3 a = texture2D(matte,uv+stepUV).rgb + texture2D(matte,uv-stepUV).rgb;
         vec3 b = texture2D(matte,uv+vec2(stepUV.x,-stepUV.y)).rgb
                + texture2D(matte,uv+vec2(-stepUV.x,stepUV.y)).rgb;
         float soft = layer == 1 ? smoothstep(.38,1.,(a.r+b.r)*.25) : (a.g+b.g)*.25;
-        gl_FragColor = vec4(.19,.15,.105,mix(soft,coverage,.34)*spread*lift);
+        float density = layer == 1 ? .22 : .115;
+        gl_FragColor = vec4(.19,.15,.105,mix(soft,coverage,.30)*density*smoothstep(.005,.15,height));
         return;
       }
       if (coverage < .001) discard;
       if (layer == 1) {
-        // The small dark sample rests on the table. As the paper turns,
-        // its underside covers it before the product is seen at the edge.
-        float leaveSample = smoothstep(.09,.30,t);
         float edgeX = phone ? mix(.391,.356,smoothstep(.446,.690,uv.y))
                             : mix(.492,.476,smoothstep(.393,.729,uv.y));
-        float distanceFromEdge = max(0., uv.x-edgeX);
-        vec2 adjacent = vec2(edgeX-.021-.22*distanceFromEdge,uv.y);
-        vec3 vellum = texture2D(sketch, adjacent).rgb * (1.-.58*distanceFromEdge);
-        source = mix(source,vellum,mask.b);
+        float distanceFromEdge = max(0.,uv.x-edgeX);
+        vec3 vellum = texture2D(sketch,vec2(edgeX-.021-.22*distanceFromEdge,uv.y)).rgb;
+        source = mix(source,vellum*(1.-.58*distanceFromEdge),mask.b);
         source = mix(source,fibre,mask.g);
-        // A paper surface changes from the pinched face to the pale reverse.
-        // This is a material colour change on the moving sheet, not a dissolve
-        // between two bag silhouettes. The geometry underneath stays opaque.
-        float reverseSide = smoothstep(.15,.55,t);
-        source = mix(source,fibre * (.93 + .07*uv.y),.62*reverseSide);
-        source *= 1. + .085 * curvature;
-        coverage *= (1.-mask.b*(1.-leaveSample));
+        // The underside picks up a little graphite through the vellum. Its
+        // darker flank, grazing highlight and cast shadow all follow the arc.
+        float back = smoothstep(.60,1.63,turn);
+        source = mix(source,fibre*vec3(1.,.983,.953),back*.96);
+        source *= 1. + .115*sin(turn*2.) - .115*smoothstep(.62,2.40,turn);
+        coverage *= 1.-mask.b*(1.-smoothstep(.01,.095,height));
       }
-      gl_FragColor = vec4(source, coverage);
+      gl_FragColor = vec4(source,coverage);
     }`;
 
   function compile(gl, kind, source) {
@@ -232,7 +239,7 @@
       ['region','grip','t','layer','shadow','sketch','finished','matte'].map(name => [name,gl.getUniformLocation(program,name)])
     );
     const plate = portrait ? plates.phone : plates.wide;
-    const geometry = mesh(48, 28);
+    const geometry = mesh(64, 56);
     function buffer(target, data) {
       const value = gl.createBuffer();
       buffers.push(value);

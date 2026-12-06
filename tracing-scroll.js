@@ -20,6 +20,7 @@
   let progress = paused ? 1 : 0;
   let distance = 0;
   let start = 0;
+  let sceneHeight = 0;
   let consumedOnPause = 0;
   let frame = 0;
   let previousTime = 0;
@@ -60,7 +61,7 @@
     if (paused || !distance || document.hidden) return;
     const target = Math.max(0, Math.min(1, (window.scrollY - start) / (distance * .94)));
     const remaining = target - progress;
-    const pastScene = window.scrollY >= start + distance + scene.offsetHeight;
+    const pastScene = window.scrollY >= start + distance + sceneHeight;
     if (Math.abs(remaining) < .0008 || pastScene) {
       if (progress !== target) paint(target);
       previousTime = 0;
@@ -72,7 +73,7 @@
     // pictured hand always needs time to grip, lift and leave the bag in view.
     const dt = Math.min(32, previousTime ? now - previousTime : 16) / 1000;
     previousTime = now;
-    const desired = Math.sign(remaining) * Math.min(1.12, Math.abs(remaining) * 11);
+    const desired = Math.sign(remaining) * Math.min(.92, Math.abs(remaining) * 10);
     const acceleration = velocity * remaining < 0 ? 13 : 7;
     const maxChange = acceleration * dt;
     velocity += Math.max(-maxChange, Math.min(maxChange, desired - velocity));
@@ -88,10 +89,11 @@
   }
 
   function measure() {
+    sceneHeight = scene.offsetHeight;
     start = window.scrollY + track.getBoundingClientRect().top - mast.offsetHeight;
     if (distance) {
       track.style.setProperty('--reveal-distance', distance + 'px');
-      track.style.setProperty('--collection-offset', scene.offsetHeight + distance + 'px');
+      track.style.setProperty('--collection-offset', sceneHeight + distance + 'px');
     }
   }
 
@@ -166,7 +168,7 @@
       setDistance(0);
       paint(1);
     };
-    image.src = 'assets/maru-lift-frames-' + (portrait.matches ? 'phone' : 'wide') + '.jpg?v=436fd015';
+    image.src = 'assets/maru-lift-frames-' + (portrait.matches ? 'phone' : 'wide') + '.jpg?v=corner-fold-1';
   }
 
   function prepareRenderer() {

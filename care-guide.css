@@ -1,0 +1,86 @@
+.buyers-articles #care {
+  container: care-guide / inline-size;
+  padding-bottom: 0;
+}
+.care-steps {
+  display: grid;
+  gap: 1.1rem;
+  margin: clamp(20px, 3vw, 36px) 0 0;
+}
+.care-step {
+  display: grid;
+  grid-template-columns: minmax(110px, .82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 26px);
+  margin: 0;
+}
+.care-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #d3c7b9;
+}
+.care-photo img, .care-photo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--care-focus, 44%);
+}
+.care-photo video {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.care-photo video[data-playing] {visibility: visible}
+.care-step:last-child {--care-focus: 62%}
+.care-step h3 {
+  margin-bottom: .45rem;
+  color: var(--ink);
+  font: 400 clamp(1.33rem, 2vw, 1.65rem)/1.14 var(--serif);
+  letter-spacing: -.025em;
+}
+.buyers-articles .care-step p {
+  margin: 0;
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.47;
+  text-wrap: pretty;
+}
+.care-replay {
+  position: absolute;
+  inset: auto .2rem .2rem auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #242323;
+}
+.care-replay svg {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 50%;
+  background: rgb(254 251 245 / 90%);
+}
+.care-replay:focus-visible {outline-offset: -2px; outline-color: #fff}
+.care-source {margin-top: 1rem}
+@container care-guide (min-width: 39rem) {
+  .care-steps {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.3vw, 21px)}
+  .care-step {display: block}
+  .care-photo {aspect-ratio: 3 / 4}
+  .care-step figcaption {padding-top: .9rem}
+  .care-step h3 {font-size: clamp(1.4rem, 1.8vw, 1.65rem)}
+}
+@container care-guide (max-width: 21rem) {
+  .care-step {grid-template-columns: minmax(90px, .64fr) minmax(0, 1fr); gap: 12px}
+  .care-step p {font-size: .89rem}
+  .care-photo {aspect-ratio: 2 / 3}
+}
+@media (prefers-reduced-motion: reduce), print {
+  .care-photo video, .care-replay {display: none}
+}
+.care-replay[data-mode="play"] .care-again-icon,
+.care-replay:not([data-mode="play"]) .care-start-icon {display: none}

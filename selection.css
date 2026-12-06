@@ -76,12 +76,37 @@
   .selection-caption {min-height: var(--caption-size)}
 }
 @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
-  .selection-models {transition: grid-template-columns 230ms cubic-bezier(.22,.72,.28,1)}
-  .selection-models[data-featured="berta"] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  /* All three portraits keep their full-resolution plate. Only their painted
+     positions and scales move, so the grid and the following footer stay still. */
+  .selection-models[data-cover-motion] {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+    overflow-clip-margin: 6px;
   }
-  .selection-models[data-featured="robbie"] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
+  .selection-models[data-cover-motion]::before {display: none}
+  .selection-models[data-cover-motion] > li {
+    position: relative;
+    grid-area: 1 / 1;
+    justify-self: start;
+    width: calc((100% - var(--cover-gap) - var(--cover-gap)) * 1.6 / 3.6);
+    pointer-events: none;
+  }
+  .selection-models[data-cover-motion] > li:nth-child(2) {left: var(--cover-gap)}
+  .selection-models[data-cover-motion] > li:nth-child(3) {left: calc(2 * var(--cover-gap))}
+  .selection-models[data-cover-motion] .selection-card {width: 62.5%}
+  .selection-models[data-cover-motion] .cover-plate {
+    width: 160%;
+    pointer-events: auto;
+    transform-origin: left bottom;
+    will-change: transform;
+  }
+  .selection-models[data-cover-motion] > li[data-expanded] .selection-card,
+  .selection-models[data-cover-motion] > li[data-expanded] .cover-plate {width: 100%}
+  .selection-models[data-cover-motion] .selection-caption {width: fit-content; pointer-events: auto}
+  .selection-models[data-cover-motion] .selection-card:focus-visible {outline: 0}
+  .selection-models[data-cover-motion] .selection-card:focus-visible .cover-plate {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 }
 @media (max-width: 640px) {

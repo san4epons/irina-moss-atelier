@@ -27,51 +27,52 @@
 }
 .journey-button:hover {background:var(--accent);color:var(--on-accent)}
 .site-footer {
-  padding: clamp(18px, 2.2vw, 32px) var(--space);
+  padding: clamp(24px, 3.2vw, 46px) var(--space);
   --footer-rule: color-mix(in srgb, currentColor 32%, transparent);
 }
 .footer-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.25fr 1fr;
-  gap: 20px clamp(20px, 4vw, 66px);
-  max-width: 76rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 6vw, 88px);
+  max-width: 64rem;
   margin-inline: auto;
 }
 .footer-section {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   border-top: 1px solid var(--footer-rule);
-  padding-top: 12px;
+  padding-top: clamp(12px, 1.3vw, 20px);
 }
 .footer-section h2 {
-  margin: 0 0 7px;
-  font: 400 clamp(1.1rem, 1.4vw, 1.35rem)/1.12 var(--serif);
-  letter-spacing: -.018em;
+  margin: 0 0 .55rem;
+  font: 400 clamp(1.25rem, 1.85vw, 1.6rem)/1.15 var(--serif);
+  letter-spacing: -.02em;
 }
-.footer-section a, .footer-section address {
-  max-width: 100%;
-  font: 400 .86rem/1.4 var(--sans);
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: .8rem;
+  align-items: start;
+  justify-items: start;
 }
 .footer-section a {
-  display: block;
-  min-height: 26px;
-  padding-block: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  max-width: 100%;
+  min-height: 36px;
+  padding-block: .28rem;
+  background: transparent;
+  font: 400 .9rem/1.35 var(--sans);
   text-decoration: none;
+  text-underline-offset: .26em;
 }
-.site-footer :where(.footer-section, a, address, .footer-row, .footer-icon) {background: transparent;}
-.footer-section a {-webkit-tap-highlight-color: transparent;}
-.footer-section .footer-row {
-  display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  column-gap: .42rem;
-  align-items: start;
-}
+.footer-contact-links {grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr);}
+.footer-email {grid-column: 1 / -1; overflow-wrap: anywhere;}
+.footer-email-label {display: none;}
 .footer-icon {
   width: 1rem;
   height: 1rem;
-  margin-top: .09rem;
+  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -79,25 +80,19 @@
   stroke-linejoin: round;
   pointer-events: none;
 }
-.footer-hours {white-space: nowrap;}
-.footer-email {overflow-wrap: anywhere;}
-.footer-email-label {display: none;}
-.footer-section address {display: grid; gap: .24rem; padding-block: 3px;}
-.footer-top {margin-top: 4px;}
-.footer-section a:is(:hover, :active, :focus-visible) {text-decoration: underline; text-underline-offset: .26em;}
+.footer-section a:is(:hover, :focus-visible) {text-decoration: underline;}
 .site-footer a:focus-visible {outline-color: currentColor;}
-@media (max-width: 680px) {
-  .footer-columns {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px;}
-  .footer-section {padding-top: 8px;}
+@media (max-width: 700px) {
+  .footer-columns {gap: clamp(12px, 4vw, 24px);}
+  .footer-links {grid-template-columns: 1fr;}
+  .footer-section a {min-height: 40px;}
   .footer-email-address {display: none;}
   .footer-email-label {display: inline;}
 }
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .site-footer {padding-inline: 16px;}
-  .footer-columns {column-gap: 10px;}
-  .footer-section a, .footer-section address {font-size: .82rem;}
-  .footer-section .footer-row {grid-template-columns: .9rem minmax(0, 1fr); column-gap: .3rem;}
-  .footer-icon {width: .9rem; height: .9rem;}
+  .footer-section a {font-size: .84rem; gap: .32rem;}
+  .footer-icon {width: .88rem; height: .88rem;}
 }
 .product-copy .service-info {display:block;width:fit-content;margin:6px 0}
 .catalog-head h1,.buyers-intro h1 {

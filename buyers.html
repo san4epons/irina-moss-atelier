@@ -13,7 +13,9 @@
 <script src="palettes.js"></script>
 <script src="frame-plan.js"></script>
 <link rel="stylesheet" href="frame-plan.css">
-<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=footer-icons"><link rel="stylesheet" href="workshop.css?v=menu-lines">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=footer-service-1"><link rel="stylesheet" href="workshop.css?v=menu-lines">
+<link rel="stylesheet" href="care-guide.css">
+<script src="care-guide.js" defer></script>
 </head><body data-page="buyers" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -42,40 +44,63 @@
     <a class="text-link" href="https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D1%83%20%D0%BA%D1%83%D1%80%D1%8C%D0%B5%D1%80%D0%BE%D0%BC.%20%D0%9C%D0%BE%D0%B9%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%E2%80%94%20">Уточнить доставку <span aria-hidden="true">↗</span></a></section>
     <section id="pickup"><h2>Самовывоз</h2><p>Заказ можно получить в пункте выдачи СДЭК. Выберите удобный пункт и пришлите его адрес мастерской, чтобы согласовать отправку.</p>
     <div class="buyer-links"><a class="text-link" href="https://www.cdek.ru/ru/offices/" target="_blank" rel="noopener">Выбрать пункт СДЭК <span aria-hidden="true">↗</span></a><a class="text-link" href="https://t.me/irina_moss_13?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%B2%20%D0%BF%D1%83%D0%BD%D0%BA%D1%82%D0%B5%20%D0%A1%D0%94%D0%AD%D0%9A.%20%D0%90%D0%B4%D1%80%D0%B5%D1%81%20%D0%BF%D1%83%D0%BD%D0%BA%D1%82%D0%B0%20%E2%80%94%20">Согласовать самовывоз <span aria-hidden="true">↗</span></a></div></section>
-    <section id="care"><h2>Уход за кожей</h2><p>Снимайте пыль мягкой слегка влажной тканью. Если сумка промокла, дайте ей высохнуть при комнатной температуре. Чтобы сохранить форму, наполните её мягкой бумагой и храните в пыльнике.</p>
-    <a class="text-link" href="https://irinamoss.ru/care" target="_blank" rel="noopener">Памятка мастерской <span aria-hidden="true">↗</span></a></section>
+    <section id="care" aria-labelledby="care-title">
+      <h2 id="care-title">Уход за кожей</h2>
+      <div class="care-steps">
+        <figure class="care-step">
+          <div class="care-photo" data-motion="assets/care/cloth.mp4">
+            <img src="assets/care/cloth.jpg" width="512" height="800" loading="lazy" decoding="async" alt="Мягкая хлопковая ткань скользит по кожаному клапану.">
+            <video muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="care-replay" hidden aria-label="Повторить движение ткани">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="care-again-icon" d="M4.6 7.5a6.1 6.1 0 1 1-.2 4.8M4.4 3.9v4h4"/><path class="care-start-icon" d="M6.3 3.8 15 10l-8.7 6.2z"/></svg>
+            </button>
+          </div>
+          <figcaption><h3>После прогулки</h3><p>Снимите пыль с гладкой кожи мягкой тканью. Если нужно, слегка смочите её чистой водой и хорошо отожмите.</p></figcaption>
+        </figure>
+        <figure class="care-step">
+          <div class="care-photo" data-motion="assets/care/rain.mp4">
+            <img src="assets/care/rain.jpg" width="512" height="800" loading="lazy" decoding="async" alt="Край сухой ткани промокает каплю на коже.">
+            <video muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="care-replay" hidden aria-label="Повторить промакивание кожи">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="care-again-icon" d="M4.6 7.5a6.1 6.1 0 1 1-.2 4.8M4.4 3.9v4h4"/><path class="care-start-icon" d="M6.3 3.8 15 10l-8.7 6.2z"/></svg>
+            </button>
+          </div>
+          <figcaption><h3>После дождя</h3><p>Промокните капли сухой тканью без ворса. Оставьте сумку сохнуть при комнатной температуре, вдали от батареи и прямого солнца.</p></figcaption>
+        </figure>
+        <figure class="care-step">
+          <div class="care-photo" data-motion="assets/care/dustbag.mp4">
+            <img src="assets/care/dustbag.jpg" width="512" height="800" loading="lazy" decoding="async" alt="Сумку за короткую ручку опускают в льняной пыльник.">
+            <video muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="care-replay" hidden aria-label="Повторить укладку в пыльник">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="care-again-icon" d="M4.6 7.5a6.1 6.1 0 1 1-.2 4.8M4.4 3.9v4h4"/><path class="care-start-icon" d="M6.3 3.8 15 10l-8.7 6.2z"/></svg>
+            </button>
+          </div>
+          <figcaption><h3>На хранение</h3><p>Вложите внутрь мягкую чистую бумагу, чтобы сумка держала форму. Расправьте ручку и уберите сумку в тканевый пыльник.</p></figcaption>
+        </figure>
+      </div>
+      <a class="text-link care-source" href="https://irinamoss.ru/care" target="_blank" rel="noopener">Памятка мастерской <span aria-hidden="true">↗</span></a>
+    </section>
   </div>
 </div>
 </main>
 <footer id="contacts" class="site-footer">
   <div class="footer-columns">
-    <nav class="footer-section" aria-labelledby="footer-brand-title">
-      <h2 id="footer-brand-title">Мастерская</h2>
-      <a href="./">Главная</a>
-      <a href="collection.html">Коллекция</a>
-      <a href="atelier.html#about">История марки</a>
-      <a href="shooting.html">Съёмка</a>
-    </nav>
     <nav class="footer-section" aria-labelledby="footer-buyers-title">
       <h2 id="footer-buyers-title">Покупателям</h2>
-      <a href="buyers.html#order">Заказ и оплата</a>
-      <a href="buyers.html#delivery">Доставка</a>
-      <a href="buyers.html#pickup">Самовывоз</a>
-      <a href="buyers.html#care">Уход за кожей</a>
+      <div class="footer-links footer-buyers-links">
+        <a href="buyers.html#order">Заказ и оплата</a>
+        <a href="buyers.html#delivery">Доставка</a>
+        <a href="buyers.html#pickup">Самовывоз</a>
+        <a href="buyers.html#care">Уход за кожей</a>
+      </div>
     </nav>
     <section class="footer-section" aria-labelledby="footer-contact-title">
       <h2 id="footer-contact-title">Контакты</h2>
-      <a class="footer-row" href="https://t.me/irina_moss_13" target="_blank" rel="noopener"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#telegram"></use></svg><span>Telegram</span></a>
-      <a class="footer-row" href="tel:+79213830001"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#phone"></use></svg><span>+7 921 383-00-01</span></a>
-      <a class="footer-row footer-email" href="mailto:irina.moss.design@yandex.ru"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#mail"></use></svg><span class="footer-email-address">irina.moss.design@<wbr>yandex.ru</span><span class="footer-email-label">Электронная почта</span></a>
-    </section>
-    <section class="footer-section" aria-labelledby="footer-visit-title">
-      <h2 id="footer-visit-title">Где нас найти</h2>
-      <address>
-        <span class="footer-row"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#pin"></use></svg><span>Санкт-Петербург,<br>ул. Розенштейна</span></span>
-        <span class="footer-row"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#clock"></use></svg><span>Пн–Пт, <span class="footer-hours">12:00–18:00</span></span></span>
-      </address>
-      <a class="footer-row footer-top" href="#top"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#up"></use></svg><span>Наверх</span></a>
+      <div class="footer-links footer-contact-links">
+        <a class="footer-row" href="https://t.me/irina_moss_13" target="_blank" rel="noopener"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#telegram"></use></svg><span>Telegram</span></a>
+        <a class="footer-row" href="tel:+79213830001"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#phone"></use></svg><span>+7 921 383-00-01</span></a>
+        <a class="footer-row footer-email" href="mailto:irina.moss.design@yandex.ru"><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/footer-icons.svg#mail"></use></svg><span class="footer-email-address">irina.moss.design@<wbr>yandex.ru</span><span class="footer-email-label">Электронная почта</span></a>
+      </div>
     </section>
   </div>
 </footer>
