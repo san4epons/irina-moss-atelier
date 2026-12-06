@@ -1,0 +1,8 @@
+.catalog .card .catalog-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: contain;
+  background-color: var(--paper);
+}

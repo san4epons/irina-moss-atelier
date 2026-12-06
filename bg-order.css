@@ -113,14 +113,25 @@
 }
 .order-panel .model-price {font: 400 clamp(1.8rem, 2.6vw, 2.6rem)/1.12 var(--serif); letter-spacing: -.035em;}
 .order-panel .model-order {
-  justify-content: space-between;
-  min-height: 49px;
-  padding-inline: 1rem;
+  justify-self: start;
+  justify-content: center;
+  gap: .75rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 46px;
+  padding: .65rem 1.15rem;
+  border-radius: 999px;
 }
-.order-panel .purchase-service {gap: 0 1.15rem; margin-top: .5rem;}
-.order-panel .purchase-service a {font-size: .79rem;}
+.order-panel .purchase-service {gap: 0 .95rem; margin-top: .25rem;}
+.order-panel .purchase-service a {
+  font-size: .79rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+}
+.order-panel .purchase-service a:is(:hover, :focus-visible) {text-decoration-color: currentColor;}
 @media (max-width: 700px) {
   .model-page[data-model] .order-panel {grid-template-columns: 1fr; gap: 23px;}
+  .model-page[data-model="bg"] .bg-poses + .order-panel {margin-top: 16px; padding-top: 14px;}
   .order-heading {justify-content: space-between;}
   .order-heading svg {width: 57px;}
   .order-color {padding-bottom: 16px; border-bottom: 1px solid var(--line);}

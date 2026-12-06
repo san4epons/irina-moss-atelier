@@ -33,13 +33,19 @@ function itemCard(item) {
   const v = item.variants[color];
   const a = el('a', 'card');
   a.href = modelDestination(item.id);
-  const fig = window.makeFramePlan(item.name + ' · общий план', 1050, 1200, 'catalog-plan');
+  const cover = el('img', 'catalog-cover');
+  cover.width = 500;
+  cover.height = 600;
+  cover.alt = 'Цвет кожи — ' + v.color.toLocaleLowerCase('ru');
+  cover.loading = 'lazy';
+  cover.decoding = 'async';
+  cover.src = 'assets/covers/' + item.id + '.svg';
   const label = el('div', 'label');
   label.append(el('h3', '', item.name), el('small', '', v.price));
   const colors = el('div', 'shade');
   colors.setAttribute('aria-label', item.variants.map(x => x.color).join(', '));
   for (const variant of item.variants) colors.append(swatch(variant.hue));
-  a.append(fig, label, el('p', '', item.kind), colors);
+  a.append(cover, label, el('p', '', item.kind), colors);
   return a;
 }
 

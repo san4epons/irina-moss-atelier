@@ -38,9 +38,12 @@ function followLegacyLink() {
   const hash = location.hash;
   const routes = {
     '#about': 'atelier.html', '#studio': 'atelier.html', '#berta-details': 'atelier.html',
-    '#service': 'buyers.html',
-    '#catalog': 'collection.html', '#accessories': 'collection.html'
+    '#service': 'buyers.html'
   };
+  if (hash === '#masterskaya') {
+    location.replace('atelier.html' + location.search + '#irina');
+    return;
+  }
   if (routes[hash]) location.replace(routes[hash] + location.search + (hash === '#service' ? '' : hash));
 }
 window.addEventListener('hashchange', followLegacyLink);

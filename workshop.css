@@ -89,3 +89,24 @@
   .collection-arrow {transition:transform .23s ease-out}
   .edition-invite h2 a:hover .collection-arrow {transform:translateX(6px)}
 }
+
+.founder-note {
+  display: grid;
+  grid-template-columns: minmax(0, 32rem) minmax(12rem, 17rem);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2rem, 8vw, 9rem);
+  padding: clamp(40px, 6vw, 90px) var(--space);
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+.founder-note h2 {font: 400 .9375rem/1.5 var(--sans); letter-spacing: normal; color: var(--muted)}
+.founder-note blockquote {margin: 1.1rem 0 .4rem; font: 400 clamp(1.65rem, 2.6vw, 3rem)/1.2 var(--serif); letter-spacing: -.025em}
+.founder-note-portrait {color: var(--muted); justify-self: center; max-width: 17rem}
+.founder-note-portrait svg {display: block; width: 100%; height: auto}
+.founder-note-portrait figcaption {margin: .5rem 0 0 8.9%; font: 400 1rem/1.35 var(--serif); color: var(--ink)}
+.founder-note-portrait figcaption span {display: block; margin-top: .2rem; font: 400 .8rem/1.4 var(--sans); color: var(--muted)}
+@media (max-width: 650px) {
+  .founder-note {grid-template-columns: 1fr; gap: 1.4rem}
+  .founder-note-portrait {width: min(60vw, 14rem)}
+}

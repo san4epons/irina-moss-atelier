@@ -107,6 +107,11 @@
 }
 @media (max-width: 700px) {
   .bg-poses {--pose-art-height: clamp(245px, 48svh, 425px);}
+  .bg-poses.is-pinned {
+    /* Each horizontal panel follows about one panel-width of vertical travel. */
+    --pose-travel: clamp(460px, 180vw, 880px);
+    --pose-art-height: clamp(245px, min(55svh, 115vw, calc(100svh - var(--mast-height) - 280px)), 500px);
+  }
   .model-page[data-model="bg"] .is-pinned .story-fit-pair {
     gap: 0;
     background: linear-gradient(#d7d2c7, #e4ded2);

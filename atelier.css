@@ -27,86 +27,51 @@
 }
 .journey-button:hover {background:var(--accent);color:var(--on-accent)}
 .site-footer {
-  padding: clamp(32px, 5vw, 78px) var(--space) clamp(28px, 4vw, 64px);
-  --footer-rule: color-mix(in srgb, currentColor 28%, transparent);
+  padding: clamp(18px, 2.2vw, 32px) var(--space);
+  --footer-rule: color-mix(in srgb, currentColor 32%, transparent);
 }
-.footer-inner {max-width: 76rem; margin-inline: auto;}
-.footer-wordmark {
-  display: grid;
-  align-items: center;
-  min-height: 44px;
-  padding-bottom: clamp(22px, 3.1vw, 46px);
-  border-bottom: 1px solid var(--footer-rule);
-}
-.footer-wordmark img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: brightness(0) invert(1);
-}
-html[data-palette="pearl-sand"] .footer-wordmark img {filter: none;}
 .footer-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .66fr);
-  align-items: start;
-  gap: clamp(32px, 5vw, 84px);
-  padding-top: clamp(22px, 3vw, 46px);
+  grid-template-columns: 1fr 1fr 1.25fr 1fr;
+  gap: 20px clamp(20px, 4vw, 66px);
+  max-width: 76rem;
+  margin-inline: auto;
 }
-.footer-story h2 {
-  margin-bottom: 15px;
-  font: 400 clamp(1.75rem, 3vw, 3.1rem)/1.07 var(--serif);
-  letter-spacing: -.035em;
-  text-wrap: balance;
+.footer-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid var(--footer-rule);
+  padding-top: 12px;
 }
-.footer-story p {
-  max-width: 48ch;
-  font-size: clamp(.94rem, 1.08vw, 1.06rem);
-  line-height: 1.57;
-  text-wrap: pretty;
+.footer-section h2 {
+  margin: 0 0 7px;
+  font: 400 clamp(1.1rem, 1.4vw, 1.35rem)/1.12 var(--serif);
+  letter-spacing: -.018em;
 }
-.footer-story p + p {margin-top: .65em;}
-.footer-contact, .footer-menu {display: grid; justify-items: start;}
-.footer-contact h2, .footer-menu h2 {
-  margin-bottom: .65rem;
-  font: 500 1rem/1.35 var(--sans);
-  letter-spacing: normal;
-  text-align: left;
-}
-.footer-columns a {
-  display: inline-flex;
-  align-items: center;
-  gap: .55em;
+.footer-section a, .footer-section address {
   max-width: 100%;
-  min-height: 36px;
-  font-size: .92rem;
-  line-height: 1.4;
+  font: 400 .86rem/1.4 var(--sans);
+}
+.footer-section a {
+  display: block;
+  min-height: 26px;
+  padding-block: 4px;
   text-decoration: none;
 }
-.footer-story .footer-story-link {
-  min-height: 44px;
-  margin-top: .6rem;
-  text-decoration: underline;
-  text-underline-offset: .33em;
-}
-.footer-contact address {
-  margin-top: .75rem;
-  font: 400 .9rem/1.55 var(--sans);
-}
-.footer-menu .footer-top {margin-top: .65rem;}
-.footer-columns a:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .3em;}
+.footer-section a span[aria-hidden] {margin-inline-start: .2em;}
+.footer-email {overflow-wrap: anywhere;}
+.footer-email-label {display: none;}
+.footer-section address {padding-block: 3px;}
+.footer-top {margin-top: 4px;}
+.footer-section a:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .26em;}
 .site-footer a:focus-visible {outline-color: currentColor;}
-@media (min-width: 641px) and (max-width: 900px) {
-  .footer-columns {grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);}
-  .footer-story {grid-column: 1 / -1;}
-  .footer-story p {max-width: 58ch;}
-}
-@media (max-width: 640px) {
-  .footer-columns {grid-template-columns: minmax(0, 1fr); gap: 23px;}
-  .footer-contact, .footer-menu {padding-top: 21px; border-top: 1px solid var(--footer-rule);}
-  .footer-columns a {min-height: 44px;}
-  .footer-menu {grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px;}
-  .footer-menu h2 {grid-column: 1 / -1;}
-  .footer-menu .footer-top {margin-top: 0;}
+@media (max-width: 680px) {
+  .footer-columns {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px;}
+  .footer-section {padding-top: 8px;}
+  .footer-email-address {display: none;}
+  .footer-email-label {display: inline;}
 }
 .product-copy .service-info {display:block;width:fit-content;margin:6px 0}
 .catalog-head h1,.buyers-intro h1 {

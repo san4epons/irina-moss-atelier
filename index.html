@@ -10,11 +10,15 @@
 <meta property="og:title" content="Irina Moss — петербургская мастерская кожаных сумок">
 <meta property="og:description" content="Петербургская мастерская Ирины Мосс и коллекция кожаных сумок.">
 <meta property="og:url" content="https://san4epons.github.io/irina-moss-atelier/">
+<meta property="og:image" content="https://san4epons.github.io/irina-moss-atelier/assets/maru-studio-share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Чёрная сумка MARÙ на светлом подиуме">
 <script src="palettes.js"></script>
-<script src="frame-plan.js"></script>
 <link rel="stylesheet" href="frame-plan.css">
-<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=atelier-signature"><link rel="stylesheet" href="workshop.css?v=menu-lines">
-<link rel="stylesheet" href="forest.css?v=collection-tints">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=compact-footer"><link rel="stylesheet" href="workshop.css?v=menu-lines">
+<link rel="stylesheet" href="catalog-covers.css?v=edition-1">
+<link rel="stylesheet" href="forest.css?v=studio-diptych">
+<noscript><style>#catalog .controls {display:none}</style></noscript>
 </head><body data-page="home" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
@@ -22,22 +26,20 @@
   <div class="mast-actions"><span data-palette-slot="site"></span></div>
 </header>
 <nav id="mobile-menu" class="mobile-menu" hidden aria-label="Основное меню">
-  <a href="collection.html">Коллекция</a>
+  <a href="#catalog">Коллекция</a>
   <a href="atelier.html">Мастерская</a>
   <a href="buyers.html">Покупателям</a>
   <a href="shooting.html">Съёмка</a>
   <a href="#contacts">Контакты</a>
 </nav>
 <main id="main"><section class="forest-campaign" aria-labelledby="model-title">
-  <h1 class="forest-sr" id="model-title">IRINA MOSS — MARÙ в зимнем лесу</h1>
+  <h1 class="forest-sr" id="model-title">IRINA MOSS — сумка MARÙ</h1>
   <a class="forest-stage" href="model-maru.html" aria-label="Открыть презентацию сумки MARÙ" aria-describedby="forest-key-help">
-    <span class="forest-plate">
-      <picture>
-        <source media="(orientation: portrait)" srcset="assets/maru-forest-phone.webp 560w, assets/maru-forest-portrait.webp 880w" sizes="100vw">
-        <img class="forest-image" src="assets/maru-forest-wide.webp" srcset="assets/maru-forest-medium.webp 1060w, assets/maru-forest-wide.webp 1672w" sizes="100vw" width="1672" height="941" alt="Чёрная MARÙ с короткой ручкой на покрытом инеем мху среди елей. Визуализация ИИ." fetchpriority="high">
-      </picture>
-      <canvas class="forest-relief" aria-hidden="true" hidden></canvas>
+    <span class="campaign-sketch" aria-hidden="true"></span>
+    <span class="campaign-product">
+      <img src="assets/maru-studio.webp" width="1800" height="1200" fetchpriority="high" alt="Чёрная MARÙ на светлом подиуме. Видны фактура клапана, короткая ручка и петля длинного ремня.">
     </span>
+    <span class="campaign-caption" aria-hidden="true">MARÙ <span>↗</span></span>
     <canvas class="forest-snow" aria-hidden="true"></canvas>
   </a>
   <span class="forest-sr" id="forest-key-help">Меняйте ракурс стрелками на клавиатуре. Анимацию можно приостановить.</span>
@@ -49,80 +51,56 @@
     <button class="forest-toggle" type="button" aria-pressed="false" hidden><span class="forest-sr forest-toggle-label">Пауза</span></button>
   </div>
 </section>
-<section class="brand-story" id="masterskaya" aria-labelledby="brand-story-title">
-  <div class="founder-profile">
-    <header class="founder-heading">
-      <p class="founder-origin">Санкт-Петербург · с 2013 года</p>
-      <h2 id="brand-story-title">Мастерская<br>Ирины Мосс</h2>
-    </header>
-    <div class="founder-story">
-      <p>«Для меня важно создавать не просто аксессуары, а вещи, которые становятся частью личного стиля женщины».</p>
-      <a href="atelier.html#about">Подробнее о мастерской</a>
+<div id="kollektsiya">
+  <section class="catalog section" id="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-head"><h2 id="catalog-title">Коллекция</h2><p aria-live="polite" id="count"></p></div>
+    <div class="controls">
+      <div aria-label="Раздел каталога" class="categories" role="group">
+        <button aria-pressed="true" data-category="Сумки">Сумки</button>
+        <button aria-pressed="false" data-category="Аксессуары">Аксессуары</button>
+      </div>
+      <label class="filter-label">Форма <select aria-label="Форма изделия" id="shape"></select></label>
     </div>
-    <figure class="founder-portrait-slot">
-      <svg viewBox="0 0 270 328" width="270" height="328" aria-hidden="true" focusable="false">
-        <use href="assets/portrait-layout.svg#drawing"></use>
-      </svg>
-      <figcaption>Место для портрета Ирины<span>3:4 · 900 × 1200 px</span></figcaption>
-    </figure>
-  </div>
-</section>
-<section class="collection-preview" id="kollektsiya" aria-labelledby="collection-preview-title">
-  <div class="collection-preview-header">
-    <h2 id="collection-preview-title">Коллекция</h2>
-    <a class="collection-preview-all" href="collection.html">Весь каталог <span aria-hidden="true">→</span></a>
-  </div>
-  <ul class="collection-preview-list">
-    <li class="collection-preview-lead" data-model="bg">
-      <a href="model-bg.html?color=1&amp;shot=2" aria-labelledby="preview-bg">
-        <span class="frame-plan" role="img" aria-label="BG на плече. 2:3, 1200 × 1800 px" style="--frame-ratio: 2 / 3"><span class="frame-plan-label">BG на плече</span><small>2:3 · 1200 × 1800 px</small></span>
-        <div class="collection-preview-caption" id="preview-bg"><h3>BG</h3><span>Сумка-багет</span><span class="collection-preview-story">История модели <i aria-hidden="true">→</i></span></div>
-      </a>
-    </li>
-    <li data-model="berta">
-      <a href="model-berta.html?color=0&amp;shot=1" aria-labelledby="preview-berta">
-        <span class="frame-plan" role="img" aria-label="Berta на модели. 2:3, 1200 × 1800 px" style="--frame-ratio: 2 / 3"><span class="frame-plan-label">Berta на модели</span><small>2:3 · 1200 × 1800 px</small></span>
-        <div class="collection-preview-caption" id="preview-berta"><h3>Berta</h3><span>Поясная сумка</span><span class="collection-preview-story">История модели <i aria-hidden="true">→</i></span></div>
-      </a>
-    </li>
-    <li data-model="robbie">
-      <a href="model-robbie.html?color=0&amp;shot=0" aria-labelledby="preview-robbie">
-        <span class="frame-plan" role="img" aria-label="Силуэт Robbie. 2:3, 1200 × 1800 px" style="--frame-ratio: 2 / 3"><span class="frame-plan-label">Силуэт Robbie</span><small>2:3 · 1200 × 1800 px</small></span>
-        <div class="collection-preview-caption" id="preview-robbie"><h3>Robbie</h3><span>Сумка-планшет</span><span class="collection-preview-story">История модели <i aria-hidden="true">→</i></span></div>
-      </a>
-    </li>
-  </ul>
-</section>
+    <div class="grid" id="grid"></div>
+    <noscript>
+      <ul class="catalog-links">
+        <li><a href="model-bg.html">BG</a></li><li><a href="model-berta.html">Berta</a></li>
+        <li><a href="model-robbie.html">Robbie</a></li><li><a href="model-maru.html">MARÙ</a></li>
+        <li><a href="model-malika.html">Malika L</a></li><li><a href="model-kelly.html">KELLY</a></li>
+        <li><a href="model-ami.html">AMI</a></li><li><a href="model-belt.html">Ремень</a></li>
+        <li><a href="model-case.html">Косметичка</a></li>
+      </ul>
+    </noscript>
+  </section>
+</div>
 </main>
 <footer id="contacts" class="site-footer">
-  <div class="footer-inner">
-    <a class="footer-wordmark" href="./" aria-label="Irina Moss, на главную">
-      <img src="assets/irina-moss.svg" width="1777" height="120" alt="IRINA MOSS">
-    </a>
-    <div class="footer-columns">
-      <section class="footer-story" aria-labelledby="footer-story-title">
-        <h2 id="footer-story-title">Мастерская Ирины Мосс</h2>
-        <p>В 2013 году Ирина основала в Петербурге свою марку кожаных сумок. Сегодня она и её команда шьют здесь сумки и аксессуары малыми сериями.</p>
-        <p>Когда появляется новая модель, Ирина проверяет, как она лежит в руке и держит ли форму, если поставить её пустой. Каждую готовую вещь она осматривает сама.</p>
-        <a class="footer-story-link" href="atelier.html#about">История мастерской <span aria-hidden="true">→</span></a>
-      </section>
-      <section class="footer-contact" aria-labelledby="footer-contact-title">
-        <h2 id="footer-contact-title">Связаться с мастерской</h2>
-        <a href="https://t.me/irina_moss_13" rel="noopener" target="_blank">Написать в Telegram <span aria-hidden="true">↗</span></a>
-        <a href="tel:+79213830001">+7 921 383-00-01</a>
-        <a href="mailto:irina.moss.design@yandex.ru">irina.moss.design@yandex.ru</a>
-        <address>Санкт-Петербург, ул. Розенштейна<br>Пн–Пт, 12:00–18:00</address>
-      </section>
-      <nav class="footer-menu" aria-label="Разделы сайта">
-        <h2>Покупателям</h2>
-        <a href="collection.html">Коллекция</a>
-        <a href="buyers.html#order">Заказ и оплата</a>
-        <a href="buyers.html#delivery">Доставка</a>
-        <a href="buyers.html#pickup">Самовывоз</a>
-        <a href="buyers.html#care">Уход за кожей</a>
-        <a class="footer-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
-      </nav>
-    </div>
+  <div class="footer-columns">
+    <nav class="footer-section" aria-labelledby="footer-brand-title">
+      <h2 id="footer-brand-title">Мастерская</h2>
+      <a href="./">Главная</a>
+      <a href="#catalog">Коллекция</a>
+      <a href="atelier.html#about">История марки</a>
+      <a href="shooting.html">Съёмка</a>
+    </nav>
+    <nav class="footer-section" aria-labelledby="footer-buyers-title">
+      <h2 id="footer-buyers-title">Покупателям</h2>
+      <a href="buyers.html#order">Заказ и оплата</a>
+      <a href="buyers.html#delivery">Доставка</a>
+      <a href="buyers.html#pickup">Самовывоз</a>
+      <a href="buyers.html#care">Уход за кожей</a>
+    </nav>
+    <section class="footer-section" aria-labelledby="footer-contact-title">
+      <h2 id="footer-contact-title">Контакты</h2>
+      <a href="https://t.me/irina_moss_13" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+      <a href="tel:+79213830001">+7 921 383-00-01</a>
+      <a class="footer-email" href="mailto:irina.moss.design@yandex.ru"><span class="footer-email-address">irina.moss.design@<wbr>yandex.ru</span><span class="footer-email-label">Электронная почта</span></a>
+    </section>
+    <section class="footer-section" aria-labelledby="footer-visit-title">
+      <h2 id="footer-visit-title">Где нас найти</h2>
+      <address>Санкт-Петербург,<br>ул. Розенштейна<br>Пн–Пт, 12:00–18:00</address>
+      <a class="footer-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </section>
   </div>
 </footer>
 
@@ -132,8 +110,7 @@
     <fieldset class="palette-panel" aria-label="Цветовая схема сайта"></fieldset>
   </details>
 </template>
-<script src="navigation.js?v=home-contacts"></script>
-<script src="collection-preview.js"></script>
-<script src="products.js?v=studio-photos"></script><script src="shop.js?v=wire-layout"></script>
-<script src="forest-depth.js"></script><script src="forest-tilt.js?v=winter-focus"></script><script src="forest-scene.js"></script>
+<script src="navigation.js?v=home-catalog"></script>
+<script src="products.js?v=studio-photos"></script><script src="shop.js?v=edition-1"></script>
+<script src="forest-tilt.js?v=winter-focus"></script><script src="forest-scene.js"></script>
 </body></html>
