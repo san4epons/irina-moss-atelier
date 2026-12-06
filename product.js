@@ -11,6 +11,24 @@
   const orderLabel = find('p-order-label');
   const defaultOrderLabel = orderLabel.textContent;
   const query = new URLSearchParams(location.search);
+  const specList = find('specs');
+  const specStack = specList.closest('.order-spec-stack');
+  const variantLists = specStack && model.variants.map((variant, index) => {
+    const list = index === 0 ? specList : specStack.appendChild(document.createElement('dl'));
+    list.replaceChildren(...variant.specs.map(makeSpecRow));
+    return list;
+  });
+
+  function makeSpecRow([name, value]) {
+    const row = document.createElement('div');
+    const term = document.createElement('dt');
+    term.textContent = name;
+    const content = document.createElement('dd');
+    content.textContent = value;
+    if (name === 'Материал' && /кож[аи]/i.test(value)) addLeatherHelp(content);
+    row.append(term, content);
+    return row;
+  }
 
   function indexParam(raw, max, fallback) {
     return raw !== null && /^\d+$/.test(raw) ? Math.min(Number(raw), max) : fallback;
@@ -61,16 +79,12 @@
     for (const name of colorNames) name.textContent = variant.color;
     showOffer(variant);
     find('p-more').href = variant.more;
-    find('specs').replaceChildren(...variant.specs.map(([name, value]) => {
-      const row = document.createElement('div');
-      const term = document.createElement('dt');
-      term.textContent = name;
-      const content = document.createElement('dd');
-      content.textContent = value;
-      if (name === 'Материал' && /кож[аи]/i.test(value)) addLeatherHelp(content);
-      row.append(term, content);
-      return row;
-    }));
+    if (variantLists) {
+      find('specs').removeAttribute('id');
+      variantLists[color].id = 'specs';
+    } else {
+      specList.replaceChildren(...variant.specs.map(makeSpecRow));
+    }
   }
 
   function chooseColor(event) {

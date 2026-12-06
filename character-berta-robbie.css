@@ -125,27 +125,3 @@
   .berta-diptych .frame-plan-label {font-size: .84rem;}
   .berta-diptych figcaption p {font-size: .88rem;}
 }
-
-.robbie-order-summary {
-  display: grid;
-  min-width: 0;
-  gap: 1.15rem;
-}
-.robbie-order-summary .order-color {
-  padding-block: 0 .85rem;
-  border-bottom: 1px solid var(--line);
-}
-.robbie-order-summary .order-colorline {
-  flex-flow: row wrap;
-  align-items: center;
-  gap: .45rem;
-}
-.robbie-order-summary .leather-dabs {margin-inline-start: 0;}
-@media (min-width: 701px) {
-  .robbie-order-summary {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    place-self: center;
-    width: min(100%, 21rem);
-  }
-}

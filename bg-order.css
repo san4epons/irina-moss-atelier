@@ -165,3 +165,40 @@
   .order-panel:where(:not(.bg-order)) .order-heading h2 {font-size: clamp(2.25rem, 11vw, 3rem);}
   [data-model="case"] .order-heading h2 {font-size: 1.95rem;}
 }
+
+.order-summary {
+  display: grid;
+  min-width: 0;
+  gap: 1.15rem;
+}
+.order-summary .order-color {
+  padding-block: 0 .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.order-summary .order-colorline {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: .45rem;
+}
+/* The swatches keep their position as the name of the selected shade changes. */
+.order-summary .order-colorline:has(button:nth-child(2)) [data-color-name] {
+  min-inline-size: 4em;
+}
+.order-summary .leather-dabs {margin-inline-start: 0;}
+/* The taller set of specifications sets the height for every leather colour. */
+.order-spec-stack {display: grid;}
+.order-spec-stack > dl {grid-area: 1 / 1;}
+.order-spec-stack > dl:not(#specs) {visibility: hidden;}
+.order-spec-stack > :is(dl, #specs) > div {
+  align-items: baseline;
+  padding-block: .5rem;
+  grid-template-columns: minmax(min(8em, 45%), .42fr) minmax(0, 1fr);
+}
+@media (min-width: 701px) {
+  .order-summary {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    place-self: center;
+    width: min(100%, 21rem);
+  }
+}
