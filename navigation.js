@@ -1,13 +1,5 @@
 'use strict';
 
-// Menus, anchor links and pinned scenes share the height of the live header.
-const siteHeader = document.querySelector('.mast');
-if ('ResizeObserver' in window) {
-  new ResizeObserver(() => {
-    document.documentElement.style.setProperty('--mast-height', siteHeader.offsetHeight + 'px');
-  }).observe(siteHeader);
-}
-
 const mobileMenu = document.querySelector('#mobile-menu');
 const menuButton = document.querySelector('.menu-button');
 function menu(open) {

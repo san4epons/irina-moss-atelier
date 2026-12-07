@@ -3,34 +3,32 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f8f6f1">
 <title>Irina Moss — петербургская мастерская кожаных сумок</title>
-<meta name="description" content="Сайт петербургской мастерской Ирины Мосс в разработке. Показываем эскизы первых моделей кожаных сумок.">
+<meta name="description" content="Я Ирина Мосс. Пока работаю над сайтом мастерской, показываю эскизы своих первых моделей кожаных сумок.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Irina Moss">
 <meta property="og:title" content="Irina Moss — петербургская мастерская кожаных сумок">
-<meta property="og:description" content="Сайт петербургской мастерской Ирины Мосс в разработке. Показываем эскизы первых моделей кожаных сумок.">
+<meta property="og:description" content="Я Ирина Мосс. Пока работаю над сайтом мастерской, показываю эскизы своих первых моделей кожаных сумок.">
 <meta property="og:url" content="https://san4epons.github.io/irina-moss-atelier/">
 <meta property="og:image" content="https://san4epons.github.io/irina-moss-atelier/assets/maru-tracing-medium.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="Эскиз MARÙ на кальке с образцом чёрной кожи">
 <script src="palettes.js"></script>
 <link rel="stylesheet" href="frame-plan.css">
-<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=footer-service-1"><link rel="stylesheet" href="workshop.css?v=preview-notice">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css?v=wire-layout"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="photography.css?v=wire-layout"><link rel="stylesheet" href="atelier.css?v=footer-service-1"><link rel="stylesheet" href="workshop.css?v=atelier-preview">
 <link rel="stylesheet" href="catalog-covers.css?v=smooth-covers-1">
-<link rel="stylesheet" href="selection.css?v=smooth-covers-1">
+<link rel="stylesheet" href="selection.css?v=atelier-letter">
 <link rel="stylesheet" href="forest.css?v=quiet-reveal-2">
 </head><body data-page="home" id="top"><a class="skip" href="#main">К содержанию</a>
 <header class="mast">
-  <p class="site-notice"><strong>Сайт в разработке.</strong> <span>Показываем эскизы первых моделей.</span></p>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Меню</span></button>
   <a class="wordmark" href="./" aria-label="Irina Moss, на главную"><span class="brand brand-type">IRINA MOSS</span></a>
-  <div class="mast-actions"><span data-palette-slot="site"></span></div>
+  <a class="mast-preview" href="#kollektsiya" aria-label="Предпоказ коллекции. Слово Ирины Мосс">Предпоказ</a>
 </header>
 <nav id="mobile-menu" class="mobile-menu" hidden aria-label="Основное меню">
   <a href="#kollektsiya">Коллекция</a>
   <a href="atelier.html">Мастерская</a>
   <a href="buyers.html">Покупателям</a>
-  <a href="shooting.html">Съёмка</a>
   <a href="#contacts">Контакты</a>
 </nav>
 <main id="main">
@@ -63,6 +61,16 @@
   </div>
 </section>
 <section class="home-selection" id="kollektsiya" aria-labelledby="selection-title">
+  <div class="selection-letter">
+    <svg class="selection-pattern" aria-hidden="true" focusable="false" viewBox="0 0 640 220" preserveAspectRatio="none">
+      <path class="pattern-piece" d="M75 248C233 205 302 194 368 134S425 16 514-24h151v272Z"/>
+      <path class="pattern-seam" d="M105 248c137-35 209-53 275-113S439 18 535-24"/>
+    </svg>
+    <figure class="selection-inner">
+      <blockquote><p><span>Я ещё работаю над сайтом мастерской.</span> <span>Пока показываю эскизы первых моделей.</span></p></blockquote>
+      <figcaption>Ирина Мосс</figcaption>
+    </figure>
+  </div>
   <div class="selection-inner">
     <div class="selection-heading">
       <h2 id="selection-title">Коллекция</h2>
@@ -70,7 +78,7 @@
         <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false"><path d="M1 8h20m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
       </a>
     </div>
-    <ul class="selection-models" data-featured="bg">
+    <ul class="selection-models">
       <li data-model="bg"><a class="selection-card" href="model-bg.html">
         <span class="cover-plate" data-stitch-cover="bg"><img class="catalog-cover" src="assets/covers/bg-atelier.jpg" width="850" height="1020" alt=""></span>
         <span class="selection-caption"><span class="selection-name">BG</span><span class="selection-kind">Сумка-багет</span></span>
@@ -111,16 +119,9 @@
   </div>
 </footer>
 
-<template id="palette-template">
-  <details class="palette-picker">
-    <summary><span class="palette-chips" aria-hidden="true"></span>Палитра</summary>
-    <fieldset class="palette-panel" aria-label="Цветовая схема сайта"></fieldset>
-  </details>
-</template>
-<script src="navigation.js?v=preview-notice"></script>
+<script src="navigation.js?v=atelier-preview"></script>
 <script src="products.js?v=studio-photos"></script><script src="shop.js?v=atelier-photos-2"></script>
 <script defer src="cover-stitch.js?v=smooth-covers-1"></script>
-<script defer src="collection-preview.js?v=smooth-covers-1"></script>
 <script src="forest-tilt.js?v=winter-focus"></script><script src="forest-scene.js?v=tracing-scroll-1"></script>
 <script defer src="tracing-renderer.js?v=corner-fold-1"></script>
 <script defer src="tracing-scroll.js?v=corner-fold-1"></script>

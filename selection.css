@@ -1,21 +1,73 @@
 .home-selection {
-  padding: clamp(32px, 4vw, 64px) var(--space) clamp(36px, 5vw, 80px);
+  color: var(--ink);
+  background: var(--milk);
 }
 .selection-inner {
-  max-width: 64rem;
+  width: min(calc(100% - 2 * var(--space)), 64rem);
   margin-inline: auto;
+}
+.selection-letter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(32px, 4vw, 58px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.selection-pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(52%, 48rem);
+  height: 100%;
+  color: var(--line);
+  pointer-events: none;
+}
+.selection-pattern .pattern-piece {fill: var(--canvas); opacity: .6;}
+.selection-pattern .pattern-seam {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 4 5;
+}
+.selection-letter blockquote {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(1.25rem, 2.15vw, 1.9rem)/1.32 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.selection-letter figcaption {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .9rem;
+  color: var(--muted);
+  font: 400 .85rem/1.3 var(--sans);
+}
+.selection-letter figcaption::before {
+  content: "";
+  width: 1.5rem;
+  border-top: 1px solid currentColor;
+}
+.home-selection > .selection-inner {
+  padding-block: clamp(30px, 3.25vw, 54px) clamp(36px, 5vw, 80px);
 }
 .selection-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: clamp(18px, 2.4vw, 32px);
+  margin-bottom: clamp(14px, 1.6vw, 24px);
+}
+.selection-heading h2 {
+  font-size: clamp(2.15rem, 3.8vw, 3.6rem);
 }
 .selection-all {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
   gap: .55rem;
   min-height: 44px;
   font-size: .94rem;
@@ -27,101 +79,68 @@
   text-underline-offset: .3em;
 }
 .selection-models {
-  --cover-gap: clamp(14px, 1.7vw, 28px);
-  --caption-size: calc(clamp(1.6rem, 2.4vw, 2.65rem) * 1.1 + 2.05rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
-  align-items: end;
-  column-gap: var(--cover-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.3vw, 32px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.selection-models > li {min-width: 0}
-.selection-card {display: block; color: var(--ink); text-decoration: none}
-.selection-card:focus-visible {outline: 2px solid currentColor; outline-offset: 4px}
-.selection-card .cover-plate {display: block; overflow: hidden; aspect-ratio: 1}
-.selection-card .catalog-cover {display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--cover-center-y, 50%)}
+.selection-card {display: block; color: var(--ink); text-decoration: none;}
+.selection-card:focus-visible {outline: 2px solid currentColor; outline-offset: 4px;}
+.selection-card .cover-plate {display: block; overflow: hidden; aspect-ratio: 1;}
+.selection-card .catalog-cover {width: 100%; height: 100%; object-fit: cover;}
+/* The stitch follows the same centred crop as the original 5:6 portrait. */
 .selection-card .cover-plate > .cover-stitch {
-  top: var(--cover-center-y, 50%);
+  top: 50%;
   bottom: auto;
   height: auto;
   aspect-ratio: 5 / 6;
-  transform: translateY(calc(0% - var(--cover-center-y, 50%)));
+  transform: translateY(-50%);
 }
 .selection-caption {
-  display: flex;
-  flex-direction: column;
-  gap: .15rem;
-  padding-top: .6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .15rem 1rem;
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--line);
 }
-.selection-name {font: 400 clamp(1.6rem, 2.4vw, 2.65rem)/1.1 var(--serif); letter-spacing: -.035em}
-.selection-kind {font-size: .88rem; line-height: 1.3; color: var(--muted)}
-@media (min-width: 641px) {
-  .selection-models > li {grid-row: 1}
-  .selection-models > li:nth-child(1) {grid-column: 1}
-  .selection-models > li:nth-child(2) {grid-column: 2}
-  .selection-models > li:nth-child(3) {grid-column: 3}
-  /* Keep the surrounding page still while two columns exchange their widths. */
-  .selection-models::before {
-    content: "";
-    grid-area: 1 / 1 / 2 / -1;
-    justify-self: start;
-    width: calc((100% - var(--cover-gap) - var(--cover-gap)) * 1.6 / 3.6);
-    aspect-ratio: 1;
-    margin-bottom: var(--caption-size);
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .selection-caption {min-height: var(--caption-size)}
+.selection-caption::after {
+  content: "";
+  grid-area: 1 / 2 / span 2;
+  width: .43rem;
+  height: .43rem;
+  margin-right: .25rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
 }
-@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
-  /* All three portraits keep their full-resolution plate. Only their painted
-     positions and scales move, so the grid and the following footer stay still. */
-  .selection-models[data-cover-motion] {
-    grid-template-columns: minmax(0, 1fr);
-    overflow: clip;
-    overflow-clip-margin: 6px;
-  }
-  .selection-models[data-cover-motion]::before {display: none}
-  .selection-models[data-cover-motion] > li {
-    position: relative;
-    grid-area: 1 / 1;
-    justify-self: start;
-    width: calc((100% - var(--cover-gap) - var(--cover-gap)) * 1.6 / 3.6);
-    pointer-events: none;
-  }
-  .selection-models[data-cover-motion] > li:nth-child(2) {left: var(--cover-gap)}
-  .selection-models[data-cover-motion] > li:nth-child(3) {left: calc(2 * var(--cover-gap))}
-  .selection-models[data-cover-motion] .selection-card {width: 62.5%}
-  .selection-models[data-cover-motion] .cover-plate {
-    width: 160%;
-    pointer-events: auto;
-    transform-origin: left bottom;
-    will-change: transform;
-  }
-  .selection-models[data-cover-motion] > li[data-expanded] .selection-card,
-  .selection-models[data-cover-motion] > li[data-expanded] .cover-plate {width: 100%}
-  .selection-models[data-cover-motion] .selection-caption {width: fit-content; pointer-events: auto}
-  .selection-models[data-cover-motion] .selection-card:focus-visible {outline: 0}
-  .selection-models[data-cover-motion] .selection-card:focus-visible .cover-plate {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-  }
+.selection-name {
+  font: 400 clamp(1.65rem, 2.3vw, 2.35rem)/1.1 var(--serif);
+  letter-spacing: -.035em;
+}
+.selection-kind {grid-column: 1; color: var(--muted); font-size: .87rem; line-height: 1.35;}
+@media (min-width: 800px) {
+  .selection-letter blockquote {max-width: 43rem;}
+  .selection-letter blockquote span {display: block;}
 }
 @media (max-width: 640px) {
-  .selection-heading {align-items: center; margin-bottom: 14px}
-  .selection-heading h2 {font-size: clamp(1.95rem, 7.7vw, 2.8rem)}
-  .selection-all {font-size: .85rem; gap: .35rem}
-  .selection-all svg {width: 18px}
-  .selection-models {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px}
-  .selection-models > li:first-child {grid-column: 1 / -1}
-  .selection-models > li:first-child .cover-plate {aspect-ratio: 1.32; --cover-center-y: 38%}
-  .selection-models > li:first-child .selection-caption {
-    flex-direction: row;
-    align-items: baseline;
-    gap: .7rem;
+  .selection-letter {padding-block: 27px 25px;}
+  .selection-letter blockquote {max-width: 28ch;}
+  .selection-pattern {width: 38%; opacity: .75;}
+  .selection-heading {align-items: center; margin-bottom: 9px;}
+  .selection-heading h2 {font-size: clamp(1.95rem, 7.7vw, 2.8rem);}
+  .selection-all {font-size: .85rem; gap: .35rem;}
+  .selection-all svg {width: 18px;}
+  .selection-models {grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line);}
+  .selection-card {
+    display: grid;
+    grid-template-columns: clamp(84px, 25vw, 126px) minmax(0, 1fr);
+    gap: clamp(18px, 5vw, 30px);
+    align-items: center;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
   }
-  .selection-models > li:first-child .selection-name {font-size: clamp(2.15rem, 7.8vw, 2.85rem)}
-  .selection-kind {font-size: .8rem}
+  .selection-caption {border: 0; padding: 0; row-gap: .3rem;}
 }
